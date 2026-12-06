@@ -86,10 +86,15 @@
   {
     "name": "Animations & 3D",
     "settings": [
-      { "type": "checkbox", "id": "enable_preloader", "label": "Show branded loader", "default": true },
-      { "type": "text", "id": "preloader_text", "label": "Loader text", "info": "Leave blank to use the store name" },
+      { "type": "checkbox", "id": "enable_preloader", "label": "Show 3D intro", "default": true, "info": "A 5-second branded intro with a turning gold gem. Never shown inside the theme editor." },
+      {
+        "type": "select", "id": "intro_frequency", "label": "Play the intro", "default": "session",
+        "options": [ { "value": "session", "label": "When the site is opened or refreshed" }, { "value": "always", "label": "On every page, including clicks between pages" } ]
+      },
+      { "type": "text", "id": "preloader_text", "label": "Intro name", "info": "Leave blank to use the store name. The first word is the large wordmark." },
+      { "type": "text", "id": "intro_tagline", "label": "Intro tagline", "default": "Fashion jewellery for every moment" },
       { "type": "checkbox", "id": "enable_reveal", "label": "Reveal sections on scroll", "default": true },
-      { "type": "checkbox", "id": "enable_tilt", "label": "3D tilt on product cards", "default": true },
+      { "type": "checkbox", "id": "enable_tilt", "label": "3D tilt on product cards", "default": false },
       { "type": "checkbox", "id": "enable_parallax", "label": "Parallax and scroll-scrubbed banners", "default": true },
       {
         "type": "select", "id": "reduced_motion", "label": "Visitors whose device asks for reduced motion", "default": "gentle",
@@ -105,11 +110,11 @@
     "name": "Product cards",
     "settings": [
       {
-        "type": "select", "id": "card_image_ratio", "label": "Image shape", "default": "portrait",
+        "type": "select", "id": "card_image_ratio", "label": "Image shape", "default": "square",
         "options": [ { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" } ]
       },
       { "type": "checkbox", "id": "card_hover_image", "label": "Show second image on hover", "default": true },
-      { "type": "checkbox", "id": "card_show_rating", "label": "Show rating", "default": true },
+      { "type": "checkbox", "id": "card_show_rating", "label": "Show rating", "default": false },
       { "type": "checkbox", "id": "card_show_discount", "label": "Show discount badge (e.g. 24% OFF)", "default": true },
       { "type": "checkbox", "id": "card_quick_add", "label": "Show quick add bag button", "default": true },
       { "type": "checkbox", "id": "card_show_wishlist", "label": "Show wishlist heart", "default": true },
@@ -161,7 +166,7 @@
     "name": "Search",
     "settings": [
       { "type": "checkbox", "id": "predictive_search", "label": "Enable predictive search", "default": true },
-      { "type": "text", "id": "search_placeholder_words", "label": "Rotating placeholder words", "default": "Rings, Necklace, Earrings, Bracelets, Watches, Anklets", "info": "Comma separated. Shown as 'Search for …'." }
+      { "type": "text", "id": "search_placeholder_words", "label": "Rotating placeholder words", "default": "Rings, Necklace, Earrings, Bracelets, Anklets, Jhumkas", "info": "Comma separated. Shown as 'Search for …'." }
     ]
   }
 ]

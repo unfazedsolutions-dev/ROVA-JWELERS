@@ -38,7 +38,7 @@
     assign single_variant = true
   endif
 -%}
-<article class="card" data-product-card data-handle="{{ product.handle }}" {% if settings.enable_tilt %}data-tilt{% endif %}>
+<article class="card{% if img2 %} card--swap{% endif %}" data-product-card data-handle="{{ product.handle }}">
   <div class="card__media">
     <a href="{{ product.url }}" class="card__img-link" aria-label="{{ product.title | escape }}" tabindex="-1">
       {%- if img -%}
@@ -63,34 +63,38 @@
       {%- endif -%}
     </a>
 
-    {%- if badge != '' -%}
-      <span class="card__badge{% if product.available == false %} card__badge--muted{% endif %}">{{ badge | escape }}</span>
-    {%- endif -%}
-
     {%- if settings.card_show_wishlist -%}
       {% render 'wishlist-button', product: product, class: 'card__wish' %}
+    {%- endif -%}
+
+    <button type="button" class="card__peek" data-quick-view="{{ product.url }}" aria-label="Quick view {{ product.title | escape }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+
+    {%- if badge != '' -%}
+      <span class="card__badge{% if product.available == false %} card__badge--muted{% endif %}">{{ badge | escape }}</span>
     {%- endif -%}
 
     {%- if settings.card_quick_add and product.available -%}
       {%- if single_variant -%}
         <button type="button" class="card__quick" data-quick-add="{{ first_available.id }}" aria-label="Add {{ product.title | escape }} to bag">
-          {% render 'icon', name: 'bag' %}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.3a1.8 1.8 0 0 1-1.8-1.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Add to bag</span>
         </button>
       {%- else -%}
         <button type="button" class="card__quick" data-quick-view="{{ product.url }}" aria-label="Choose options for {{ product.title | escape }}">
-          {% render 'icon', name: 'bag' %}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.3a1.8 1.8 0 0 1-1.8-1.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Choose</span>
         </button>
       {%- endif -%}
     {%- endif -%}
   </div>
 
   <div class="card__info">
-    <div class="card__row">
-      <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
-      {%- if settings.card_show_rating -%}
-        {% render 'rating', product: product, compact: true %}
-      {%- endif -%}
-    </div>
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
     {% render 'price', product: product, show_badge: settings.card_show_discount %}
+    {%- if settings.card_show_rating -%}
+      {% render 'rating', product: product, compact: true %}
+    {%- endif -%}
   </div>
 </article>

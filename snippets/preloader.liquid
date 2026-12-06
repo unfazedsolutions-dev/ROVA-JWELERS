@@ -1,40 +1,261 @@
+{%- comment -%}
+  ROVA intro — about 5 seconds, pure CSS 3D (no libraries, nothing to download).
+  A faceted gold gem turns inside a tilted orbit, the wordmark flips up letter by letter,
+  then the screen parts along a gold seam to reveal the page.
+  Keeps the old contract: #Preloader, html.is-loading while it plays, .is-done when it leaves.
+{%- endcomment -%}
 {%- liquid
-  assign loader_full = settings.preloader_text | default: shop.name
-  assign loader_parts = loader_full | split: ' '
-  assign loader_text = loader_parts.first
-  assign loader_sub = loader_full | remove_first: loader_text | strip
+  assign intro_full = settings.preloader_text | default: shop.name
+  assign intro_parts = intro_full | split: ' '
+  assign intro_word = intro_parts.first | upcase
+  assign intro_sub = intro_full | remove_first: intro_parts.first | strip
+  assign intro_letters = intro_word | split: ''
 -%}
-<div class="preloader" id="Preloader" aria-hidden="true">
-  <div class="preloader__inner">
-    <div class="preloader__ring">
-      <span></span><span></span><span></span>
-    </div>
-    <div class="preloader__word">
-      {%- assign chars = loader_text | split: '' -%}
-      {%- for c in chars -%}
-        <span style="--i: {{ forloop.index0 }}">{% if c == ' ' %}&nbsp;{% else %}{{ c | escape }}{% endif %}</span>
-      {%- endfor -%}
-    </div>
-    {%- if loader_sub != blank -%}<div class="preloader__sub"><i></i>{{ loader_sub | escape }}<i></i></div>{%- endif -%}
-    <div class="preloader__bar"><i></i></div>
+<div class="intro" id="Preloader" role="presentation" aria-hidden="true">
+  <div class="intro__half intro__half--top"></div>
+  <div class="intro__half intro__half--bottom"></div>
+  <div class="intro__seam"></div>
+
+  <div class="intro__dust" aria-hidden="true">
+    {%- for n in (1..22) -%}
+      {%- liquid
+        assign dx = n | times: 37 | modulo: 100
+        assign dy = n | times: 53 | modulo: 70 | plus: 20
+        assign dd = n | times: 29 | modulo: 17 | divided_by: 10.0
+        assign ds = n | modulo: 3 | plus: 1
+      -%}
+      <i style="--x: {{ dx }}%; --y: {{ dy }}%; --d: {{ dd }}s; --s: {{ ds }}px"></i>
+    {%- endfor -%}
   </div>
+
+  <span class="intro__line intro__line--a"></span>
+  <span class="intro__line intro__line--b"></span>
+
+  <div class="intro__stage">
+    <div class="intro__jewel">
+      <span class="intro__halo"></span>
+      <div class="intro__sway">
+        <svg class="intro__gem" viewBox="0 0 120 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="introGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F6DCAE"/><stop offset=".45" stop-color="#D4A865"/><stop offset="1" stop-color="#7A5418"/>
+            </linearGradient>
+            <linearGradient id="introGoldDark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#B8863F"/><stop offset="1" stop-color="#5A3D12"/>
+            </linearGradient>
+          </defs>
+          <g class="intro__fill">
+            <polygon points="38,14 82,14 106,34 14,34" fill="url(#introGold)"/>
+            <polygon points="14,34 60,34 60,92" fill="url(#introGoldDark)"/>
+            <polygon points="60,34 106,34 60,92" fill="url(#introGold)" opacity=".85"/>
+            <polygon points="38,14 48,34 60,14" fill="#FBE7C2" opacity=".55"/>
+            <polygon points="60,14 72,34 82,14" fill="#FBE7C2" opacity=".3"/>
+          </g>
+          <g class="intro__lines" fill="none" stroke="#F3D6A2" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round">
+            <path pathLength="1" d="M38 14 H82 L106 34 L60 92 L14 34 Z"/>
+            <path pathLength="1" d="M14 34 H106"/>
+            <path pathLength="1" d="M38 14 L48 34 L60 14 L72 34 L82 14"/>
+            <path pathLength="1" d="M28 34 L60 92 L92 34"/>
+            <path pathLength="1" d="M48 34 L60 92 L72 34"/>
+          </g>
+        </svg>
+        <span class="intro__glint"></span>
+      </div>
+      <span class="intro__flare"></span>
+    </div>
+
+    <div class="intro__word">
+      {%- for c in intro_letters -%}<span style="--i: {{ forloop.index0 }}">{{ c | escape }}</span>{%- endfor -%}
+    </div>
+    {%- if intro_sub != blank -%}
+      <div class="intro__sub"><i></i><span>{{ intro_sub | escape }}</span><i></i></div>
+    {%- endif -%}
+    {%- if settings.intro_tagline != blank -%}
+      <p class="intro__tag">{{ settings.intro_tagline | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="intro__progress"><i></i></div>
+  <button type="button" class="intro__skip" data-intro-skip tabindex="-1">Skip</button>
 </div>
+
+<style>
+  .intro {
+    --wine: #14070A; --gold: #D4A865; --gold-hi: #F6DCAE; --ivory: #F5EAE3;
+    --ease: cubic-bezier(.22, .8, .2, 1); --silk: cubic-bezier(.65, 0, .35, 1);
+    position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden;
+    font-family: 'Fraunces', Georgia, serif; color: var(--ivory); pointer-events: auto;
+  }
+  .intro:not(.is-play) *, .intro:not(.is-play) *::before, .intro:not(.is-play) *::after { animation-play-state: paused !important; }
+
+  /* background halves + the exit seam (the part that opens onto the website) */
+  .intro__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--wine); transition: transform 1s cubic-bezier(.77, 0, .18, 1) .25s; }
+  .intro__half--top { top: 0; background: radial-gradient(ellipse 60% 90% at 50% 100%, #2A0E13, var(--wine) 70%); }
+  .intro__half--bottom { bottom: 0; background: radial-gradient(ellipse 60% 90% at 50% 0%, #2A0E13, var(--wine) 70%); }
+  .intro__seam {
+    position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; z-index: 1;
+    background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-hi) 50%, var(--gold) 70%, transparent);
+    transform: scaleX(0); opacity: 0;
+  }
+
+  /* rising gold dust */
+  .intro__dust { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .5s; }
+  .intro__dust i {
+    position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%;
+    background: var(--gold-hi); box-shadow: 0 0 6px 1px rgba(246, 220, 174, .6); opacity: 0;
+    animation: introDust 4.2s ease-in-out calc(.2s + var(--d)) infinite;
+  }
+
+  /* opening: a hairline grows from the centre, then parts into two lines that drift away */
+  .intro__line {
+    position: absolute; left: 50%; top: 50%; z-index: 2; width: min(60vw, 680px); height: 1px; margin: -.5px 0 0 calc(min(60vw, 680px) / -2);
+    background: linear-gradient(90deg, transparent, var(--gold) 25%, var(--gold-hi) 50%, var(--gold) 75%, transparent);
+    transform: scaleX(0); opacity: 0;
+  }
+  .intro__line--a { animation: introLineA 2s var(--silk) .15s forwards; }
+  .intro__line--b { animation: introLineB 2s var(--silk) .15s forwards; }
+
+  .intro__stage { position: relative; z-index: 3; display: grid; justify-items: center; transition: opacity .45s ease, transform .6s var(--ease); }
+
+  /* the jewel: drawn in gold line, then filled, then it catches the light */
+  .intro__jewel { position: relative; width: 156px; height: 130px; margin-bottom: 30px; perspective: 600px; }
+  .intro__halo {
+    position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 168, 101, .24), rgba(212, 168, 101, 0) 60%);
+    opacity: 0; transform: scale(.6); animation: introHalo 1.4s var(--ease) 1.5s forwards, introBreathe 2.6s ease-in-out 2.9s infinite;
+  }
+  .intro__sway { position: absolute; inset: 0; transform-style: preserve-3d; animation: introSway 3.2s ease-in-out 1.9s infinite; }
+  .intro__gem { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 22px rgba(212, 168, 101, .25)); }
+  .intro__lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: introDraw 1.1s var(--silk) forwards; }
+  .intro__lines path:nth-child(1) { animation-delay: .75s; }
+  .intro__lines path:nth-child(2) { animation-delay: 1s; }
+  .intro__lines path:nth-child(3) { animation-delay: 1.15s; }
+  .intro__lines path:nth-child(4) { animation-delay: 1.25s; }
+  .intro__lines path:nth-child(5) { animation-delay: 1.35s; }
+  .intro__fill { opacity: 0; animation: introFadeIn .9s ease 1.75s forwards; }
+  .intro__glint {
+    position: absolute; inset: 0; pointer-events: none;
+    clip-path: polygon(31.67% 14%, 68.33% 14%, 88.33% 34%, 50% 92%, 11.67% 34%);
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 248, 230, .95) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat;
+    animation: introGlint 1.1s ease-in-out 2.35s forwards;
+  }
+  .intro__flare {
+    position: absolute; right: 18px; top: 4px; width: 26px; height: 26px; opacity: 0;
+    background:
+      linear-gradient(var(--gold-hi), var(--gold-hi)) center / 1.2px 100% no-repeat,
+      linear-gradient(var(--gold-hi), var(--gold-hi)) center / 100% 1.2px no-repeat,
+      radial-gradient(circle, #fff 0 2px, rgba(246, 220, 174, .7) 3px, transparent 9px);
+    filter: drop-shadow(0 0 6px var(--gold-hi)); animation: introFlare 1.2s var(--ease) 2.7s forwards;
+  }
+
+  /* wordmark: comes into focus while the letters draw together */
+  .intro__word {
+    display: flex; gap: .95em; padding-left: .32em; font-weight: 500; font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1;
+    animation: introTrack 2s var(--ease) 1.55s forwards;
+  }
+  .intro__word span {
+    display: inline-block; opacity: 0; filter: blur(12px); transform: translateY(18%);
+    background: linear-gradient(100deg, var(--ivory) 0 40%, var(--gold-hi) 50%, var(--ivory) 60% 100%) 100% 0 / 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: introFocus 1.3s var(--ease) calc(1.55s + var(--i) * .1s) forwards, introShine 1.3s ease 3.05s forwards;
+  }
+  .intro__sub { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; font-family: Inter, system-ui, sans-serif; font-size: .72rem; font-weight: 600; text-transform: uppercase; color: var(--gold); }
+  .intro__sub span { letter-spacing: 1.1em; padding-left: 1.1em; opacity: 0; animation: introSub 1.1s var(--ease) 2.45s forwards; }
+  .intro__sub i { height: 1px; width: 0; background: var(--gold); animation: introLine .9s var(--ease) 2.4s forwards; }
+  .intro__tag { margin: 22px 0 0; font-style: italic; font-weight: 400; font-size: .95rem; color: rgba(245, 234, 227, .62); opacity: 0; transform: translateY(6px); animation: introUp .8s var(--ease) 2.9s forwards; }
+
+  .intro__progress { position: absolute; left: 50%; bottom: 42px; width: 120px; height: 1px; margin-left: -60px; background: rgba(212, 168, 101, .18); z-index: 3; overflow: hidden; transition: opacity .3s; }
+  .intro__progress i { display: block; height: 100%; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; animation: introProgress 4s linear forwards; }
+  .intro__skip {
+    position: absolute; right: 26px; bottom: 30px; z-index: 4; padding: 6px 0; border: 0; background: none; cursor: pointer;
+    font: 600 .62rem/1 Inter, system-ui, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: rgba(245, 234, 227, .45);
+    transition: color .2s, opacity .3s; opacity: 0; animation: introFadeIn .6s ease 1s forwards;
+  }
+  .intro__skip:hover { color: var(--gold); }
+
+  /* exit (unchanged): content lifts away, a gold seam flashes, the two halves part */
+  .intro.is-done { pointer-events: none; }
+  .intro.is-done .intro__stage { opacity: 0; transform: translateY(-14px) scale(.97); }
+  .intro.is-done .intro__progress, .intro.is-done .intro__skip, .intro.is-done .intro__dust { opacity: 0 !important; }
+  .intro.is-done .intro__seam { animation: introSeam .9s var(--ease) forwards; }
+  .intro.is-done .intro__half--top { transform: translateY(-101%); }
+  .intro.is-done .intro__half--bottom { transform: translateY(101%); }
+
+  @keyframes introFadeIn { to { opacity: 1; } }
+  @keyframes introUp { to { opacity: 1; transform: none; } }
+  @keyframes introDust { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: .8; } 100% { opacity: 0; transform: translateY(-70px); } }
+  @keyframes introLineA { 0% { opacity: 1; transform: scaleX(0); } 42% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: translateY(-170px) scaleX(1.25); } }
+  @keyframes introLineB { 0% { opacity: 1; transform: scaleX(0); } 42% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: translateY(170px) scaleX(1.25); } }
+  @keyframes introDraw { to { stroke-dashoffset: 0; } }
+  @keyframes introHalo { to { opacity: 1; transform: scale(1); } }
+  @keyframes introBreathe { 50% { transform: scale(1.08); } }
+  @keyframes introSway { 0%, 100% { transform: rotateY(-22deg) translateY(0); } 50% { transform: rotateY(22deg) translateY(-4px); } }
+  @keyframes introGlint { to { background-position: 220% 0; } }
+  @keyframes introFlare { 0% { opacity: 0; transform: scale(.2) rotate(0); } 45% { opacity: 1; transform: scale(1.15) rotate(45deg); } 100% { opacity: .85; transform: scale(.8) rotate(90deg); } }
+  @keyframes introTrack { to { gap: .32em; } }
+  @keyframes introFocus { to { opacity: 1; filter: blur(0); transform: none; } }
+  @keyframes introShine { to { background-position: 0 0; } }
+  @keyframes introSub { from { opacity: 0; letter-spacing: 1.1em; } to { opacity: 1; letter-spacing: .62em; padding-left: .62em; } }
+  @keyframes introLine { to { width: 28px; } }
+  @keyframes introProgress { to { transform: scaleX(1); } }
+  @keyframes introSeam { 0% { opacity: 0; transform: scaleX(0); } 35% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+
+  @media (max-width: 749px) {
+    .intro__jewel { transform: scale(.85); margin-bottom: 18px; }
+    .intro__skip { right: 18px; bottom: 22px; }
+  }
+</style>
+
 <script>
   (function () {
-    var seen = false;
-    try { seen = sessionStorage.getItem('preloaderSeen') === '1'; } catch (e) {}
     var el = document.getElementById('Preloader');
     if (!el) return;
-    if (seen || (window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.getAttribute('data-reduced-motion') === 'off')) { el.remove(); return; }
-    document.documentElement.classList.add('is-loading');
+    var root = document.documentElement;
+    var every = {{ settings.intro_frequency | default: 'session' | json }} === 'always';
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches && root.getAttribute('data-reduced-motion') === 'off';
+
+    // Play on a fresh open or a refresh; skip when the visitor is just clicking between pages of this site.
+    var internal = false;
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 1 ? 'reload' : 'navigate');
+      var ref = document.referrer ? new URL(document.referrer) : null;
+      internal = (type === 'navigate' || type === 'back_forward') && ref && ref.host === location.host;
+    } catch (e) {}
+    if (still || (internal && !every)) { el.remove(); return; }
+
+    root.classList.add('is-loading');
+    var finished = false, started = false;
     function done() {
-      try { sessionStorage.setItem('preloaderSeen', '1'); } catch (e) {}
-      el.classList.add('is-done');
-      document.documentElement.classList.remove('is-loading');
-      setTimeout(function () { el.remove(); }, 900);
+      if (finished) return;
+      finished = true;
+      el.classList.add('is-play', 'is-done');
+      root.classList.remove('is-loading');
+      setTimeout(function () { el.remove(); }, 1400);
     }
-    var start = Date.now();
-    window.addEventListener('load', function () { setTimeout(done, Math.max(0, 1100 - (Date.now() - start))); });
-    setTimeout(done, 3500);
+    // Start the animation only once the wordmark font is ready (max 1.5s wait), so letters never jump.
+    function start() {
+      if (started || finished) return;
+      started = true;
+      el.classList.add('is-play');
+      setTimeout(done, 4000); // ~4s of animation + ~1s exit = about 5 seconds
+    }
+    var font = document.createElement('link');
+    font.rel = 'stylesheet';
+    font.href = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=block';
+    document.head.appendChild(font);
+    var t0 = Date.now();
+    (function wait() {
+      var ok = false;
+      try { ok = document.fonts && document.fonts.check('500 48px Fraunces') && document.fonts.check('italic 400 16px Fraunces'); } catch (e) { ok = true; }
+      if (ok || Date.now() - t0 > 1500) return start();
+      if (document.fonts && document.fonts.load) { document.fonts.load('500 48px Fraunces'); document.fonts.load('italic 400 16px Fraunces'); }
+      setTimeout(wait, 60);
+    })();
+    setTimeout(start, 1600); // safety net
+
+    el.querySelector('[data-intro-skip]').addEventListener('click', done);
+    el.addEventListener('click', done);
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') done(); });
   })();
 </script>

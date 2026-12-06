@@ -22,26 +22,68 @@
 
   {% render 'breadcrumbs' %}
 
-  {%- if section.blocks.size > 0 -%}
-    <div class="page-width">
-      <div class="subcoll scroller">
-        {%- for block in section.blocks -%}
-          {%- assign c = block.settings.collection -%}
-          <a href="{{ c.url | default: '#' }}" class="subcoll__item{% if c.handle == collection.handle %} is-active{% endif %}" {{ block.shopify_attributes }}>
-            <span class="subcoll__img">
-              {%- if block.settings.image -%}
-                {{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
-              {%- elsif c.featured_image -%}
-                {{ c.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
-              {%- else -%}
-                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
-              {%- endif -%}
-            </span>
-            <span>{{ block.settings.title | default: c.title | default: 'Sub-collection' | escape }}</span>
+  {%- if s.show_category_strip -%}
+    {%- liquid
+      assign strip_menu = linklists[s.category_menu]
+      assign all_url = s.all_url | default: routes.all_products_collection_url
+    -%}
+    <nav class="cat-strip" data-cat-strip aria-label="Shop by category">
+      <div class="page-width">
+        <div class="cat-strip__track">
+          <a href="{{ all_url }}" class="cat-strip__item{% if collection.handle == 'all' %} is-active{% endif %}">
+            <span class="cat-strip__img cat-strip__img--all" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="cat-strip__label">All</span>
           </a>
-        {%- endfor -%}
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- assign c = block.settings.collection -%}
+              <a href="{{ c.url | default: '#' }}" class="cat-strip__item{% if c.handle == collection.handle %} is-active{% endif %}" {{ block.shopify_attributes }}>
+                <span class="cat-strip__img">
+                  {%- if block.settings.image -%}
+                    {{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- elsif c.featured_image -%}
+                    {{ c.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- else -%}
+                    {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </span>
+                <span class="cat-strip__label">{{ block.settings.title | default: c.title | default: 'Category' | escape }}</span>
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for link in strip_menu.links -%}
+              {%- liquid
+                assign thumb = nil
+                if link.type == 'collection_link'
+                  assign thumb = link.object.featured_image | default: link.object.products.first.featured_image
+                endif
+              -%}
+              <a href="{{ link.url }}" class="cat-strip__item{% if link.active %} is-active{% endif %}">
+                <span class="cat-strip__img">
+                  {%- if thumb -%}
+                    {{ thumb | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- else -%}
+                    <span class="cat-strip__mono">{{ link.title | slice: 0 }}</span>
+                  {%- endif -%}
+                </span>
+                <span class="cat-strip__label">{{ link.title | escape }}</span>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
       </div>
-    </div>
+    </nav>
+    <script>
+      (() => {
+        const strip = document.currentScript.previousElementSibling;
+        const header = document.querySelector('.section-header');
+        const set = () => {
+          strip.style.setProperty('--hdr', (header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0) + 'px');
+          strip.classList.toggle('is-stuck', strip.getBoundingClientRect().top <= (header ? header.offsetHeight : 0) + 1);
+        };
+        set(); addEventListener('scroll', set, { passive: true }); addEventListener('resize', set);
+      })();
+    </script>
   {%- endif -%}
 
   {%- paginate collection.products by s.per_page -%}
@@ -107,6 +149,10 @@
   "class": "section-main-collection",
   "settings": [
     { "type": "checkbox", "id": "show_banner", "label": "Show collection banner", "default": true },
+    { "type": "header", "content": "Category strip" },
+    { "type": "checkbox", "id": "show_category_strip", "label": "Show round category strip above products", "default": true },
+    { "type": "link_list", "id": "category_menu", "label": "Categories menu", "default": "main-menu", "info": "Used when no sub-collection blocks are added. Collection images are used as the round thumbnails." },
+    { "type": "url", "id": "all_url", "label": "'All' link", "info": "Defaults to all products." },
     { "type": "image_picker", "id": "fallback_image", "label": "Banner image when the collection has none" },
     { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },

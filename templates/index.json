@@ -139,12 +139,6 @@
             "title": "Bracelets"
           }
         },
-        "c5": {
-          "type": "collection",
-          "settings": {
-            "title": "Watches"
-          }
-        },
         "c6": {
           "type": "collection",
           "settings": {
@@ -157,7 +151,6 @@
         "c2",
         "c3",
         "c4",
-        "c5",
         "c6"
       ],
       "settings": {
@@ -215,14 +208,6 @@
         "limit": 4
       }
     },
-    "watches": {
-      "type": "collection-showcase",
-      "settings": {
-        "heading": "Watches",
-        "show_banner": true,
-        "limit": 4
-      }
-    },
     "best_sellers": {
       "type": "collection-showcase",
       "settings": {
@@ -230,14 +215,6 @@
         "layout": "carousel",
         "limit": 10,
         "asterisk": true
-      }
-    },
-    "gift_hampers": {
-      "type": "collection-showcase",
-      "settings": {
-        "heading": "Gift hampers",
-        "show_banner": true,
-        "limit": 4
       }
     },
     "campaign": {
@@ -249,18 +226,10 @@
             "title": "The festive edit",
             "button": "Shop the edit"
           }
-        },
-        "s2": {
-          "type": "slide",
-          "settings": {
-            "title": "Men's collection",
-            "button": "Explore"
-          }
         }
       },
       "block_order": [
-        "s1",
-        "s2"
+        "s1"
       ],
       "settings": {
         "autoplay": true,
@@ -274,15 +243,6 @@
         "limit": 8,
         "scheme": "soft",
         "asterisk": true
-      }
-    },
-    "alpha": {
-      "type": "collection-showcase",
-      "settings": {
-        "heading": "Alpha",
-        "scheme": "dark",
-        "asterisk": true,
-        "limit": 4
       }
     },
     "feeling_lost": {
@@ -576,12 +536,9 @@
     "categories",
     "promo_tiles",
     "light_collection",
-    "watches",
     "best_sellers",
-    "gift_hampers",
     "campaign",
     "new_arrivals",
-    "alpha",
     "feeling_lost",
     "spotlight",
     "price_drop",
