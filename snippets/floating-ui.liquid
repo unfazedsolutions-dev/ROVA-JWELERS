@@ -1,0 +1,26 @@
+{%- if settings.cart_reward_enable and settings.cart_reward_pill and settings.cart_reward_threshold > 0 -%}
+  {%- liquid
+    assign threshold = settings.cart_reward_threshold | times: 100
+    assign remaining = threshold | minus: cart.total_price
+    assign remaining_money = remaining | money
+    assign amount_html = '<b>' | append: remaining_money | append: '</b>'
+  -%}
+  <button type="button" class="reward-pill{% if remaining <= 0 %} is-unlocked{% endif %}" data-reward-pill data-cart-open>
+    <span class="reward-pill__text" data-reward-text>
+      {%- if remaining > 0 -%}
+        {{ settings.cart_reward_message | escape | replace: '[amount]', amount_html }}
+      {%- else -%}
+        {{ settings.cart_reward_success }}
+      {%- endif -%}
+    </span>
+    <span class="reward-pill__bar"><i data-reward-bar style="width: {% if remaining > 0 %}{{ cart.total_price | times: 100 | divided_by: threshold }}{% else %}100{% endif %}%"></i></span>
+  </button>
+{%- endif -%}
+
+{%- if settings.whatsapp_number != blank -%}
+  <a class="fab" href="https://wa.me/{{ settings.whatsapp_number | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    {% render 'icon', name: 'whatsapp' %}
+  </a>
+{%- endif -%}
+
+<button type="button" class="to-top" data-to-top aria-label="Back to top">{% render 'icon', name: 'chevron-down' %}</button>

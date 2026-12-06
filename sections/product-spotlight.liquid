@@ -1,0 +1,41 @@
+{%- assign p = section.settings.product -%}
+<section class="section spotlight">
+  <div class="page-width spotlight__grid">
+    <div class="spotlight__copy">
+      <span class="section-head__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>
+      <h2 class="spotlight__title" data-split>{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div class="spotlight__media" data-reveal>
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '900x' }}
+      {%- elsif section.settings.image -%}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 990px) 33vw, 90vw' }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="spotlight__card" data-reveal>
+      <p class="spotlight__label">{{ section.settings.label | escape }}</p>
+      {%- if p != blank -%}
+        {% render 'product-card', product: p %}
+      {%- else -%}
+        {% render 'product-card-placeholder', index: 1 %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product spotlight",
+  "class": "section-spotlight",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our best seller is back in stock!" },
+    { "type": "video", "id": "video", "label": "Video" },
+    { "type": "image_picker", "id": "image", "label": "Image (if no video)" },
+    { "type": "text", "id": "label", "label": "Card label", "default": "As seen in the video" },
+    { "type": "product", "id": "product", "label": "Product" }
+  ],
+  "presets": [ { "name": "Product spotlight" } ]
+}
+{% endschema %}

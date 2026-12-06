@@ -1,0 +1,39 @@
+<section class="section newsletter scheme-{{ section.settings.scheme }}">
+  <div class="page-width page-width--narrow newsletter__inner" data-reveal>
+    <span class="section-head__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>
+    <h2 class="h2" data-split>{{ section.settings.heading | escape }}</h2>
+    <div class="rte">{{ section.settings.text }}</div>
+    {%- assign form_id = 'Newsletter-' | append: section.id -%}
+    {%- form 'customer', id: form_id, class: 'newsletter-form newsletter-form--lg' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter-form__field">
+        <input type="email" name="contact[email]" placeholder="{{ section.settings.placeholder | escape }}" aria-label="Email" autocomplete="email" required>
+        <button type="submit" class="btn btn--primary">{{ section.settings.button | escape }}</button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p class="form-msg form-msg--ok">{{ section.settings.success | escape }}</p>
+      {%- elsif form.errors -%}
+        <p class="form-msg form-msg--err">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "soft",
+      "options": [ { "value": "light", "label": "Light" }, { "value": "soft", "label": "Soft tint" }, { "value": "dark", "label": "Dark" }, { "value": "primary", "label": "Accent" } ]
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the inner circle" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Early access to drops, members-only offers and styling notes. No spam.</p>" },
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Enter your email" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Subscribe" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "You're in! Check your inbox." }
+  ],
+  "presets": [ { "name": "Newsletter" } ]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{%- comment -%}
+  Rendered via /search/suggest?q=…&section_id=predictive-search
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- assign res = predictive_search.resources -%}
+  <div class="ps" id="PredictiveResults">
+    {%- if res.queries.size > 0 or res.collections.size > 0 -%}
+      <div class="ps__side">
+        {%- if res.queries.size > 0 -%}
+          <p class="eyebrow">Suggestions</p>
+          <ul role="list" class="ps__list">
+            {%- for q in res.queries -%}<li><a href="{{ q.url }}">{{ q.styled_text }}</a></li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if res.collections.size > 0 -%}
+          <p class="eyebrow">Collections</p>
+          <ul role="list" class="ps__list">
+            {%- for c in res.collections -%}<li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="ps__main">
+      {%- if res.products.size > 0 -%}
+        <p class="eyebrow">Products</p>
+        <ul role="list" class="ps__products">
+          {%- for p in res.products -%}
+            <li>
+              <a href="{{ p.url }}" class="ps__product">
+                <span class="ps__thumb">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+                <span>
+                  <span class="ps__name">{{ p.title | escape }}</span>
+                  {% render 'price', product: p, show_badge: true %}
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="ps__empty">No products found for “{{ predictive_search.terms | escape }}”.</p>
+      {%- endif -%}
+      <a class="btn btn--primary ps__all" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&type=product">View all results</a>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Predictive search",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-cart", "settings": {} },
+    "recs": { "type": "collection-showcase", "settings": { "heading": "Complete the look", "layout": "carousel", "limit": 8 } }
+  },
+  "order": ["main", "recs"]
+}

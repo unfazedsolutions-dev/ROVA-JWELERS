@@ -1,0 +1,84 @@
+{%- assign s = section.settings -%}
+<section class="section tabbed scheme-{{ s.scheme }}">
+  <div class="tabbed__hero page-width">
+    <div class="tabbed__visual" data-tilt-scroll>
+      <div class="tabbed__frame">
+        {%- if s.image -%}
+          {{ s.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 420px, 70vw', alt: s.image.alt }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      <span class="tabbed__word tabbed__word--1 glitch" data-text="{{ s.word_1 | escape }}">{{ s.word_1 | escape }}</span>
+      <span class="tabbed__word tabbed__word--2 glitch" data-text="{{ s.word_2 | escape }}">{{ s.word_2 | escape }}</span>
+    </div>
+    {%- if s.tagline != blank -%}<p class="tabbed__tagline">{{ s.tagline | escape }}</p>{%- endif -%}
+  </div>
+
+  <div class="page-width" data-tabs>
+    <div class="chip-row chip-row--center scroller" role="tablist">
+      {%- for block in section.blocks -%}
+        <button type="button" role="tab" class="chip chip--tab{% if forloop.first %} is-active{% endif %}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="Tab-{{ section.id }}-{{ forloop.index }}" data-tab-target="Tab-{{ section.id }}-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          {{ block.settings.label | default: block.settings.collection.title | escape }}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div class="tabs__panel{% if forloop.first %} is-active{% endif %}" id="Tab-{{ section.id }}-{{ forloop.index }}" role="tabpanel">
+        <div class="product-grid" style="--cols: {{ s.columns }}">
+          {%- for product in block.settings.collection.products limit: s.limit -%}
+            {% render 'product-card', product: product %}
+          {%- else -%}
+            {%- for i in (1..4) -%}{% render 'product-card-placeholder', index: i %}{%- endfor -%}
+          {%- endfor -%}
+        </div>
+        {%- if block.settings.collection != blank -%}
+          <div class="showcase__more"><a class="link-underline" href="{{ block.settings.collection.url }}">View all</a></div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tabbed collections",
+  "class": "section-tabbed",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Tilted image" },
+    { "type": "text", "id": "word_1", "label": "Word 1", "default": "Feeling" },
+    { "type": "text", "id": "word_2", "label": "Word 2", "default": "Lost?" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "NOT ANY MORE" },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "light",
+      "options": [ { "value": "light", "label": "Light" }, { "value": "dark", "label": "Dark" } ]
+    },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "limit", "label": "Products per tab", "min": 2, "max": 12, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "limit": 10,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabbed collections",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Best sellers" } },
+        { "type": "tab", "settings": { "label": "Evil eye" } },
+        { "type": "tab", "settings": { "label": "Butterfly" } },
+        { "type": "tab", "settings": { "label": "Couple" } },
+        { "type": "tab", "settings": { "label": "Floral" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "policy-content", "settings": { "policy": "refund" } } }, "order": ["main"] }

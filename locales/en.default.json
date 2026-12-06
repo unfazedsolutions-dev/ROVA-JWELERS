@@ -1,0 +1,24 @@
+{
+  "general": {
+    "search": "Search",
+    "cart": "Bag",
+    "wishlist": "Wishlist",
+    "account": "Account",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "products": {
+    "add_to_cart": "Add to bag",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "added": "Added to your bag",
+    "view_all": "View all"
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Your bag is empty",
+    "checkout": "Checkout securely",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal"
+  }
+}

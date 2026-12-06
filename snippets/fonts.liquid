@@ -1,0 +1,19 @@
+{%- comment -%}
+  Loads the three font families chosen in Theme settings → Typography from Google Fonts.
+{%- endcomment -%}
+{%- liquid
+  assign f_body = settings.font_body | default: 'Inter' | replace: ' ', '+'
+  assign f_head = settings.font_heading | default: 'Archivo' | replace: ' ', '+'
+  assign f_disp = settings.font_display | default: 'Anton' | replace: ' ', '+'
+  assign families = 'family=' | append: f_body | append: ':wght@400;500;600;700'
+  if f_head != f_body
+    assign families = families | append: '&family=' | append: f_head | append: ':wght@500;600;700;800'
+  endif
+  if f_disp == 'Anton' or f_disp == 'Bebas+Neue' or f_disp == 'Archivo+Black'
+    assign families = families | append: '&family=' | append: f_disp
+  else
+    assign families = families | append: '&family=' | append: f_disp | append: ':wght@500;600;700'
+  endif
+-%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ families }}&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ families }}&display=swap"></noscript>

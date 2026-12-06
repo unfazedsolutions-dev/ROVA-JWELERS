@@ -1,0 +1,100 @@
+{%- liquid
+  assign s = section.settings
+  assign coll = s.collection
+  assign limit = s.limit
+  assign view_all = coll.url | default: routes.all_products_collection_url
+-%}
+<section class="section showcase scheme-{{ s.scheme }}" id="Showcase-{{ section.id }}">
+  {%- if s.show_banner -%}
+    <a href="{{ view_all }}" class="showcase__banner{% if s.shrink %} is-shrink{% endif %}" data-banner-shrink style="--bh: {{ s.banner_height }}vh" aria-label="{{ s.heading | escape }}">
+      <div class="showcase__banner-media" data-parallax="0.15">
+        {%- if s.banner_video != blank -%}
+          {{ s.banner_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'showcase__banner-img', image_size: '1600x' }}
+        {%- elsif s.banner_image -%}
+          <picture>
+            {%- if s.banner_image_mobile -%}
+              <source media="(max-width: 749px)" srcset="{{ s.banner_image_mobile | image_url: width: 900 }}">
+            {%- endif -%}
+            {{ s.banner_image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'showcase__banner-img', alt: s.heading }}
+          </picture>
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'showcase__banner-img placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      <span class="showcase__banner-shade"></span>
+      <span class="showcase__banner-title">
+        <span class="showcase__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>
+        <span class="showcase__banner-heading" data-split>{{ s.heading | escape }}</span>
+      </span>
+    </a>
+  {%- elsif s.heading != blank -%}
+    {% render 'section-head', heading: s.heading, subheading: s.subheading, asterisk: s.asterisk %}
+  {%- endif -%}
+
+  <div class="page-width">
+    {%- if s.layout == 'carousel' -%}
+      <div class="carousel" data-carousel>
+        <button type="button" class="carousel__arrow carousel__arrow--prev" data-carousel-prev aria-label="Previous">{% render 'icon', name: 'chevron-left' %}</button>
+        <div class="product-row scroller" data-carousel-track data-stagger>
+          {%- for product in coll.products limit: limit -%}
+            {% render 'product-card', product: product %}
+          {%- else -%}
+            {%- for i in (1..4) -%}{% render 'product-card-placeholder', index: i %}{%- endfor -%}
+          {%- endfor -%}
+        </div>
+        <button type="button" class="carousel__arrow carousel__arrow--next" data-carousel-next aria-label="Next">{% render 'icon', name: 'chevron-right' %}</button>
+      </div>
+    {%- else -%}
+      <div class="product-grid{% if s.mobile_scroll %} product-grid--scroll-sm scroller{% endif %}" style="--cols: {{ s.columns }}" data-stagger>
+        {%- for product in coll.products limit: limit -%}
+          {% render 'product-card', product: product %}
+        {%- else -%}
+          {%- for i in (1..4) -%}{% render 'product-card-placeholder', index: i %}{%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.show_view_all -%}
+      <div class="showcase__more"><a href="{{ view_all }}" class="link-underline">{{ s.view_all_label | escape }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection showcase",
+  "class": "section-showcase",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Light jewellery collection" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "checkbox", "id": "asterisk", "label": "Show asterisk icon above heading", "default": false },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "light",
+      "options": [ { "value": "light", "label": "Light" }, { "value": "dark", "label": "Dark" }, { "value": "soft", "label": "Soft tint" } ]
+    },
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "grid",
+      "options": [ { "value": "grid", "label": "Grid" }, { "value": "carousel", "label": "Carousel" } ]
+    },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 24, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "mobile_scroll", "label": "Swipe row on mobile", "default": false },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all'", "default": true },
+    { "type": "text", "id": "view_all_label", "label": "'View all' label", "default": "View all" },
+    { "type": "header", "content": "Banner" },
+    { "type": "checkbox", "id": "show_banner", "label": "Show full-width banner with ✱ title", "default": false },
+    { "type": "image_picker", "id": "banner_image", "label": "Banner image" },
+    { "type": "image_picker", "id": "banner_image_mobile", "label": "Banner image (mobile)" },
+    { "type": "video", "id": "banner_video", "label": "Banner video (replaces image)" },
+    { "type": "range", "id": "banner_height", "label": "Banner height", "min": 30, "max": 90, "step": 5, "unit": "vh", "default": 70 },
+    { "type": "checkbox", "id": "shrink", "label": "Shrink banner into a title strip on scroll", "default": true }
+  ],
+  "presets": [
+    { "name": "Featured collection" },
+    { "name": "Collection with banner", "settings": { "show_banner": true, "heading": "Watches" } },
+    { "name": "Best sellers carousel", "settings": { "heading": "Best sellers", "layout": "carousel", "limit": 10 } },
+    { "name": "Dark collection", "settings": { "heading": "Alpha", "scheme": "dark", "asterisk": true } }
+  ]
+}
+{% endschema %}

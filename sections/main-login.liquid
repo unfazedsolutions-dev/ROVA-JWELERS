@@ -1,0 +1,51 @@
+<section class="account-auth page-width">
+  <div class="auth-card" data-reveal>
+    <div id="LoginPanel">
+      <h1 class="h2">Log in</h1>
+      {%- form 'customer_login', novalidate: 'novalidate', class: 'form' -%}
+        {%- if form.errors -%}<div class="form-msg form-msg--err">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label class="field"><span>Email</span><input type="email" name="customer[email]" autocomplete="email" autocapitalize="off" required></label>
+        <label class="field"><span>Password</span><input type="password" name="customer[password]" autocomplete="current-password" required></label>
+        <a href="#recover" class="link-underline" data-toggle-recover>Forgot your password?</a>
+        <button type="submit" class="btn btn--primary btn--lg btn--block">Sign in</button>
+      {%- endform -%}
+      <p class="auth-card__alt">New here? <a class="link-underline" href="{{ routes.account_register_url }}">Create an account</a></p>
+    </div>
+
+    <div id="RecoverPanel" hidden>
+      <h2 class="h2">Reset your password</h2>
+      <p class="muted">We'll send you an email to reset your password.</p>
+      {%- form 'recover_customer_password', class: 'form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-msg form-msg--ok">We've sent you an email with a link to update your password.</p>
+        {%- endif -%}
+        {%- if form.errors -%}<div class="form-msg form-msg--err">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+        <button type="submit" class="btn btn--primary btn--block">Submit</button>
+        <a href="#login" class="link-underline" data-toggle-recover>Cancel</a>
+      {%- endform -%}
+    </div>
+
+    {%- if shop.checkout.guest_login -%}
+      <hr>
+      <h2 class="h3">Continue as a guest</h2>
+      {%- form 'guest_login' -%}
+        <button type="submit" class="btn btn--outline btn--block">Continue</button>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var l = document.getElementById('LoginPanel'), r = document.getElementById('RecoverPanel');
+    function show(rec) { l.hidden = rec; r.hidden = !rec; }
+    if (location.hash === '#recover' || r.querySelector('.form-msg')) show(true);
+    document.querySelectorAll('[data-toggle-recover]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); show(r.hidden); });
+    });
+  })();
+</script>
+
+{% schema %}
+{ "name": "Login", "class": "section-login", "settings": [] }
+{% endschema %}

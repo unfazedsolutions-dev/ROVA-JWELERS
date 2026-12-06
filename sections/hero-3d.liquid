@@ -1,0 +1,132 @@
+{%- liquid
+  assign s = section.settings
+  assign letters = s.backdrop_word | split: ''
+  assign points = s.points | split: '|'
+-%}
+<section class="hero3d" data-hero3d style="--hero-bg: {{ s.bg }}; --hero-glow: {{ s.bg_glow }}; --hero-fg: {{ s.text_color }}; --hero-accent: {{ s.accent_color }}; --hero-h: {{ s.height }}vh" aria-label="{{ s.heading_1 | escape }} {{ s.heading_2 | escape }}">
+  {%- if s.bg_image -%}
+    <div class="hero3d__bg" data-parallax="0.25">
+      {{ s.bg_image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', class: 'hero3d__bg-img', alt: '' }}
+    </div>
+  {%- endif -%}
+  <div class="hero3d__grain" aria-hidden="true"></div>
+
+  {%- if s.backdrop_word != blank -%}
+    <div class="hero3d__word" aria-hidden="true">
+      {%- for l in letters -%}<span style="--i: {{ forloop.index0 }}">{{ l | escape }}</span>{%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="hero3d__stage">
+    <canvas class="hero3d__canvas" data-hero-canvas
+      data-gold="{{ s.color_metal }}"
+      data-gem="{{ s.color_gem }}"
+      data-accent="{{ s.accent_color }}"
+      data-stone="{{ s.centerpiece }}"
+      data-chain="{{ s.show_chain }}"
+      data-interactive="{{ s.interactive }}"
+      aria-hidden="true"></canvas>
+    {%- if s.fallback_image -%}
+      <div class="hero3d__fallback">
+        {{ s.fallback_image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '600, 900, 1400', sizes: '100vw', alt: s.fallback_image.alt }}
+      </div>
+    {%- else -%}
+      <div class="hero3d__fallback hero3d__fallback--css" aria-hidden="true">
+        <span class="css-orbit"></span><span class="css-orbit css-orbit--2"></span><span class="css-gem"></span>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="hero3d__ui page-width">
+    <div class="hero3d__meta" data-hero-in>
+      {%- if s.tag != blank -%}<span class="hero3d__tag">{{ s.tag | escape }}</span>{%- else -%}<span></span>{%- endif -%}
+      {%- if s.interactive -%}
+        <span class="hero3d__hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
+          <span class="hero3d__hint-desk">Drag to spin</span><span class="hero3d__hint-touch">Swipe to spin</span>
+        </span>
+      {%- endif -%}
+    </div>
+
+    <div class="hero3d__copy">
+      <div class="hero3d__copy-main">
+        {%- if s.eyebrow != blank -%}
+          <p class="hero3d__eyebrow" data-hero-in>{{ s.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h1 class="hero3d__title">
+          <span class="hero3d__t1" data-split>{{ s.heading_1 | escape }}</span>
+          <span class="hero3d__t2" data-split>{{ s.heading_2 | escape }}</span>
+        </h1>
+        {%- if s.subheading != blank -%}
+          <p class="hero3d__sub" data-hero-in>{{ s.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+      <div class="hero3d__copy-side" data-hero-in>
+        <div class="hero3d__ctas">
+          {%- if s.btn1_label != blank -%}
+            <a href="{{ s.btn1_link | default: routes.all_products_collection_url }}" class="btn btn--primary btn--magnetic">{% render 'icon', name: 'bag' %}{{ s.btn1_label | escape }}</a>
+          {%- endif -%}
+          {%- if s.btn2_label != blank -%}
+            <a href="{{ s.btn2_link | default: routes.collections_url }}" class="btn btn--ghost">{{ s.btn2_label | escape }}</a>
+          {%- endif -%}
+        </div>
+        {%- if s.points != blank -%}
+          <ul class="hero3d__points">
+            {%- for p in points -%}{%- assign pt = p | strip -%}{%- if pt != blank -%}<li>{{ pt | escape }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if s.side_text != blank -%}
+    <div class="hero3d__side" aria-hidden="true">{{ s.side_text | escape }}</div>
+  {%- endif -%}
+  {%- if s.show_scroll_hint -%}
+    <div class="hero3d__scroll" aria-hidden="true"><span></span>Scroll</div>
+  {%- endif -%}
+</section>
+
+<script type="module">
+  import('{{ 'hero-3d.js' | asset_url }}').catch(function (e) { console.warn('3D hero unavailable', e); document.querySelectorAll('[data-hero3d]').forEach(function (el) { el.classList.add('is-fallback'); }); });
+</script>
+
+{% schema %}
+{
+  "name": "3D hero",
+  "class": "section-hero3d",
+  "settings": [
+    { "type": "range", "id": "height", "label": "Height (desktop)", "min": 60, "max": 100, "step": 5, "unit": "vh", "default": 90 },
+    { "type": "color", "id": "bg", "label": "Background (edges)", "default": "#1F0408" },
+    { "type": "color", "id": "bg_glow", "label": "Background glow (centre)", "default": "#6B0A14" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FDF5F6" },
+    { "type": "color", "id": "accent_color", "label": "Accent (heading line 1, sparkles)", "default": "#F3A0B0" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (optional)" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "tag", "label": "Top label", "default": "N° 01 — The Ruby Edit" },
+    { "type": "text", "id": "backdrop_word", "label": "Giant background word", "default": "Ruby", "info": "Shown behind the 3D stone. 3–7 letters works best." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Explore jewellery" },
+    { "type": "text", "id": "heading_1", "label": "Heading line 1 (accent colour)", "default": "Your Look's Missing" },
+    { "type": "text", "id": "heading_2", "label": "Heading line 2", "default": "Some Sparkle." },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Little details. Major impact." },
+    { "type": "text", "id": "btn1_label", "label": "Primary button", "default": "Shop now" },
+    { "type": "url", "id": "btn1_link", "label": "Primary link" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button", "default": "New arrivals" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary link" },
+    { "type": "text", "id": "points", "label": "Feature points", "default": "Anti-tarnish | Skin-safe | Gift-ready", "info": "Separate with |" },
+    { "type": "text", "id": "side_text", "label": "Vertical side text", "default": "Fine fashion jewellery" },
+    { "type": "header", "content": "3D scene" },
+    {
+      "type": "select", "id": "centerpiece", "label": "Centre stone", "default": "ruby",
+      "options": [ { "value": "ruby", "label": "Coloured gem (uses gem colour)" }, { "value": "diamond", "label": "Clear diamond" } ]
+    },
+    { "type": "color", "id": "color_gem", "label": "Gem colour", "default": "#B0102A" },
+    { "type": "color", "id": "color_metal", "label": "Metal colour (orbits)", "default": "#D4A55A" },
+    { "type": "checkbox", "id": "show_chain", "label": "Show gold chain orbit", "default": true },
+    { "type": "checkbox", "id": "interactive", "label": "Let visitors drag / tap to spin the stone", "default": true },
+    { "type": "image_picker", "id": "fallback_image", "label": "Fallback image", "info": "Shown when 3D is unavailable or the visitor prefers reduced motion." },
+    { "type": "checkbox", "id": "show_scroll_hint", "label": "Show scroll hint", "default": true }
+  ],
+  "presets": [ { "name": "3D hero" } ]
+}
+{% endschema %}

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Rendered on demand via /products/<handle>?section_id=quick-view
+{%- endcomment -%}
+{%- if product -%}
+<div class="qv" data-product-section data-section-id="qv-{{ product.id }}">
+  <div class="qv__media">
+    {% render 'product-gallery', product: product, section_id: 'qv', compact: true %}
+  </div>
+  <div class="qv__info">
+    <p class="product__vendor">{{ product.vendor | escape }}</p>
+    <h2 class="product__title">{{ product.title | escape }}</h2>
+    {% render 'rating', product: product %}
+    <div data-product-price>{% render 'price', product: product, variant: product.selected_or_first_available_variant, show_badge: true, large: true %}</div>
+    {% render 'product-form', product: product, section_id: 'qv', show_dynamic_checkout: false, show_quantity: true, picker_style: 'buttons' %}
+    <a class="link-underline" href="{{ product.url }}">View full details</a>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Quick view",
+  "settings": []
+}
+{% endschema %}

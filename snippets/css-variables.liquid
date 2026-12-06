@@ -1,0 +1,38 @@
+{%- liquid
+  assign heading_tt = 'none'
+  if settings.heading_uppercase
+    assign heading_tt = 'uppercase'
+  endif
+-%}
+<style>
+  :root {
+    --c-bg: {{ settings.color_bg }};
+    --c-surface: {{ settings.color_surface }};
+    --c-text: {{ settings.color_text }};
+    --c-text-rgb: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
+    --c-muted: {{ settings.color_muted }};
+    --c-primary: {{ settings.color_primary }};
+    --c-primary-rgb: {{ settings.color_primary.red }}, {{ settings.color_primary.green }}, {{ settings.color_primary.blue }};
+    --c-primary-text: {{ settings.color_primary_text }};
+    --c-secondary: {{ settings.color_secondary }};
+    --c-dark: {{ settings.color_dark }};
+    --c-soft: {{ settings.color_soft }};
+    --c-border: {{ settings.color_border }};
+    --c-sale: {{ settings.color_sale }};
+
+    --f-body: '{{ settings.font_body | default: "Inter" }}', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --f-heading: '{{ settings.font_heading | default: "Archivo" }}', system-ui, sans-serif;
+    --f-display: '{{ settings.font_display | default: "Anton" }}', Impact, 'Arial Narrow', sans-serif;
+    --heading-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
+    --body-scale: {{ settings.body_scale | default: 100 | divided_by: 100.0 }};
+    --heading-tt: {{ heading_tt }};
+
+    --page-width: {{ settings.page_width | default: 1440 }}px;
+    --section-gap: {{ settings.section_spacing | default: 56 }}px;
+    --r-card: {{ settings.radius_card | default: 8 }}px;
+    --r-btn: {{ settings.radius_button | default: 6 }}px;
+    --logo-w: {{ settings.logo_width | default: 140 }}px;
+    --logo-w-m: {{ settings.logo_width_mobile | default: 100 }}px;
+    --card-ratio: {% if settings.card_image_ratio == 'square' %}1 / 1{% else %}4 / 5{% endif %};
+  }
+</style>

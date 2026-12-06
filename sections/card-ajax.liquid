@@ -1,0 +1,12 @@
+{%- comment -%}
+  Not added to templates. Rendered on demand via the Section Rendering API
+  (/products/<handle>?section_id=card-ajax) for the wishlist and recently viewed lists.
+{%- endcomment -%}
+{%- if product -%}{% render 'product-card', product: product %}{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product card (ajax)",
+  "settings": []
+}
+{% endschema %}

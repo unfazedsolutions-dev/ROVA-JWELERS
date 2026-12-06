@@ -1,0 +1,60 @@
+<section class="usp" style="--usp-bg: {{ section.settings.bg }}; --usp-fg: {{ section.settings.fg }}">
+  <div class="usp__grid">
+    {%- for block in section.blocks -%}
+      <div class="usp__item" data-reveal style="--d: {{ forloop.index0 | times: 0.08 }}s" {{ block.shopify_attributes }}>
+        <span class="usp__icon">
+          {%- if block.settings.image -%}
+            {{ block.settings.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+          {%- else -%}
+            {% render 'icon', name: block.settings.icon %}
+          {%- endif -%}
+        </span>
+        <span class="usp__title">{{ block.settings.title | escape }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "USP strip",
+  "class": "section-usp",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Background", "default": "#9B111E" },
+    { "type": "color", "id": "fg", "label": "Text", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "diamond",
+          "options": [
+            { "value": "diamond", "label": "Diamond" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "exchange", "label": "Exchange" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "heart", "label": "Heart" }
+          ]
+        },
+        { "type": "image_picker", "id": "image", "label": "Custom icon image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Same day dispatch" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "USP strip",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "diamond", "title": "Over 4500+ designs" } },
+        { "type": "item", "settings": { "icon": "truck", "title": "Same day dispatch" } },
+        { "type": "item", "settings": { "icon": "shield", "title": "High quality material" } },
+        { "type": "item", "settings": { "icon": "exchange", "title": "7 days exchange and return" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

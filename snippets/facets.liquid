@@ -1,0 +1,143 @@
+{%- comment -%}
+  Native Shopify storefront filtering (collection.filters / search.filters).
+  Params: results (collection or search), sort_by, enable_sort, filter_layout, product_count
+{%- endcomment -%}
+<aside class="facets drawer drawer--left facets--{{ filter_layout }}" id="FacetDrawer" aria-label="Filters" data-facets>
+  <div class="drawer__panel facets__panel">
+    <div class="drawer__head">
+      <span class="drawer__title">Filter &amp; sort</span>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="Close filters">{% render 'icon', name: 'close' %}</button>
+    </div>
+
+    <form class="facets__form drawer__body" data-facet-form>
+      {%- if results.terms -%}
+        <input type="hidden" name="q" value="{{ results.terms | escape }}">
+        <input type="hidden" name="options[prefix]" value="last">
+        <input type="hidden" name="type" value="product">
+      {%- endif -%}
+
+      {%- if enable_sort -%}
+        <div class="facet facet--sort">
+          <label class="facet__label" for="SortBy">Sort by</label>
+          <div class="select">
+            <select name="sort_by" id="SortBy" data-facet-sort>
+              {%- for option in results.sort_options -%}
+                <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+            {% render 'icon', name: 'chevron-down' %}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- assign active_count = 0 -%}
+      {%- for filter in results.filters -%}
+        {%- assign active_count = active_count | plus: filter.active_values.size -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+            {%- assign active_count = active_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if active_count > 0 -%}
+        <div class="facet-active">
+          {%- for filter in results.filters -%}
+            {%- for value in filter.active_values -%}
+              <a class="chip chip--remove" href="{{ value.url_to_remove }}" data-facet-link>{{ value.label | escape }}{% render 'icon', name: 'close' %}</a>
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                <a class="chip chip--remove" href="{{ filter.url_to_remove }}" data-facet-link>
+                  {%- if filter.min_value.value -%}{{ filter.min_value.value | money }}{%- else -%}{{ 0 | money }}{%- endif -%} – {% if filter.max_value.value %}{{ filter.max_value.value | money }}{% else %}{{ filter.range_max | money }}{% endif %}
+                  {%- render 'icon', name: 'close' -%}
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a class="link-underline" href="{{ results.url | default: routes.search_url }}{% if results.terms %}?q={{ results.terms | url_encode }}&type=product{% endif %}" data-facet-link>Clear all</a>
+        </div>
+      {%- endif -%}
+
+      {%- for filter in results.filters -%}
+        <details class="facet" {% if forloop.index <= 3 or filter.active_values.size > 0 %}open{% endif %}>
+          <summary class="facet__label">
+            {{ filter.label | escape }}
+            {%- if filter.active_values.size > 0 -%}<span class="facet__count">{{ filter.active_values.size }}</span>{%- endif -%}
+            {% render 'icon', name: 'chevron-down' %}
+          </summary>
+          <div class="facet__body">
+            {%- case filter.type -%}
+              {%- when 'list' -%}
+                <ul class="facet__list{% if filter.values.size > 8 %} facet__list--scroll{% endif %}" role="list">
+                  {%- for value in filter.values -%}
+                    {%- assign swatch = value.swatch -%}
+                    <li>
+                      <label class="check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                        {%- if swatch.color -%}
+                          <span class="check__swatch" style="background: {{ swatch.color }}"></span>
+                        {%- elsif swatch.image -%}
+                          <span class="check__swatch" style="background-image: url({{ swatch.image | image_url: width: 40 }})"></span>
+                        {%- else -%}
+                          <span class="check__box">{% render 'icon', name: 'check' %}</span>
+                        {%- endif -%}
+                        <span>{{ value.label | escape }}</span>
+                        <span class="check__count">{{ value.count }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- when 'boolean' -%}
+                <ul class="facet__list" role="list">
+                  {%- for value in filter.values -%}
+                    <li>
+                      <label class="check">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}>
+                        <span class="check__box">{% render 'icon', name: 'check' %}</span>
+                        <span>{{ value.label | escape }}</span>
+                        <span class="check__count">{{ value.count }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- when 'price_range' -%}
+                {%- liquid
+                  assign max_major = filter.range_max | divided_by: 100.0 | ceil
+                  assign cur_min = ''
+                  assign cur_max = ''
+                  if filter.min_value.value != nil
+                    assign cur_min = filter.min_value.value | divided_by: 100.0
+                  endif
+                  if filter.max_value.value != nil
+                    assign cur_max = filter.max_value.value | divided_by: 100.0
+                  endif
+                -%}
+                <div class="price-range" data-price-range data-max="{{ max_major }}">
+                  <div class="price-range__sliders">
+                    <input type="range" min="0" max="{{ max_major }}" step="1" value="{{ cur_min | default: 0 }}" aria-label="Minimum price" data-range-min>
+                    <input type="range" min="0" max="{{ max_major }}" step="1" value="{{ cur_max | default: max_major }}" aria-label="Maximum price" data-range-max>
+                  </div>
+                  <div class="price-range__inputs">
+                    <label><span>{{ cart.currency.symbol }}</span>
+                      <input type="number" name="{{ filter.min_value.param_name }}" placeholder="0" min="0" max="{{ max_major }}" value="{{ cur_min }}" data-input-min aria-label="From">
+                    </label>
+                    <span>to</span>
+                    <label><span>{{ cart.currency.symbol }}</span>
+                      <input type="number" name="{{ filter.max_value.param_name }}" placeholder="{{ max_major }}" min="0" max="{{ max_major }}" value="{{ cur_max }}" data-input-max aria-label="To">
+                    </label>
+                  </div>
+                </div>
+            {%- endcase -%}
+          </div>
+        </details>
+      {%- endfor -%}
+
+      <div class="facets__foot">
+        <a class="btn btn--outline" href="{{ results.url | default: routes.search_url }}{% if results.terms %}?q={{ results.terms | url_encode }}&type=product{% endif %}" data-facet-link>Clear</a>
+        <button type="button" class="btn btn--primary" data-drawer-close>Show {{ product_count }} results</button>
+      </div>
+      <noscript><button type="submit" class="btn btn--primary">Apply</button></noscript>
+    </form>
+  </div>
+</aside>

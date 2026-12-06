@@ -1,0 +1,81 @@
+<section class="section testimonials scheme-{{ section.settings.scheme }}">
+  <div class="section-head section-head--center page-width">
+    <span class="section-head__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>
+    <h2 class="h2 testimonials__title" data-split>{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.subheading != blank -%}<p class="section-head__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+  </div>
+
+  <div class="marquee" data-marquee-hover style="--speed: {{ section.settings.speed }}s">
+    <div class="marquee__track">
+      {%- for i in (1..2) -%}
+        <div class="marquee__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            <figure class="review-card" {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>
+              <div class="review-card__media">
+                {%- if block.settings.image -%}
+                  {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '300px', alt: block.settings.name }}
+                {%- elsif block.settings.product != blank and block.settings.product.featured_media -%}
+                  {{ block.settings.product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '300px' }}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <figcaption class="review-card__body">
+                <div class="review-card__top">
+                  <b>{{ block.settings.name | escape }}</b>
+                  <span class="stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+                    {%- for s in (1..5) -%}<span class="{% if s > block.settings.rating %}is-off{% endif %}">{% render 'icon', name: 'star' %}</span>{%- endfor -%}
+                  </span>
+                </div>
+                <blockquote>{{ block.settings.text | escape }}</blockquote>
+                {%- if block.settings.product != blank -%}
+                  <a class="review-card__product" href="{{ block.settings.product.url }}">{{ block.settings.product.title | escape }}</a>
+                {%- endif -%}
+              </figcaption>
+            </figure>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "class": "section-testimonials",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "People who have already trusted our vision" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "their honest words are our true inspiration" },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "charcoal",
+      "options": [ { "value": "charcoal", "label": "Charcoal" }, { "value": "dark", "label": "Black" }, { "value": "light", "label": "Light" } ]
+    },
+    { "type": "range", "id": "speed", "label": "Scroll duration", "min": 20, "max": 120, "step": 5, "unit": "s", "default": 50 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Customer photo" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Customer" },
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Review", "default": "Beautiful finish and it feels premium. I get compliments every time I wear it." },
+        { "type": "product", "id": "product", "label": "Product reviewed" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer reviews",
+      "blocks": [
+        { "type": "review", "settings": { "name": "Aanya" } },
+        { "type": "review", "settings": { "name": "Rishabh", "text": "Nice weight, sits well and doesn't feel cheap at all." } },
+        { "type": "review", "settings": { "name": "Meera", "text": "Packaging was gorgeous — gifted it and she loved it." } },
+        { "type": "review", "settings": { "name": "Kabir", "text": "Good length, good finish. Wear it daily." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

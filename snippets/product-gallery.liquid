@@ -1,0 +1,79 @@
+{%- comment -%}
+  Product media gallery: images, videos, external videos and 3D models.
+  Params: product, section_id, compact (bool – used by quick view)
+{%- endcomment -%}
+{%- liquid
+  assign featured = product.selected_or_first_available_variant.featured_media | default: product.featured_media
+-%}
+<div class="gallery{% if compact %} gallery--compact{% endif %}" data-gallery data-section="{{ section_id }}">
+  {%- unless compact -%}
+    {%- if product.media.size > 1 -%}
+      <div class="gallery__thumbs" role="list">
+        {%- for media in product.media -%}
+          <button type="button" class="gallery__thumb{% if media.id == featured.id %} is-active{% endif %}" data-thumb="{{ forloop.index0 }}" data-media-id="{{ media.id }}" aria-label="Show media {{ forloop.index }}" role="listitem">
+            {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}<span class="gallery__thumb-badge">{% render 'icon', name: 'play' %}</span>{%- endif -%}
+            {%- if media.media_type == 'model' -%}<span class="gallery__thumb-badge">{% render 'icon', name: 'cube' %}</span>{%- endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endunless -%}
+
+  <div class="gallery__main">
+    <div class="gallery__track scroller" data-gallery-track>
+      {%- for media in product.media -%}
+        {%- liquid
+          assign load = 'lazy'
+          if forloop.first
+            assign load = 'eager'
+          endif
+          assign media_alt = media.alt | default: product.title | escape
+        -%}
+        <div class="gallery__slide{% if media.id == featured.id %} is-active{% endif %}" data-media-id="{{ media.id }}" data-index="{{ forloop.index0 }}">
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              <button type="button" class="gallery__zoom" data-zoom data-zoom-src="{{ media | image_url: width: 2400 }}" aria-label="Zoom image {{ forloop.index }}">
+                {{ media | image_url: width: 1500 | image_tag: loading: load, widths: '400, 600, 800, 1000, 1200, 1500', sizes: '(min-width: 990px) 50vw, 100vw', alt: media_alt }}
+              </button>
+            {%- when 'video' -%}
+              {{ media | video_tag: controls: true, playsinline: true, muted: true, loop: true, preload: 'none', image_size: '1200x' }}
+            {%- when 'external_video' -%}
+              <div class="gallery__embed">{{ media | external_video_tag: loading: 'lazy' }}</div>
+            {%- when 'model' -%}
+              <div class="gallery__model">
+                {{ media | model_viewer_tag: image_size: '1200x', reveal: 'interaction', toggleable: true, camera-controls: true, auto-rotate: true, shadow-intensity: '1', environment-image: 'neutral' }}
+                <button type="button" class="btn btn--sm gallery__xr" data-shopify-xr data-shopify-model3d-id="{{ media.id }}" data-shopify-title="{{ product.title | escape }}" data-shopify-xr-hidden>{% render 'icon', name: 'cube' %}View in your space</button>
+              </div>
+          {%- endcase -%}
+        </div>
+      {%- else -%}
+        <div class="gallery__slide is-active">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+      {%- endfor -%}
+    </div>
+    {%- if product.media.size > 1 -%}
+      <button type="button" class="carousel__arrow carousel__arrow--prev" data-gallery-prev aria-label="Previous image">{% render 'icon', name: 'chevron-left' %}</button>
+      <button type="button" class="carousel__arrow carousel__arrow--next" data-gallery-next aria-label="Next image">{% render 'icon', name: 'chevron-right' %}</button>
+      <div class="gallery__dots">
+        {%- for media in product.media -%}<span class="dot{% if forloop.first %} is-active{% endif %}"></span>{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- assign models = product.media | where: 'media_type', 'model' -%}
+{%- if models.size > 0 -%}
+  <script type="application/json" id="ProductJSON-3d-{{ section_id }}">{{ product.media | where: 'media_type', 'model' | json }}</script>
+  <script>
+    window.ShopifyXR = window.ShopifyXR || function () { (window.ShopifyXR.q = window.ShopifyXR.q || []).push(arguments); };
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.Shopify && Shopify.loadFeatures) {
+        Shopify.loadFeatures([{ name: 'shopify-xr', version: '1.0', onLoad: function () {
+          if (!window.ShopifyXR || !window.ShopifyXR.addModels) return;
+          var el = document.getElementById('ProductJSON-3d-{{ section_id }}');
+          if (el) { window.ShopifyXR.addModels(JSON.parse(el.textContent)); window.ShopifyXR.setupXRElements(); }
+        } }, { name: 'model-viewer-ui', version: '1.0', onLoad: function () {} }]);
+      }
+    });
+  </script>
+{%- endif -%}

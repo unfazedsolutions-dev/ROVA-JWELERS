@@ -1,0 +1,52 @@
+<section class="account page-width">
+  <a href="{{ routes.account_url }}" class="link-underline">← Back to account</a>
+  <h1 class="h1">Order {{ order.name }}</h1>
+  <p class="muted">Placed on {{ order.created_at | date: '%d %B %Y, %H:%M' }}</p>
+  {%- if order.cancelled -%}
+    <p class="form-msg form-msg--err">Order cancelled on {{ order.cancelled_at | date: '%d %B %Y' }} — {{ order.cancel_reason_label }}</p>
+  {%- endif -%}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+      <tbody>
+        {%- for item in order.line_items -%}
+          <tr>
+            <td>
+              {{ item.title | link_to: item.product.url }}
+              {%- if item.fulfillment -%}
+                <br><small>Fulfilled {{ item.fulfillment.created_at | date: '%d %b %Y' }}
+                {%- if item.fulfillment.tracking_url -%} · <a href="{{ item.fulfillment.tracking_url }}" target="_blank" rel="noopener">Track shipment</a>{%- endif -%}</small>
+              {%- endif -%}
+            </td>
+            <td>{{ item.final_price | money }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3">Subtotal</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+        {%- for d in order.cart_level_discount_applications -%}
+          <tr><td colspan="3">Discount ({{ d.title | escape }})</td><td>−{{ d.total_allocated_amount | money }}</td></tr>
+        {%- endfor -%}
+        {%- for s in order.shipping_methods -%}
+          <tr><td colspan="3">Shipping ({{ s.title | escape }})</td><td>{{ s.price | money }}</td></tr>
+        {%- endfor -%}
+        {%- for t in order.tax_lines -%}
+          <tr><td colspan="3">{{ t.title }} ({{ t.rate_percentage }}%)</td><td>{{ t.price | money }}</td></tr>
+        {%- endfor -%}
+        <tr><td colspan="3"><b>Total</b></td><td><b>{{ order.total_net_amount | money_with_currency }}</b></td></tr>
+      </tfoot>
+    </table>
+  </div>
+  <div class="account__addresses">
+    <div><h2 class="h3">Billing address</h2><p>Payment status: {{ order.financial_status_label }}</p><div class="address-card">{{ order.billing_address | format_address }}</div></div>
+    {%- if order.shipping_address -%}
+      <div><h2 class="h3">Shipping address</h2><p>Fulfilment status: {{ order.fulfillment_status_label }}</p><div class="address-card">{{ order.shipping_address | format_address }}</div></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Order", "class": "section-order", "settings": [] }
+{% endschema %}

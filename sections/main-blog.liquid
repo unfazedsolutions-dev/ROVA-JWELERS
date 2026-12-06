@@ -1,0 +1,29 @@
+<section class="section blog">
+  <div class="section-head page-width">
+    <span class="section-head__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>
+    <h1 class="h1" data-split>{{ blog.title | escape }}</h1>
+  </div>
+  {%- paginate blog.articles by 9 -%}
+    <div class="page-width blog__grid" data-stagger>
+      {%- for article in blog.articles -%}
+        <a href="{{ article.url }}" class="post-card">
+          <span class="post-card__img">
+            {%- if article.image -%}
+              {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 33vw, 100vw', alt: article.title }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </span>
+          <span class="eyebrow">{{ article.published_at | date: '%d %b %Y' }}</span>
+          <span class="h3 post-card__title">{{ article.title | escape }}</span>
+          <span class="muted">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+    <div class="page-width">{% render 'pagination', paginate: paginate %}</div>
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{ "name": "Blog posts", "class": "section-main-blog", "settings": [] }
+{% endschema %}

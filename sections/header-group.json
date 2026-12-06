@@ -1,0 +1,29 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "m1": { "type": "message", "settings": { "text": "FREE JEWELLERY WORTH ₹799 ON ORDERS ABOVE ₹699", "link": "" } },
+        "m2": { "type": "message", "settings": { "text": "FREE GIFT POUCH ON ORDERS ABOVE ₹1299", "link": "" } },
+        "m3": { "type": "message", "settings": { "text": "FREE SUNGLASSES ON ORDERS ABOVE ₹2000", "link": "" } }
+      },
+      "block_order": ["m1", "m2", "m3"],
+      "settings": { "bg": "#6B0A14", "fg": "#FFFFFF", "speed": 40 }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "sticky": true,
+        "menu": "main-menu",
+        "show_nav": true,
+        "show_search_bar": true,
+        "show_eta": true,
+        "aud1_label": "WOMEN",
+        "aud2_label": "MEN"
+      }
+    }
+  },
+  "order": ["announcement", "header"]
+}

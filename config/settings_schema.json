@@ -1,0 +1,167 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Rova Premium",
+    "theme_version": "1.0.0",
+    "theme_author": "Rova Jwelzz",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Logo & brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo image" },
+      { "type": "range", "id": "logo_width", "label": "Desktop logo width", "min": 60, "max": 300, "step": 5, "unit": "px", "default": 140 },
+      { "type": "range", "id": "logo_width_mobile", "label": "Mobile logo width", "min": 50, "max": 200, "step": 5, "unit": "px", "default": 100 },
+      { "type": "paragraph", "content": "Without a logo image, the store name is shown in the display font." },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 x 32px PNG recommended" }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      { "type": "color", "id": "color_bg", "label": "Page background", "default": "#FDF5F6" },
+      { "type": "color", "id": "color_surface", "label": "Card background", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#22070C" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#7A5560" },
+      { "type": "color", "id": "color_primary", "label": "Primary / accent", "default": "#9B111E" },
+      { "type": "color", "id": "color_primary_text", "label": "Text on primary", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_secondary", "label": "Secondary (rose ruby)", "default": "#D4506A" },
+      { "type": "color", "id": "color_dark", "label": "Dark section background", "default": "#1F0408" },
+      { "type": "color", "id": "color_soft", "label": "Soft tint (price tiles, promos)", "default": "#FAE3E7" },
+      { "type": "color", "id": "color_border", "label": "Borders", "default": "#F0D9DE" },
+      { "type": "color", "id": "color_sale", "label": "Discount badge background", "default": "#FBE0E5" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select", "id": "font_body", "label": "Body font", "default": "Inter",
+        "options": [
+          { "value": "Inter", "label": "Inter" },
+          { "value": "DM Sans", "label": "DM Sans" },
+          { "value": "Manrope", "label": "Manrope" },
+          { "value": "Archivo", "label": "Archivo" },
+          { "value": "Jost", "label": "Jost" }
+        ]
+      },
+      {
+        "type": "select", "id": "font_heading", "label": "Heading font", "default": "Archivo",
+        "options": [
+          { "value": "Archivo", "label": "Archivo" },
+          { "value": "Inter Tight", "label": "Inter Tight" },
+          { "value": "Montserrat", "label": "Montserrat" },
+          { "value": "Playfair Display", "label": "Playfair Display" },
+          { "value": "Cormorant Garamond", "label": "Cormorant Garamond" }
+        ]
+      },
+      {
+        "type": "select", "id": "font_display", "label": "Display font (hero, price tiles)", "default": "Anton",
+        "options": [
+          { "value": "Anton", "label": "Anton" },
+          { "value": "Bebas Neue", "label": "Bebas Neue" },
+          { "value": "Oswald", "label": "Oswald" },
+          { "value": "Archivo Black", "label": "Archivo Black" }
+        ]
+      },
+      { "type": "range", "id": "heading_scale", "label": "Heading size", "min": 80, "max": 140, "step": 5, "unit": "%", "default": 100 },
+      { "type": "range", "id": "body_scale", "label": "Body text size", "min": 85, "max": 120, "step": 5, "unit": "%", "default": 100 },
+      { "type": "checkbox", "id": "heading_uppercase", "label": "Uppercase headings", "default": true }
+    ]
+  },
+  {
+    "name": "Layout & shape",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Max page width", "min": 1100, "max": 1800, "step": 20, "unit": "px", "default": 1440 },
+      { "type": "range", "id": "section_spacing", "label": "Section spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+      { "type": "range", "id": "radius_card", "label": "Card corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 8 },
+      { "type": "range", "id": "radius_button", "label": "Button corner radius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 6 },
+      {
+        "type": "select", "id": "button_style", "label": "Button style", "default": "solid",
+        "options": [ { "value": "solid", "label": "Solid" }, { "value": "outline", "label": "Outline" } ]
+      }
+    ]
+  },
+  {
+    "name": "Animations & 3D",
+    "settings": [
+      { "type": "checkbox", "id": "enable_preloader", "label": "Show branded loader", "default": true },
+      { "type": "text", "id": "preloader_text", "label": "Loader text", "info": "Leave blank to use the store name" },
+      { "type": "checkbox", "id": "enable_reveal", "label": "Reveal sections on scroll", "default": true },
+      { "type": "checkbox", "id": "enable_tilt", "label": "3D tilt on product cards", "default": true },
+      { "type": "checkbox", "id": "enable_parallax", "label": "Parallax and scroll-scrubbed banners", "default": true },
+      {
+        "type": "select", "id": "reduced_motion", "label": "Visitors whose device asks for reduced motion", "default": "gentle",
+        "options": [
+          { "value": "gentle", "label": "Keep gentle animations" },
+          { "value": "off", "label": "Switch animations off" }
+        ],
+        "info": "Windows with 'Animation effects' off, and phones with 'Reduce motion' on, send this request. Gentle keeps reveals and a slow 3D hero but drops tilt, parallax and fast effects."
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select", "id": "card_image_ratio", "label": "Image shape", "default": "portrait",
+        "options": [ { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" } ]
+      },
+      { "type": "checkbox", "id": "card_hover_image", "label": "Show second image on hover", "default": true },
+      { "type": "checkbox", "id": "card_show_rating", "label": "Show rating", "default": true },
+      { "type": "checkbox", "id": "card_show_discount", "label": "Show discount badge (e.g. 24% OFF)", "default": true },
+      { "type": "checkbox", "id": "card_quick_add", "label": "Show quick add bag button", "default": true },
+      { "type": "checkbox", "id": "card_show_wishlist", "label": "Show wishlist heart", "default": true },
+      { "type": "text", "id": "badge_new_tag", "label": "Tag that shows a 'New' badge", "default": "new" },
+      { "type": "text", "id": "badge_tag_prefix", "label": "Tag prefix for custom badges", "default": "badge:", "info": "A product tagged 'badge:1 Year Warranty' shows the badge '1 Year Warranty'." }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select", "id": "cart_type", "label": "Cart type", "default": "drawer",
+        "options": [ { "value": "drawer", "label": "Drawer" }, { "value": "page", "label": "Page" } ]
+      },
+      { "type": "checkbox", "id": "cart_reward_enable", "label": "Show reward progress", "default": true },
+      { "type": "number", "id": "cart_reward_threshold", "label": "Reward threshold (in store currency)", "default": 699 },
+      { "type": "text", "id": "cart_reward_message", "label": "Progress message", "default": "Add [amount] more to unlock your reward", "info": "[amount] is replaced with the remaining amount." },
+      { "type": "text", "id": "cart_reward_success", "label": "Unlocked message", "default": "Reward unlocked! Free gift added at checkout." },
+      { "type": "checkbox", "id": "cart_reward_pill", "label": "Show floating reward pill on every page", "default": true },
+      { "type": "checkbox", "id": "cart_recommendations", "label": "Show recommendations in cart", "default": true },
+      { "type": "checkbox", "id": "cart_note", "label": "Enable order note", "default": false },
+      { "type": "paragraph", "content": "The reward bar is a message only. Create the matching automatic discount or free gift in Shopify Admin → Discounts." }
+    ]
+  },
+  {
+    "name": "Delivery estimate",
+    "settings": [
+      { "type": "checkbox", "id": "delivery_enable", "label": "Show delivery checker", "default": true },
+      { "type": "textarea", "id": "delivery_serviceable_prefixes", "label": "Serviceable PIN code prefixes", "info": "Comma separated, e.g. 11,12,40,56. Leave blank to accept every valid 6-digit PIN.", "default": "" },
+      { "type": "range", "id": "delivery_min_days", "label": "Fastest delivery (days)", "min": 1, "max": 15, "step": 1, "default": 3 },
+      { "type": "range", "id": "delivery_max_days", "label": "Slowest delivery (days)", "min": 1, "max": 20, "step": 1, "default": 6 },
+      { "type": "textarea", "id": "delivery_metro_prefixes", "label": "Express PIN prefixes (faster)", "default": "11,40,56,60,70,50" },
+      { "type": "range", "id": "delivery_metro_days", "label": "Express delivery (days)", "min": 1, "max": 10, "step": 1, "default": 2 }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram", "placeholder": "https://instagram.com/" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube" },
+      { "type": "text", "id": "social_x", "label": "X / Twitter" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest" },
+      { "type": "text", "id": "social_linkedin", "label": "LinkedIn" },
+      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number (with country code)", "info": "Shows the floating chat button, e.g. 919999999999" }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      { "type": "checkbox", "id": "predictive_search", "label": "Enable predictive search", "default": true },
+      { "type": "text", "id": "search_placeholder_words", "label": "Rotating placeholder words", "default": "Rings, Necklace, Earrings, Bracelets, Watches, Anklets", "info": "Comma separated. Shown as 'Search for …'." }
+    ]
+  }
+]

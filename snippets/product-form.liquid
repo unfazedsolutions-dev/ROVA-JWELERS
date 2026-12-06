@@ -1,0 +1,75 @@
+{%- comment -%}
+  Variant picker + quantity + add to cart / buy now + wishlist.
+  Params: product, section_id, show_dynamic_checkout (bool), show_quantity (bool), picker_style ('buttons'|'dropdown')
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section_id
+-%}
+<div class="pform" data-product-form-wrap data-section="{{ section_id }}" data-url="{{ product.url }}">
+  {%- unless product.has_only_default_variant -%}
+    <div class="variants" data-variant-picker>
+      {%- for option in product.options_with_values -%}
+        {%- assign opt_index = forloop.index0 -%}
+        {%- assign is_color = false -%}
+        {%- assign oname = option.name | downcase -%}
+        {%- if oname contains 'colour' or oname contains 'color' -%}{%- assign is_color = true -%}{%- endif -%}
+        <fieldset class="variants__group">
+          <legend class="variants__label">{{ option.name | escape }}: <b data-option-value="{{ opt_index }}">{{ option.selected_value | escape }}</b></legend>
+          {%- if picker_style == 'dropdown' -%}
+            <div class="select">
+              <select data-option-index="{{ opt_index }}" aria-label="{{ option.name | escape }}">
+                {%- for value in option.values -%}
+                  <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value | escape }}</option>
+                {%- endfor -%}
+              </select>
+              {% render 'icon', name: 'chevron-down' %}
+            </div>
+          {%- else -%}
+            <div class="variants__values">
+              {%- for value in option.values -%}
+                {%- assign input_id = section_id | append: '-' | append: opt_index | append: '-' | append: forloop.index0 -%}
+                <input type="radio" class="visually-hidden" id="{{ input_id }}" name="{{ section_id }}-{{ option.name | handle }}" value="{{ value | escape }}" data-option-index="{{ opt_index }}"{% if option.selected_value == value %} checked{% endif %}>
+                {%- if is_color and value.swatch -%}
+                  {%- if value.swatch.image -%}
+                    <label for="{{ input_id }}" class="swatch" title="{{ value | escape }}" style="background-image: url({{ value.swatch.image | image_url: width: 80 }})"><span class="visually-hidden">{{ value | escape }}</span></label>
+                  {%- else -%}
+                    <label for="{{ input_id }}" class="swatch" title="{{ value | escape }}" style="background: {{ value.swatch.color | default: value | handle }}"><span class="visually-hidden">{{ value | escape }}</span></label>
+                  {%- endif -%}
+                {%- elsif is_color -%}
+                  <label for="{{ input_id }}" class="swatch" title="{{ value | escape }}" style="background: {{ value | handle | replace: '-', '' }}"><span class="visually-hidden">{{ value | escape }}</span></label>
+                {%- else -%}
+                  <label for="{{ input_id }}" class="pill">{{ value | escape }}</label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </fieldset>
+      {%- endfor -%}
+    </div>
+  {%- endunless -%}
+
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+
+  {%- form 'product', product, id: form_id, class: 'pform__form', novalidate: 'novalidate', data-product-form: 'true' -%}
+    <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+    <div class="pform__row">
+      {%- if show_quantity -%}
+        <div class="qty" data-qty>
+          <button type="button" data-qty-minus aria-label="Decrease quantity">{% render 'icon', name: 'minus' %}</button>
+          <input type="number" name="quantity" value="1" min="1" aria-label="Quantity" inputmode="numeric">
+          <button type="button" data-qty-plus aria-label="Increase quantity">{% render 'icon', name: 'plus' %}</button>
+        </div>
+      {%- endif -%}
+      <button type="submit" name="add" class="btn btn--primary btn--lg pform__add" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
+        <span data-add-label>{% if current_variant.available %}Add to bag{% else %}Sold out{% endif %}</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+      {% render 'wishlist-button', product: product, class: 'pform__wish' %}
+    </div>
+    {%- if show_dynamic_checkout -%}
+      <div class="pform__dynamic">{{ form | payment_button }}</div>
+    {%- endif -%}
+    <p class="form-msg form-msg--err" data-form-error hidden></p>
+  {%- endform -%}
+</div>

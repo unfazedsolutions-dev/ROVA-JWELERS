@@ -1,0 +1,34 @@
+{%- assign loader_text = settings.preloader_text | default: shop.name -%}
+<div class="preloader" id="Preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__ring">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="preloader__word">
+      {%- assign chars = loader_text | split: '' -%}
+      {%- for c in chars -%}
+        <span style="--i: {{ forloop.index0 }}">{% if c == ' ' %}&nbsp;{% else %}{{ c | escape }}{% endif %}</span>
+      {%- endfor -%}
+    </div>
+    <div class="preloader__bar"><i></i></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var seen = false;
+    try { seen = sessionStorage.getItem('preloaderSeen') === '1'; } catch (e) {}
+    var el = document.getElementById('Preloader');
+    if (!el) return;
+    if (seen || (window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.getAttribute('data-reduced-motion') === 'off')) { el.remove(); return; }
+    document.documentElement.classList.add('is-loading');
+    function done() {
+      try { sessionStorage.setItem('preloaderSeen', '1'); } catch (e) {}
+      el.classList.add('is-done');
+      document.documentElement.classList.remove('is-loading');
+      setTimeout(function () { el.remove(); }, 900);
+    }
+    var start = Date.now();
+    window.addEventListener('load', function () { setTimeout(done, Math.max(0, 1100 - (Date.now() - start))); });
+    setTimeout(done, 3500);
+  })();
+</script>

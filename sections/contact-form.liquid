@@ -1,0 +1,40 @@
+<section class="section contact">
+  <div class="page-width contact__grid">
+    <div class="contact__info">
+      <span class="section-head__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>
+      <h1 class="h1" data-split>{{ section.settings.heading | escape }}</h1>
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+      {% render 'social-icons' %}
+    </div>
+    <div class="contact__form">
+      {%- form 'contact', id: 'ContactForm', class: 'form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-msg form-msg--ok" tabindex="-1" autofocus>{% render 'icon', name: 'check' %}Thanks for contacting us. We'll get back to you as soon as possible.</p>
+        {%- elsif form.errors -%}
+          <div class="form-msg form-msg--err">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="field-row">
+          <label class="field"><span>Name</span><input type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+          <label class="field"><span>Email *</span><input type="email" name="contact[email]" autocomplete="email" required value="{% if form.email != blank %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"></label>
+        </div>
+        <label class="field"><span>Phone</span><input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></label>
+        <label class="field"><span>Order number (optional)</span><input type="text" name="contact[order]"></label>
+        <label class="field"><span>Message</span><textarea name="contact[body]" rows="6">{{ form.body }}</textarea></label>
+        <button type="submit" class="btn btn--primary btn--lg">Send message</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "class": "section-contact",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get in touch" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Questions about an order, sizing or gifting? Write to us and our team will reply within one working day.</p>" }
+  ],
+  "presets": [ { "name": "Contact form" } ]
+}
+{% endschema %}

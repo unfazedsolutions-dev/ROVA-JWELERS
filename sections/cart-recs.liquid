@@ -1,0 +1,30 @@
+{%- comment -%}
+  Rendered via /recommendations/products?product_id=…&section_id=cart-recs for the cart drawer.
+{%- endcomment -%}
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+  <p class="cart-recs__title">You may also like</p>
+  <div class="cart-recs__list scroller">
+    {%- for rec in recommendations.products limit: 6 -%}
+      {%- assign v = rec.selected_or_first_available_variant -%}
+      <div class="mini-card">
+        <a href="{{ rec.url }}" class="mini-card__img">{%- if rec.featured_media -%}{{ rec.featured_media | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</a>
+        <div class="mini-card__info">
+          <a href="{{ rec.url }}" class="mini-card__title">{{ rec.title | escape }}</a>
+          <span class="mini-card__price">{{ v.price | money }}</span>
+          {%- if rec.has_only_default_variant and v.available -%}
+            <button type="button" class="btn btn--sm btn--outline" data-quick-add="{{ v.id }}">Add</button>
+          {%- else -%}
+            <button type="button" class="btn btn--sm btn--outline" data-quick-view="{{ rec.url }}">Choose</button>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart recommendations",
+  "settings": []
+}
+{% endschema %}

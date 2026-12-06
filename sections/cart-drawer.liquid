@@ -1,0 +1,40 @@
+<div class="drawer drawer--right cart-drawer" id="CartDrawer" role="dialog" aria-modal="true" aria-label="Shopping bag" hidden>
+  <div class="drawer__panel" id="CartDrawerInner">
+    <div class="drawer__head">
+      <span class="drawer__title">Your bag <span class="muted">({{ cart.item_count }})</span></span>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="Close bag">{% render 'icon', name: 'close' %}</button>
+    </div>
+
+    {% render 'cart-reward' %}
+
+    <div class="drawer__body cart-drawer__body">
+      {%- if cart.item_count == 0 -%}
+        <div class="cart-empty">
+          <span class="cart-empty__icon">{% render 'icon', name: 'bag' %}</span>
+          <p class="h3">Your bag is empty</p>
+          <p class="muted">Looks like you haven't added anything yet.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Continue shopping</a>
+        </div>
+      {%- else -%}
+        {% render 'cart-items', context: 'drawer' %}
+        {%- if settings.cart_recommendations -%}
+          <div class="cart-recs" data-cart-recs data-product-id="{{ cart.items.first.product_id }}"></div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="drawer__foot">
+        {% render 'cart-summary' %}
+        <button type="button" class="link-underline cart-drawer__continue" data-drawer-close>Continue shopping</button>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

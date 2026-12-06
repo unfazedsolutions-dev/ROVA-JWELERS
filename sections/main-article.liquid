@@ -1,0 +1,17 @@
+{% render 'breadcrumbs' %}
+<article class="page-width page-width--narrow main-page article">
+  <p class="eyebrow">{{ article.published_at | date: '%d %B %Y' }}{% if article.author %} · {{ article.author | escape }}{% endif %}</p>
+  <h1 class="h1 main-page__title" data-split>{{ article.title | escape }}</h1>
+  {%- if article.image -%}
+    <div class="article__img" data-reveal>{{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 900px, 100vw', alt: article.title }}</div>
+  {%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+  {%- if article.tags.size > 0 -%}
+    <div class="chip-row">{%- for tag in article.tags -%}<a class="chip" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a>{%- endfor -%}</div>
+  {%- endif -%}
+  <a class="link-underline" href="{{ blog.url }}">← Back to {{ blog.title | escape }}</a>
+</article>
+
+{% schema %}
+{ "name": "Blog post", "class": "section-main-article", "settings": [] }
+{% endschema %}

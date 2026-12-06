@@ -1,0 +1,54 @@
+<section class="section promo-tiles" style="--cols: {{ section.settings.columns }}">
+  {%- if section.settings.heading != blank -%}
+    {% render 'section-head', heading: section.settings.heading, asterisk: false %}
+  {%- endif -%}
+  <div class="page-width promo-tiles__wrap"><div class="promo-tiles__grid scroller" data-stagger>
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.link | default: '#' }}" class="promo-tile" data-tilt {{ block.shopify_attributes }}>
+        {%- if block.settings.image -%}
+          {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, 70vw', alt: block.settings.title }}
+        {%- else -%}
+          <span class="promo-tile__ph">
+            <span class="promo-tile__ph-title">{{ block.settings.title | escape }}</span>
+            {%- if block.settings.price_text != blank -%}<span class="promo-tile__ph-price">{{ block.settings.price_text | escape }}</span>{%- endif -%}
+            <span class="btn btn--primary btn--sm">Shop now</span>
+          </span>
+        {%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo tiles",
+  "class": "section-promo-tiles",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait 4:5 works best. Put offer text inside the artwork." },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "title", "label": "Title (used without image)", "default": "Build your own stack" },
+        { "type": "text", "id": "price_text", "label": "Price line (used without image)", "default": "at ₹1199" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo tiles",
+      "blocks": [
+        { "type": "tile", "settings": { "title": "Build your own bracelet stack", "price_text": "Shop now" } },
+        { "type": "tile", "settings": { "title": "Build your own box", "price_text": "at ₹1199" } },
+        { "type": "tile", "settings": { "title": "Buy 3 @", "price_text": "₹499" } },
+        { "type": "tile", "settings": { "title": "Build your own charm box", "price_text": "at just ₹799" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

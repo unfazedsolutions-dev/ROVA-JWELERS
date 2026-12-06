@@ -1,0 +1,7 @@
+{%- comment -%} Params: heading, subheading, asterisk (bool), align ('left'|'center'), link, link_label {%- endcomment -%}
+<div class="section-head page-width{% if align == 'center' %} section-head--center{% endif %}">
+  {%- if asterisk -%}<span class="section-head__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>{%- endif -%}
+  {%- if heading != blank -%}<h2 class="h2 section-head__title" data-split>{{ heading | escape }}</h2>{%- endif -%}
+  {%- if subheading != blank -%}<p class="section-head__sub">{{ subheading | escape }}</p>{%- endif -%}
+  {%- if link != blank and link_label != blank -%}<a class="link-underline section-head__link" href="{{ link }}">{{ link_label | escape }}</a>{%- endif -%}
+</div>

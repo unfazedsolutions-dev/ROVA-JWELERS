@@ -1,0 +1,134 @@
+{
+  "sections": {
+    "hero": { "type": "hero-3d", "settings": {} },
+    "pill": { "type": "pill-statement", "settings": {} },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": { "type": "collection", "settings": { "title": "Earrings" } },
+        "c2": { "type": "collection", "settings": { "title": "Necklaces" } },
+        "c3": { "type": "collection", "settings": { "title": "Rings" } },
+        "c4": { "type": "collection", "settings": { "title": "Bracelets" } },
+        "c5": { "type": "collection", "settings": { "title": "Watches" } },
+        "c6": { "type": "collection", "settings": { "title": "Gift boxes" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6"],
+      "settings": { "heading": "Shop by category", "style": "circles", "columns": 6 }
+    },
+    "promo_tiles": {
+      "type": "promo-tiles",
+      "blocks": {
+        "t1": { "type": "tile", "settings": { "title": "Build your own bracelet stack", "price_text": "Shop now" } },
+        "t2": { "type": "tile", "settings": { "title": "Build your own box", "price_text": "at ₹1199" } },
+        "t3": { "type": "tile", "settings": { "title": "Buy 3 @", "price_text": "₹499" } },
+        "t4": { "type": "tile", "settings": { "title": "Build your own charm box", "price_text": "at just ₹799" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": { "columns": 4 }
+    },
+    "light_collection": { "type": "collection-showcase", "settings": { "heading": "Light jewellery collection", "limit": 4 } },
+    "watches": { "type": "collection-showcase", "settings": { "heading": "Watches", "show_banner": true, "limit": 4 } },
+    "best_sellers": { "type": "collection-showcase", "settings": { "heading": "Best sellers", "layout": "carousel", "limit": 10, "asterisk": true } },
+    "gift_hampers": { "type": "collection-showcase", "settings": { "heading": "Gift hampers", "show_banner": true, "limit": 4 } },
+    "campaign": {
+      "type": "slideshow",
+      "blocks": {
+        "s1": { "type": "slide", "settings": { "title": "The festive edit", "button": "Shop the edit" } },
+        "s2": { "type": "slide", "settings": { "title": "Men's collection", "button": "Explore" } }
+      },
+      "block_order": ["s1", "s2"],
+      "settings": { "autoplay": true, "speed": 5 }
+    },
+    "new_arrivals": { "type": "collection-showcase", "settings": { "heading": "New arrivals", "limit": 8, "scheme": "soft", "asterisk": true } },
+    "alpha": { "type": "collection-showcase", "settings": { "heading": "Alpha", "scheme": "dark", "asterisk": true, "limit": 4 } },
+    "feeling_lost": {
+      "type": "tabbed-collections",
+      "blocks": {
+        "a": { "type": "tab", "settings": { "label": "Best sellers" } },
+        "b": { "type": "tab", "settings": { "label": "Evil eye" } },
+        "c": { "type": "tab", "settings": { "label": "Butterfly" } },
+        "d": { "type": "tab", "settings": { "label": "Couple" } },
+        "e": { "type": "tab", "settings": { "label": "Infinity" } },
+        "f": { "type": "tab", "settings": { "label": "Floral" } }
+      },
+      "block_order": ["a", "b", "c", "d", "e", "f"],
+      "settings": {}
+    },
+    "spotlight": { "type": "product-spotlight", "settings": {} },
+    "price_drop": {
+      "type": "price-buckets",
+      "blocks": {
+        "p1": { "type": "bucket", "settings": { "amount": 899 } },
+        "p2": { "type": "bucket", "settings": { "amount": 799 } },
+        "p3": { "type": "bucket", "settings": { "amount": 699 } },
+        "p4": { "type": "bucket", "settings": { "amount": 499 } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": {}
+    },
+    "shop_by_collection": {
+      "type": "collection-list",
+      "blocks": {
+        "k1": { "type": "collection", "settings": {} },
+        "k2": { "type": "collection", "settings": {} },
+        "k3": { "type": "collection", "settings": {} },
+        "k4": { "type": "collection", "settings": {} }
+      },
+      "block_order": ["k1", "k2", "k3", "k4"],
+      "settings": { "heading": "Shop by collection", "style": "cards", "columns": 4, "asterisk": true }
+    },
+    "trending": { "type": "collection-showcase", "settings": { "heading": "Trending now", "layout": "carousel", "limit": 10 } },
+    "story": { "type": "image-with-text", "settings": {} },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "name": "Aanya" } },
+        "r2": { "type": "review", "settings": { "name": "Rishabh", "text": "Nice weight, sits well and doesn't feel cheap at all." } },
+        "r3": { "type": "review", "settings": { "name": "Meera", "text": "Packaging was gorgeous — gifted it and she loved it." } },
+        "r4": { "type": "review", "settings": { "name": "Kabir", "text": "Good length, good finish. I wear it daily." } },
+        "r5": { "type": "review", "settings": { "name": "Ishita", "text": "Lovely shine and the earrings are so light to wear all day." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5"],
+      "settings": {}
+    },
+    "instagram": {
+      "type": "instagram-grid",
+      "blocks": {
+        "i1": { "type": "post", "settings": {} },
+        "i2": { "type": "post", "settings": {} },
+        "i3": { "type": "post", "settings": {} },
+        "i4": { "type": "post", "settings": {} },
+        "i5": { "type": "post", "settings": {} }
+      },
+      "block_order": ["i1", "i2", "i3", "i4", "i5"],
+      "settings": {}
+    },
+    "seo": { "type": "seo-text", "settings": {} },
+    "press": {
+      "type": "logo-list",
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "caption": "Award / recognition" } },
+        "l2": { "type": "logo", "settings": { "caption": "Featured in" } }
+      },
+      "block_order": ["l1", "l2"],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How should I care for my jewellery?" } },
+        "q2": { "type": "question", "settings": { "question": "Is it suitable for everyday wear?", "answer": "<p>Edit this answer to describe your materials and plating.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Edit this answer with your delivery timelines.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "What is your exchange policy?", "answer": "<p>Edit this answer and link to your refund policy.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": {}
+    },
+    "newsletter": { "type": "newsletter", "settings": {} }
+  },
+  "order": [
+    "hero", "pill", "categories", "promo_tiles", "light_collection", "watches", "best_sellers", "gift_hampers",
+    "campaign", "new_arrivals", "alpha", "feeling_lost", "spotlight", "price_drop", "shop_by_collection",
+    "trending", "story", "reviews", "instagram", "seo", "press", "faq", "newsletter"
+  ]
+}

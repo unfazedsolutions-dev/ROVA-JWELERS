@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How should I care for my jewellery?" } },
+        "q2": { "type": "question", "settings": { "question": "Is it suitable for everyday wear?", "answer": "<p>Edit this answer to describe your materials and plating.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Edit this answer with your delivery timelines.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "Do you offer cash on delivery?", "answer": "<p>Edit this answer with your payment options.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "What is your exchange policy?", "answer": "<p>Edit this answer and link to your refund policy.</p>" } },
+        "q6": { "type": "question", "settings": { "question": "Do you ship gifts with a note?", "answer": "<p>Edit this answer to describe gift options.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
+      "settings": { "heading": "Frequently asked questions" }
+    },
+    "main": { "type": "main-page", "settings": {} }
+  },
+  "order": ["faq", "main"]
+}

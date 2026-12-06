@@ -1,0 +1,18 @@
+<section class="section recent" data-recently-viewed data-limit="{{ section.settings.limit }}" data-exclude="{{ product.handle }}" hidden>
+  {% render 'section-head', heading: section.settings.heading, asterisk: false %}
+  <div class="page-width">
+    <div class="product-row scroller" data-recent-list></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "class": "section-recent",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 6 }
+  ],
+  "presets": [ { "name": "Recently viewed" } ]
+}
+{% endschema %}

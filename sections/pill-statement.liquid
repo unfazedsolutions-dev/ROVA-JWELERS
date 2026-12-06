@@ -1,0 +1,27 @@
+{%- assign words = section.settings.pill_words | split: ',' -%}
+<section class="pill-statement" style="--pill-bg: {{ section.settings.pill_bg }}; --pill-fg: {{ section.settings.pill_fg }}">
+  <div class="pill-statement__inner page-width" data-reveal>
+    <span class="pill-statement__word">{{ section.settings.before | escape }}</span>
+    <span class="pill-statement__pill" data-pill-rotator>
+      {%- for w in words -%}
+        <span class="pill-statement__pill-word{% if forloop.first %} is-active{% endif %}">{{ w | strip | escape }}</span>
+      {%- endfor -%}
+    </span>
+    <span class="pill-statement__word">{{ section.settings.after | escape }}</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pill statement",
+  "class": "section-pill",
+  "settings": [
+    { "type": "text", "id": "before", "label": "Text before", "default": "ONE STOP" },
+    { "type": "text", "id": "pill_words", "label": "Rotating pill words", "default": "JEWELLERY, ACCESSORIES, GIFTING", "info": "Comma separated" },
+    { "type": "text", "id": "after", "label": "Text after", "default": "BRAND" },
+    { "type": "color", "id": "pill_bg", "label": "Pill colour", "default": "#9B111E" },
+    { "type": "color", "id": "pill_fg", "label": "Pill text", "default": "#FFFFFF" }
+  ],
+  "presets": [ { "name": "Pill statement" } ]
+}
+{% endschema %}

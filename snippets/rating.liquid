@@ -1,0 +1,31 @@
+{%- comment -%}
+  Reads Shopify's standard review metafields (reviews.rating / reviews.rating_count),
+  which review apps such as Shopify Product Reviews, Judge.me, Loox and Okendo fill in.
+  Falls back to custom.rating (decimal) if you prefer to set it manually.
+  Params: product, compact (bool)
+{%- endcomment -%}
+{%- liquid
+  assign value = nil
+  assign count = 0
+  if product.metafields.reviews.rating.value != blank
+    assign value = product.metafields.reviews.rating.value.rating | round: 1
+    assign count = product.metafields.reviews.rating_count.value | default: 0
+  elsif product.metafields.custom.rating != blank
+    assign value = product.metafields.custom.rating.value | round: 1
+    assign count = product.metafields.custom.rating_count.value | default: 0
+  endif
+-%}
+{%- if value -%}
+  {%- if compact -%}
+    <span class="rating rating--compact" title="{{ value }} out of 5">
+      {% render 'icon', name: 'star' %}<span>{{ value }}</span>
+    </span>
+  {%- else -%}
+    {%- assign pct = value | times: 20 -%}
+    <a href="#Reviews" class="rating" aria-label="Rated {{ value }} out of 5{% if count > 0 %}, {{ count }} reviews{% endif %}">
+      <span class="rating__stars" style="--pct: {{ pct }}%"></span>
+      <span class="rating__value">{{ value }}</span>
+      {%- if count > 0 -%}<span class="rating__count">({{ count }} reviews)</span>{%- endif -%}
+    </a>
+  {%- endif -%}
+{%- endif -%}

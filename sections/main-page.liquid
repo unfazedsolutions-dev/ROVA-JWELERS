@@ -1,0 +1,13 @@
+{% render 'breadcrumbs' %}
+<article class="page-width page-width--narrow main-page">
+  <h1 class="h1 main-page__title" data-split>{{ page.title | escape }}</h1>
+  <div class="rte" data-reveal>{{ page.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "Page content",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

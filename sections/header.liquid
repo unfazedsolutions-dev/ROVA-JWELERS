@@ -1,0 +1,249 @@
+{%- liquid
+  assign aud_active = 1
+  if section.settings.aud2_url != blank and request.path == section.settings.aud2_url
+    assign aud_active = 2
+  endif
+  if aud_active == 2
+    assign nav_menu = section.settings.aud2_menu | default: section.settings.menu
+    assign aud_label = section.settings.aud2_label
+  else
+    assign nav_menu = section.settings.menu
+    assign aud_label = section.settings.aud1_label
+  endif
+  assign menu = linklists[nav_menu]
+  assign words = settings.search_placeholder_words | split: ','
+-%}
+<header class="header" data-header data-sticky="{{ section.settings.sticky }}">
+  <div class="header__bar page-width">
+    <div class="header__left">
+      <button type="button" class="icon-btn header__burger" data-drawer-open="MenuDrawer" aria-label="Open menu" aria-controls="MenuDrawer">
+        {% render 'icon', name: 'menu' %}
+      </button>
+
+      {%- if section.settings.aud1_label != blank -%}
+        <div class="aud-switch" data-dropdown>
+          <button type="button" class="aud-switch__btn" aria-expanded="false" data-dropdown-toggle>
+            {{ aud_label | escape }}<span class="aud-switch__dot">{% render 'icon', name: 'chevron-down' %}</span>
+          </button>
+          <ul class="aud-switch__list" role="list" data-dropdown-panel>
+            <li><a href="{{ section.settings.aud1_url | default: routes.root_url }}" {% if aud_active == 1 %}aria-current="true"{% endif %}>{{ section.settings.aud1_label | escape }}</a></li>
+            {%- if section.settings.aud2_label != blank -%}
+              <li><a href="{{ section.settings.aud2_url }}" {% if aud_active == 2 %}aria-current="true"{% endif %}>{{ section.settings.aud2_label | escape }}</a></li>
+            {%- endif -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if settings.delivery_enable and section.settings.show_eta -%}
+        <div class="eta" data-dropdown>
+          <button type="button" class="eta__btn" aria-expanded="false" data-dropdown-toggle>
+            <span data-eta-label>Check Delivery ETA</span>{% render 'icon', name: 'chevron-down' %}
+          </button>
+          <div class="eta__panel" data-dropdown-panel>
+            <p class="eta__title">Enter your PIN code</p>
+            <form class="pin-form" data-pin-form data-pin-global>
+              <input type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 110020" aria-label="PIN code" required>
+              <button type="submit" class="btn btn--sm">Check</button>
+            </form>
+            <p class="pin-result" data-pin-result></p>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }} home">
+      {%- if settings.logo -%}
+        {{ settings.logo | image_url: width: 600 | image_tag: class: 'header__logo-img', alt: shop.name, loading: 'eager', widths: '200, 300, 400, 600' }}
+      {%- else -%}
+        <span class="header__logo-text">{{ shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="header__icons">
+      <button type="button" class="icon-btn" data-search-open aria-label="Search">{% render 'icon', name: 'search' %}</button>
+      <a href="{{ section.settings.wishlist_page.url | default: '/pages/wishlist' }}" class="icon-btn icon-btn--count" aria-label="Wishlist">
+        {% render 'icon', name: 'heart' %}<span class="count" data-wishlist-count hidden>0</span>
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-btn hide-sm" aria-label="Account">{% render 'icon', name: 'user' %}</a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="icon-btn icon-btn--count" data-cart-open aria-label="Bag">
+        {% render 'icon', name: 'bag' %}<span class="count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  {%- if section.settings.show_nav and menu.links.size > 0 -%}
+    <nav class="header__nav page-width hide-sm" aria-label="Main">
+      <ul class="nav" role="list">
+        {%- for link in menu.links -%}
+          {%- assign promo_count = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign bt = block.settings.menu_item | downcase | strip -%}
+            {%- assign lt = link.title | downcase | strip -%}
+            {%- if bt == lt -%}{%- assign promo_count = promo_count | plus: 1 -%}{%- endif -%}
+          {%- endfor -%}
+          <li class="nav__item{% if link.links.size > 0 or promo_count > 0 %} has-mega{% endif %}">
+            <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}">{{ link.title | escape }}</a>
+            {%- if link.links.size > 0 or promo_count > 0 -%}
+              <div class="mega" role="region" aria-label="{{ link.title | escape }}">
+                <div class="mega__inner page-width">
+                  <div class="mega__cols">
+                    {%- for child in link.links -%}
+                      <div class="mega__col">
+                        <a href="{{ child.url }}" class="mega__heading">{{ child.title | escape }}</a>
+                        {%- if child.links.size > 0 -%}
+                          <ul role="list">
+                            {%- for g in child.links -%}<li><a href="{{ g.url }}">{{ g.title | escape }}</a></li>{%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                  <div class="mega__promos">
+                    {%- for block in section.blocks -%}
+                      {%- assign bt = block.settings.menu_item | downcase | strip -%}
+                      {%- assign lt = link.title | downcase | strip -%}
+                      {%- if bt == lt -%}
+                        {%- if block.type == 'mega_image' -%}
+                          <a href="{{ block.settings.link | default: link.url }}" class="mega__promo" {{ block.shopify_attributes }}>
+                            {%- if block.settings.image -%}
+                              {{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250, 400, 500', sizes: '240px' }}
+                            {%- else -%}
+                              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                            {%- endif -%}
+                            <span>{{ block.settings.title | escape }}</span>
+                          </a>
+                        {%- elsif block.type == 'mega_products' and block.settings.collection != blank -%}
+                          <div class="mega__products" {{ block.shopify_attributes }}>
+                            <p class="mega__heading">{{ block.settings.title | escape }}</p>
+                            {%- for p in block.settings.collection.products limit: 2 -%}
+                              <a href="{{ p.url }}" class="mega__product">
+                                {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy' }}{%- endif -%}
+                                <span>{{ p.title | escape }}<b>{{ p.price | money }}</b></span>
+                              </a>
+                            {%- endfor -%}
+                          </div>
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+
+  {%- if section.settings.show_search_bar -%}
+    <div class="header__search page-width" data-header-search>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="searchbar" data-search-open-on-focus>
+        <input type="hidden" name="type" value="product">
+        <span class="searchbar__icon">{% render 'icon', name: 'search' %}</span>
+        <input type="search" name="q" class="searchbar__input" aria-label="Search" autocomplete="off"
+          placeholder="Search" data-rotating-placeholder="{{ words | join: '|' | escape }}">
+      </form>
+    </div>
+  {%- endif -%}
+</header>
+
+{%- comment -%} Mobile / side drawer menu {%- endcomment -%}
+<div class="drawer drawer--left" id="MenuDrawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      {%- if section.settings.aud2_label != blank -%}
+        <div class="tabs tabs--drawer" role="tablist">
+          <button type="button" role="tab" class="tabs__btn{% if aud_active == 1 %} is-active{% endif %}" data-tab-target="DrawerAud1" aria-selected="{% if aud_active == 1 %}true{% else %}false{% endif %}">{{ section.settings.aud1_label | escape }}</button>
+          <button type="button" role="tab" class="tabs__btn{% if aud_active == 2 %} is-active{% endif %}" data-tab-target="DrawerAud2" aria-selected="{% if aud_active == 2 %}true{% else %}false{% endif %}">{{ section.settings.aud2_label | escape }}</button>
+        </div>
+      {%- else -%}
+        <span class="drawer__title">Menu</span>
+      {%- endif -%}
+      <button type="button" class="icon-btn" data-drawer-close aria-label="Close menu">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      {%- for n in (1..2) -%}
+        {%- if n == 1 -%}
+          {%- assign dmenu = linklists[section.settings.menu] -%}
+        {%- else -%}
+          {%- if section.settings.aud2_label == blank -%}{%- break -%}{%- endif -%}
+          {%- assign dmenu_handle = section.settings.aud2_menu | default: section.settings.menu -%}
+          {%- assign dmenu = linklists[dmenu_handle] -%}
+        {%- endif -%}
+        <div class="tabs__panel{% if aud_active == n %} is-active{% endif %}" id="DrawerAud{{ n }}" role="tabpanel">
+          <ul class="mnav" role="list">
+            {%- for link in dmenu.links -%}
+              <li>
+                {%- if link.links.size > 0 -%}
+                  <details class="mnav__details">
+                    <summary class="mnav__link">{{ link.title | escape }}{% render 'icon', name: 'plus' %}</summary>
+                    <ul role="list" class="mnav__sub">
+                      <li><a href="{{ link.url }}">View all {{ link.title | escape }}</a></li>
+                      {%- for child in link.links -%}
+                        <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a href="{{ link.url }}" class="mnav__link">{{ link.title | escape }}</a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+      <div class="drawer__foot">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="mnav__util">{% render 'icon', name: 'user' %}{% if customer %}My account{% else %}Log in / Sign up{% endif %}</a>
+        {%- endif -%}
+        <a href="{{ section.settings.wishlist_page.url | default: '/pages/wishlist' }}" class="mnav__util">{% render 'icon', name: 'heart' %}Wishlist</a>
+        {% render 'social-icons' %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_nav", "label": "Show desktop menu bar with mega menus", "default": true },
+    { "type": "checkbox", "id": "show_search_bar", "label": "Show search bar under header", "default": true },
+    { "type": "checkbox", "id": "show_eta", "label": "Show 'Check Delivery ETA' pill", "default": true },
+    { "type": "page", "id": "wishlist_page", "label": "Wishlist page", "info": "Create a page using the 'page.wishlist' template." },
+    { "type": "header", "content": "Audience switcher" },
+    { "type": "paragraph", "content": "The WOMEN / MEN style dropdown beside the menu icon. Each audience can have its own landing page and menu." },
+    { "type": "text", "id": "aud1_label", "label": "Audience 1 label", "default": "WOMEN" },
+    { "type": "url", "id": "aud1_url", "label": "Audience 1 link" },
+    { "type": "text", "id": "aud2_label", "label": "Audience 2 label", "default": "MEN" },
+    { "type": "url", "id": "aud2_url", "label": "Audience 2 link", "info": "e.g. a page or collection for men" },
+    { "type": "link_list", "id": "aud2_menu", "label": "Audience 2 menu" }
+  ],
+  "blocks": [
+    {
+      "type": "mega_image",
+      "name": "Mega menu image",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Show under menu item", "info": "Type the exact menu item title, e.g. Jewellery" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Caption", "default": "Shop the edit" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "mega_products",
+      "name": "Mega menu products",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Show under menu item" },
+        { "type": "text", "id": "title", "label": "Heading", "default": "Featured" },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

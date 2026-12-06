@@ -1,0 +1,23 @@
+{%- if settings.cart_reward_enable and settings.cart_reward_threshold > 0 -%}
+  {%- liquid
+    assign threshold = settings.cart_reward_threshold | times: 100
+    assign remaining = threshold | minus: cart.total_price
+    assign pct = cart.total_price | times: 100 | divided_by: threshold
+    if pct > 100
+      assign pct = 100
+    endif
+    assign remaining_money = remaining | money
+    assign amount_html = '<b>' | append: remaining_money | append: '</b>'
+  -%}
+  <div class="reward{% if remaining <= 0 %} is-unlocked{% endif %}">
+    <p class="reward__text">
+      {% render 'icon', name: 'gift' %}
+      {%- if remaining > 0 -%}
+        {{ settings.cart_reward_message | escape | replace: '[amount]', amount_html }}
+      {%- else -%}
+        {{ settings.cart_reward_success | escape }}
+      {%- endif -%}
+    </p>
+    <div class="reward__bar"><i style="width: {{ pct }}%"></i></div>
+  </div>
+{%- endif -%}

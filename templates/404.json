@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-404", "settings": {} },
+    "trending": { "type": "collection-showcase", "settings": { "heading": "Trending now", "layout": "carousel", "limit": 8 } }
+  },
+  "order": ["main", "trending"]
+}

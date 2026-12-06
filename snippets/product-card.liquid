@@ -1,0 +1,96 @@
+{%- comment -%}
+  Product card.
+  Params: product (required), lazy (bool, default true), index (number)
+{%- endcomment -%}
+{%- liquid
+  assign loading_mode = 'lazy'
+  if lazy == false
+    assign loading_mode = 'eager'
+  endif
+  assign img_alt = product.featured_media.alt | default: product.title | escape
+  assign img = product.featured_media.preview_image
+  assign img2 = nil
+  if settings.card_hover_image and product.media.size > 1
+    assign img2 = product.media[1].preview_image
+  endif
+
+  assign badge = ''
+  assign tag_prefix = settings.badge_tag_prefix | default: 'badge:'
+  for tag in product.tags
+    if tag contains tag_prefix
+      assign badge = tag | remove_first: tag_prefix | strip
+      break
+    endif
+  endfor
+  if badge == '' and product.metafields.custom.badge != blank
+    assign badge = product.metafields.custom.badge.value
+  endif
+  if badge == '' and settings.badge_new_tag != blank and product.tags contains settings.badge_new_tag
+    assign badge = 'New'
+  endif
+  if product.available == false
+    assign badge = 'Sold out'
+  endif
+
+  assign first_available = product.selected_or_first_available_variant
+  assign single_variant = false
+  if product.has_only_default_variant or product.variants.size == 1
+    assign single_variant = true
+  endif
+-%}
+<article class="card" data-product-card data-handle="{{ product.handle }}" {% if settings.enable_tilt %}data-tilt{% endif %}>
+  <div class="card__media">
+    <a href="{{ product.url }}" class="card__img-link" aria-label="{{ product.title | escape }}" tabindex="-1">
+      {%- if img -%}
+        {{ img | image_url: width: 720 | image_tag:
+          widths: '240, 360, 480, 600, 720',
+          sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw',
+          loading: loading_mode,
+          class: 'card__img card__img--primary',
+          alt: img_alt
+        }}
+        {%- if img2 -%}
+          {{ img2 | image_url: width: 720 | image_tag:
+            widths: '240, 360, 480, 600, 720',
+            sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw',
+            loading: 'lazy',
+            class: 'card__img card__img--secondary',
+            alt: ''
+          }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'card__img placeholder-svg' }}
+      {%- endif -%}
+    </a>
+
+    {%- if badge != '' -%}
+      <span class="card__badge{% if product.available == false %} card__badge--muted{% endif %}">{{ badge | escape }}</span>
+    {%- endif -%}
+
+    {%- if settings.card_show_wishlist -%}
+      {% render 'wishlist-button', product: product, class: 'card__wish' %}
+    {%- endif -%}
+
+    {%- if settings.card_quick_add and product.available -%}
+      {%- if single_variant -%}
+        <button type="button" class="card__quick" data-quick-add="{{ first_available.id }}" aria-label="Add {{ product.title | escape }} to bag">
+          {% render 'icon', name: 'bag' %}
+        </button>
+      {%- else -%}
+        <button type="button" class="card__quick" data-quick-view="{{ product.url }}" aria-label="Choose options for {{ product.title | escape }}">
+          {% render 'icon', name: 'bag' %}
+        </button>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  <div class="card__info">
+    <div class="card__row">
+      <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+      {%- if settings.card_show_rating -%}
+        {% render 'rating', product: product, compact: true %}
+      {%- endif -%}
+    </div>
+    {% render 'price', product: product, show_badge: settings.card_show_discount %}
+  </div>
+</article>

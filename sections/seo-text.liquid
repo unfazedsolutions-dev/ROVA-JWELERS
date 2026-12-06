@@ -1,0 +1,23 @@
+<section class="section seo-card-wrap">
+  <div class="page-width">
+    <div class="seo-card" data-reveal>
+      <h2 class="h3 seo-card__title">{{ section.settings.heading | escape }}</h2>
+      <div class="seo-card__body rte" data-clamp>
+        {{ section.settings.text }}
+      </div>
+      <button type="button" class="link-underline seo-card__more" data-clamp-toggle aria-expanded="false">Read more</button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SEO text card",
+  "class": "section-seo",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop fashion jewellery online" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Welcome to our store — your destination for trend-led, everyday jewellery.</p><p>Use this space to describe your brand, your materials, your best-selling categories and what makes your pieces different. Search engines read this text, so mention the products people search for.</p><p>Keep it honest and helpful: delivery, care, gifting and exchanges are great topics.</p>" }
+  ],
+  "presets": [ { "name": "SEO text card" } ]
+}
+{% endschema %}

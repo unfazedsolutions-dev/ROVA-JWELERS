@@ -1,0 +1,15 @@
+{%- assign ph = 'product-' | append: index -%}
+<article class="card card--placeholder">
+  <div class="card__media">
+    <span class="card__img-link">{{ ph | placeholder_svg_tag: 'card__img placeholder-svg' }}</span>
+    <span class="card__wish wish-btn" aria-hidden="true">{% render 'icon', name: 'heart' %}</span>
+    <span class="card__quick" aria-hidden="true">{% render 'icon', name: 'bag' %}</span>
+  </div>
+  <div class="card__info">
+    <div class="card__row">
+      <h3 class="card__title">Product title</h3>
+      <span class="rating rating--compact">{% render 'icon', name: 'star' %}<span>4.{{ index | plus: 3 }}</span></span>
+    </div>
+    <div class="price"><span class="price__current">{{ 74900 | money }}</span><s class="price__compare">{{ 98000 | money }}</s><span class="price__badge">24% OFF</span></div>
+  </div>
+</article>

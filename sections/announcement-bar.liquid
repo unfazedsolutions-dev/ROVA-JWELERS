@@ -1,0 +1,52 @@
+{%- if section.blocks.size > 0 -%}
+<div class="announcement" style="--ann-bg: {{ section.settings.bg }}; --ann-fg: {{ section.settings.fg }}; --ann-speed: {{ section.settings.speed }}s" {{ section.shopify_attributes }}>
+  <div class="announcement__track" data-marquee>
+    {%- for i in (1..2) -%}
+      <div class="announcement__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <span class="announcement__item" {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>
+            {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}"{% if i == 2 %} tabindex="-1"{% endif %}>{{ block.settings.text | escape }}</a>{%- else -%}{{ block.settings.text | escape }}{%- endif -%}
+          </span>
+          <span class="announcement__dot" aria-hidden="true">•</span>
+        {%- endfor -%}
+        {%- for block in section.blocks -%}
+          <span class="announcement__item" aria-hidden="true">{{ block.settings.text | escape }}</span>
+          <span class="announcement__dot" aria-hidden="true">•</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "section-announcement",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Background", "default": "#6B0A14" },
+    { "type": "color", "id": "fg", "label": "Text", "default": "#FFFFFF" },
+    { "type": "range", "id": "speed", "label": "Scroll duration (lower is faster)", "min": 10, "max": 90, "step": 5, "unit": "s", "default": 40 }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free gift on orders above ₹699" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        { "type": "message", "settings": { "text": "FREE JEWELLERY WORTH ₹799 ON ORDERS ABOVE ₹699" } },
+        { "type": "message", "settings": { "text": "FREE GIFT POUCH ON ORDERS ABOVE ₹1299" } },
+        { "type": "message", "settings": { "text": "FREE SUNGLASSES ON ORDERS ABOVE ₹2000" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

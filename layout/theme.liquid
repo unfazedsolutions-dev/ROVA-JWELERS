@@ -1,0 +1,120 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" data-reduced-motion="{{ settings.reduced_motion | default: 'gentle' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+    {% render 'fonts' %}
+    {% render 'css-variables' %}
+
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "{{ 'three.module.min.js' | asset_url }}",
+          "three-room-environment": "{{ 'three-room-environment.js' | asset_url }}"
+        }
+      }
+    </script>
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      // Failsafe: if scripts fail to load, never leave content hidden behind reveal animations
+      setTimeout(function () { if (!window.__themeBooted) document.documentElement.classList.add('no-motion'); }, 3000);
+      window.theme = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }},
+          search: {{ routes.search_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }},
+          recommendations: {{ routes.product_recommendations_url | json }}
+        },
+        moneyFormat: {{ shop.money_format | json }},
+        cartType: {{ settings.cart_type | json }},
+        reward: {
+          enabled: {{ settings.cart_reward_enable | json }},
+          threshold: {{ settings.cart_reward_threshold | default: 0 | times: 100 | json }},
+          message: {{ settings.cart_reward_message | json }},
+          success: {{ settings.cart_reward_success | json }}
+        },
+        delivery: {
+          serviceable: {{ settings.delivery_serviceable_prefixes | json }},
+          metro: {{ settings.delivery_metro_prefixes | json }},
+          minDays: {{ settings.delivery_min_days | json }},
+          maxDays: {{ settings.delivery_max_days | json }},
+          metroDays: {{ settings.delivery_metro_days | json }}
+        },
+        motion: {
+          reveal: {{ settings.enable_reveal | json }},
+          tilt: {{ settings.enable_tilt | json }},
+          parallax: {{ settings.enable_parallax | json }},
+          reduced: {{ settings.reduced_motion | default: 'gentle' | json }}
+        },
+        cartCount: {{ cart.item_count | json }},
+        cartTotal: {{ cart.total_price | json }}
+      };
+    </script>
+
+    <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'gsap-scrolltrigger.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}">
+    <a class="skip-link visually-hidden" href="#MainContent">Skip to content</a>
+
+    {%- if settings.enable_preloader and request.design_mode == false -%}
+      {% render 'preloader' %}
+    {%- endif -%}
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    {% render 'search-overlay' %}
+    {% render 'quick-view-modal' %}
+    {% render 'floating-ui' %}
+
+    <div class="toast" id="Toast" role="status" aria-live="polite" hidden></div>
+    <div class="page-overlay" data-overlay hidden></div>
+
+    {%- if template.name == 'product' -%}
+      {% render 'structured-data', type: 'product' %}
+    {%- endif -%}
+    {% render 'structured-data', type: 'organization' %}
+  </body>
+</html>

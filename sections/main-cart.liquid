@@ -1,0 +1,31 @@
+<section class="page-width cart-page" id="MainCart" data-cart-page>
+  <h1 class="h1 cart-page__title">Your bag</h1>
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-empty">
+      <span class="cart-empty__icon">{% render 'icon', name: 'bag' %}</span>
+      <p class="h3">Your bag is empty</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Continue shopping</a>
+      {%- if shop.customer_accounts_enabled and customer == nil -%}
+        <p class="muted">Have an account? <a class="link-underline" href="{{ routes.account_login_url }}">Log in</a> to check out faster.</p>
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <div class="cart-page__grid">
+      <div>
+        {% render 'cart-reward' %}
+        {% render 'cart-items', context: 'page' %}
+      </div>
+      <aside class="cart-page__summary">
+        {% render 'cart-summary' %}
+      </aside>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

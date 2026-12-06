@@ -1,0 +1,12 @@
+{%- comment -%}
+  Delivery estimate checker. Rules come from Theme settings → Delivery estimate.
+  It estimates dates from your configured days; it does not query a courier.
+{%- endcomment -%}
+<div class="pincode">
+  <p class="pincode__title">{% render 'icon', name: 'truck' %}Check delivery date</p>
+  <form class="pin-form" data-pin-form>
+    <input type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Enter PIN code" aria-label="PIN code" required>
+    <button type="submit" class="btn btn--outline btn--sm">Check</button>
+  </form>
+  <p class="pin-result" data-pin-result aria-live="polite"></p>
+</div>

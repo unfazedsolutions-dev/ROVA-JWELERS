@@ -1,0 +1,26 @@
+<div class="cart-summary">
+  {%- if cart.cart_level_discount_applications.size > 0 -%}
+    <ul class="cart-summary__discounts" role="list">
+      {%- for d in cart.cart_level_discount_applications -%}
+        <li>{% render 'icon', name: 'gift' %}{{ d.title | escape }}<span>−{{ d.total_allocated_amount | money }}</span></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+  {%- if cart.total_discount > 0 -%}
+    <p class="cart-summary__row cart-summary__save">You save <b>{{ cart.total_discount | money }}</b></p>
+  {%- endif -%}
+  <p class="cart-summary__row cart-summary__total"><span>Subtotal</span><b>{{ cart.total_price | money_with_currency }}</b></p>
+  <p class="cart-summary__note">Taxes included. Discount codes and shipping calculated at checkout.</p>
+  <form action="{{ routes.cart_url }}" method="post" class="cart-summary__form">
+    {%- if settings.cart_note -%}
+      <details class="cart-note">
+        <summary>Add a gift note</summary>
+        <textarea name="note" rows="3" data-cart-note aria-label="Order note">{{ cart.note }}</textarea>
+      </details>
+    {%- endif -%}
+    <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--block">Checkout securely</button>
+  </form>
+  {%- if additional_checkout_buttons -%}
+    <div class="cart-summary__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+  {%- endif -%}
+</div>

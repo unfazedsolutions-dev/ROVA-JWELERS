@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "form": { "type": "contact-form", "settings": {} },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How can I track my order?", "answer": "<p>Once your order ships you'll receive a tracking link by email and SMS.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "How do I request an exchange?", "answer": "<p>Write to us with your order number and we'll guide you.</p>" } }
+      },
+      "block_order": ["q1", "q2"],
+      "settings": { "heading": "Quick answers" }
+    }
+  },
+  "order": ["form", "faq"]
+}

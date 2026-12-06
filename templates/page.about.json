@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "blocks": {
+        "h": { "type": "heading", "settings": { "heading": "About us" } },
+        "t": { "type": "text", "settings": { "text": "<p>Write the story of your brand here — why you started, what you make and who you make it for.</p>" } }
+      },
+      "block_order": ["h", "t"],
+      "settings": { "align": "center", "scheme": "light" }
+    },
+    "story": { "type": "image-with-text", "settings": { "eyebrow": "Our craft", "heading": "Designed in-house, finished by hand", "button": "Shop the collection" } },
+    "story2": { "type": "image-with-text", "settings": { "eyebrow": "Our promise", "heading": "Jewellery you can wear every day", "image_position": "right", "scheme": "soft", "button": "" } },
+    "main": { "type": "main-page", "settings": {} },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "name": "Aanya" } },
+        "r2": { "type": "review", "settings": { "name": "Rishabh", "text": "Nice weight, sits well and doesn't feel cheap at all." } },
+        "r3": { "type": "review", "settings": { "name": "Meera", "text": "Packaging was gorgeous — gifted it and she loved it." } }
+      },
+      "block_order": ["r1", "r2", "r3"],
+      "settings": {}
+    }
+  },
+  "order": ["intro", "story", "story2", "main", "reviews"]
+}

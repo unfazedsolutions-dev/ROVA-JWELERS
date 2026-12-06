@@ -1,0 +1,137 @@
+{%- liquid
+  assign s = section.settings
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+<div class="collection-page" data-collection-section data-section-id="{{ section.id }}">
+  {%- if s.show_banner -%}
+    <header class="coll-hero{% if collection.image or s.fallback_image %} coll-hero--image{% endif %}">
+      {%- if collection.image -%}
+        <div class="coll-hero__media" data-parallax="0.2">{{ collection.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', alt: collection.title }}</div>
+      {%- elsif s.fallback_image -%}
+        <div class="coll-hero__media" data-parallax="0.2">{{ s.fallback_image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', alt: collection.title }}</div>
+      {%- endif -%}
+      <div class="coll-hero__copy page-width">
+        <span class="showcase__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>
+        <h1 class="h1 coll-hero__title" data-split>{{ collection.title | escape }}</h1>
+        {%- if s.show_description and collection.description != blank -%}
+          <div class="coll-hero__desc rte">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+    </header>
+  {%- endif -%}
+
+  {% render 'breadcrumbs' %}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="page-width">
+      <div class="subcoll scroller">
+        {%- for block in section.blocks -%}
+          {%- assign c = block.settings.collection -%}
+          <a href="{{ c.url | default: '#' }}" class="subcoll__item{% if c.handle == collection.handle %} is-active{% endif %}" {{ block.shopify_attributes }}>
+            <span class="subcoll__img">
+              {%- if block.settings.image -%}
+                {{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              {%- elsif c.featured_image -%}
+                {{ c.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </span>
+            <span>{{ block.settings.title | default: c.title | default: 'Sub-collection' | escape }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- paginate collection.products by s.per_page -%}
+    <div class="page-width coll-layout{% if s.filter_layout == 'drawer' %} coll-layout--drawer{% endif %}">
+      {%- if s.enable_filters -%}
+        {% render 'facets', results: collection, sort_by: sort_by, enable_sort: s.enable_sort, filter_layout: s.filter_layout, product_count: collection.products_count %}
+      {%- endif -%}
+
+      <div class="coll-results" data-results>
+        <div class="coll-toolbar">
+          <p class="coll-count" data-count>{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+          <button type="button" class="btn btn--outline btn--sm coll-filter-btn{% if s.filter_layout == 'sidebar' %} hide-lg{% endif %}" data-drawer-open="FacetDrawer">{% render 'icon', name: 'filter' %}Filter &amp; sort</button>
+          <div class="grid-toggle hide-sm" role="group" aria-label="Grid density">
+            <button type="button" data-grid-cols="3" aria-label="3 columns"><i></i><i></i><i></i></button>
+            <button type="button" data-grid-cols="4" class="is-active" aria-label="4 columns"><i></i><i></i><i></i><i></i></button>
+          </div>
+        </div>
+
+        {%- if collection.products.size == 0 -%}
+          <div class="empty-state">
+            <p class="h3">No products found</p>
+            <p>Try removing some filters.</p>
+            <a class="btn btn--outline" href="{{ collection.url }}">Clear all</a>
+          </div>
+        {%- else -%}
+          <div class="product-grid coll-grid" style="--cols: {{ s.columns }}" data-product-grid data-stagger>
+            {%- for product in collection.products -%}
+              {%- liquid
+                assign eager = false
+                if forloop.index <= 4
+                  assign eager = true
+                endif
+              -%}
+              {%- if eager -%}
+                {% render 'product-card', product: product, lazy: false %}
+              {%- else -%}
+                {% render 'product-card', product: product %}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if paginate.pages > 1 -%}
+          {%- if s.pagination == 'load_more' and paginate.next -%}
+            <div class="load-more">
+              <p class="load-more__count">Showing {{ paginate.current_offset | plus: collection.products.size }} of {{ paginate.items }}</p>
+              <span class="load-more__bar"><i style="width: {{ paginate.current_offset | plus: collection.products.size | times: 100 | divided_by: paginate.items }}%"></i></span>
+              <button type="button" class="btn btn--outline" data-load-more="{{ paginate.next.url }}">Load more</button>
+            </div>
+          {%- endif -%}
+          <div class="{% if s.pagination == 'load_more' %}visually-hidden{% endif %}">
+            {% render 'pagination', paginate: paginate %}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection products",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "checkbox", "id": "show_banner", "label": "Show collection banner", "default": true },
+    { "type": "image_picker", "id": "fallback_image", "label": "Banner image when the collection has none" },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "enable_filters", "label": "Enable filtering", "default": true, "info": "Configure filters with the Shopify Search & Discovery app." },
+    { "type": "checkbox", "id": "enable_sort", "label": "Enable sorting", "default": true },
+    {
+      "type": "select", "id": "filter_layout", "label": "Desktop filter layout", "default": "sidebar",
+      "options": [ { "value": "sidebar", "label": "Sidebar" }, { "value": "drawer", "label": "Drawer" } ]
+    },
+    {
+      "type": "select", "id": "pagination", "label": "Pagination", "default": "load_more",
+      "options": [ { "value": "load_more", "label": "Load more button" }, { "value": "numbers", "label": "Page numbers" } ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subcollection",
+      "name": "Sub-collection chip",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Custom title" },
+        { "type": "image_picker", "id": "image", "label": "Thumbnail" }
+      ]
+    }
+  ]
+}
+{% endschema %}

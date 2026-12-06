@@ -1,0 +1,33 @@
+{%- comment -%}
+  Params: product, variant (optional), show_badge (bool), large (bool)
+{%- endcomment -%}
+{%- liquid
+  if variant
+    assign target = variant
+  else
+    assign target = product.selected_or_first_available_variant
+  endif
+  assign price = target.price
+  assign compare = target.compare_at_price
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+    assign saving = compare | minus: price | times: 100.0 | divided_by: compare | round
+  endif
+  assign varies = false
+  if variant == nil and product.price_varies
+    assign varies = true
+  endif
+-%}
+<div class="price{% if large %} price--large{% endif %}" data-price>
+  <span class="price__current">
+    {%- if varies -%}From {% endif -%}
+    {{ price | money }}
+  </span>
+  {%- if on_sale -%}
+    <s class="price__compare"><span class="visually-hidden">Regular price</span>{{ compare | money }}</s>
+    {%- if show_badge -%}
+      <span class="price__badge">{{ saving }}% OFF</span>
+    {%- endif -%}
+  {%- endif -%}
+</div>

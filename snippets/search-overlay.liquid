@@ -1,0 +1,37 @@
+<div class="search-overlay" id="SearchOverlay" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-overlay__panel">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__form">
+      <input type="hidden" name="type" value="product">
+      <input type="hidden" name="options[prefix]" value="last">
+      <span class="search-overlay__icon">{% render 'icon', name: 'search' %}</span>
+      <input
+        type="search"
+        name="q"
+        class="search-overlay__input"
+        placeholder="Search for products"
+        autocomplete="off"
+        aria-label="Search"
+        data-predictive-input
+      >
+      <button type="button" class="icon-btn" data-search-close aria-label="Close search">{% render 'icon', name: 'close' %}</button>
+    </form>
+    <div class="search-overlay__results" data-predictive-results aria-live="polite">
+      {%- assign trending = linklists['search-trending'] -%}
+      <div class="search-overlay__trending">
+        <p class="eyebrow">Trending searches</p>
+        <div class="chip-row">
+          {%- if trending.links.size > 0 -%}
+            {%- for link in trending.links -%}
+              <a class="chip" href="{{ link.url }}">{{ link.title }}</a>
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign words = settings.search_placeholder_words | split: ',' -%}
+            {%- for w in words -%}
+              <a class="chip" href="{{ routes.search_url }}?q={{ w | strip | url_encode }}&type=product">{{ w | strip }}</a>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

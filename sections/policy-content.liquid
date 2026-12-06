@@ -1,0 +1,50 @@
+{%- comment -%}
+  Shows a store policy written in Shopify Admin → Settings → Policies,
+  so the legal text is managed in one place and never hard-coded in the theme.
+{%- endcomment -%}
+{%- liquid
+  case section.settings.policy
+    when 'privacy'
+      assign pol = shop.privacy_policy
+    when 'terms'
+      assign pol = shop.terms_of_service
+    when 'refund'
+      assign pol = shop.refund_policy
+    when 'shipping'
+      assign pol = shop.shipping_policy
+    when 'contact'
+      assign pol = shop.contact_policy
+  endcase
+-%}
+{% render 'breadcrumbs' %}
+<article class="page-width page-width--narrow main-page">
+  <h1 class="h1 main-page__title">{{ pol.title | default: page.title | escape }}</h1>
+  {%- if pol.body != blank -%}
+    <div class="rte">{{ pol.body }}</div>
+  {%- elsif page.content != blank -%}
+    <div class="rte">{{ page.content }}</div>
+  {%- else -%}
+    <div class="empty-state">
+      <p>This policy hasn't been written yet. Add it in Shopify Admin → Settings → Policies.</p>
+    </div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Store policy",
+  "class": "section-policy",
+  "settings": [
+    {
+      "type": "select", "id": "policy", "label": "Policy", "default": "privacy",
+      "options": [
+        { "value": "privacy", "label": "Privacy policy" },
+        { "value": "terms", "label": "Terms of service" },
+        { "value": "refund", "label": "Refund policy" },
+        { "value": "shipping", "label": "Shipping policy" },
+        { "value": "contact", "label": "Contact information" }
+      ]
+    }
+  ]
+}
+{% endschema %}
