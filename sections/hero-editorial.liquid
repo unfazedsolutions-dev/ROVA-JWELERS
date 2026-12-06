@@ -1,0 +1,230 @@
+{%- comment -%}
+  Editorial photo hero: arched lead photo + overlapping detail photo, crossfading slides,
+  serif headline, "shop the look" card. Each slide falls back to the bundled photos
+  (assets/hero-editorial-N.jpg / -Nb.jpg) until you pick your own images in the theme editor.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign points = s.points | split: '|'
+  assign slide_count = section.blocks.size
+  case s.heading_font
+    when 'playfair'
+      assign serif_family = 'Playfair Display'
+      assign serif_query = 'Playfair+Display:ital,wght@0,500;0,600;1,500'
+    when 'bodoni'
+      assign serif_family = 'Bodoni Moda'
+      assign serif_query = 'Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500'
+    else
+      assign serif_family = 'Cormorant Garamond'
+      assign serif_query = 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600'
+  endcase
+-%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ serif_query }}&display=swap">
+{{ 'hero-editorial.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="hero-ed"
+  data-hero-ed
+  data-autoplay="{{ s.autoplay }}"
+  data-speed="{{ s.speed }}"
+  style="--he-bg: {{ s.bg }}; --he-fg: {{ s.text_color }}; --he-accent: {{ s.accent_color }}; --he-serif: '{{ serif_family }}', Georgia, 'Times New Roman', serif; --he-speed: {{ s.speed }}s;"
+  aria-roledescription="carousel"
+  aria-label="{{ s.heading_1 | escape }} {{ s.heading_2 | escape }}"
+>
+  <div class="hero-ed__glow" aria-hidden="true"></div>
+
+  {%- comment -%} ---------- photos ---------- {%- endcomment -%}
+  <div class="hero-ed__visual">
+    <div class="hero-ed__ring" aria-hidden="true"></div>
+
+    <div class="hero-ed__frame hero-ed__frame--main">
+      {%- for block in section.blocks -%}
+        {%- assign n = forloop.index -%}
+        {%- assign alt = block.settings.caption | default: s.heading_1 | escape -%}
+        {%- if forloop.first -%}{%- assign load = 'eager' -%}{%- else -%}{%- assign load = 'lazy' -%}{%- endif -%}
+        <div class="hero-ed__slide{% if forloop.first %} is-active{% endif %}" data-slide="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1600 | image_tag:
+              widths: '600, 900, 1200, 1600',
+              sizes: '(min-width: 990px) 42vw, 100vw',
+              loading: load,
+              class: 'hero-ed__img',
+              alt: alt
+            }}
+          {%- elsif n <= 3 -%}
+            {%- assign fallback = 'hero-editorial-' | append: n | append: '.jpg' -%}
+            <img class="hero-ed__img" src="{{ fallback | asset_url }}" alt="{{ alt }}" width="1400" height="2100"
+              {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'hero-ed__img placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+      <span class="hero-ed__frame-shade" aria-hidden="true"></span>
+    </div>
+
+    <div class="hero-ed__frame hero-ed__frame--detail" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        {%- assign n = forloop.index -%}
+        <div class="hero-ed__slide{% if forloop.first %} is-active{% endif %}" data-slide="{{ forloop.index0 }}">
+          {%- if block.settings.image_detail != blank -%}
+            {{ block.settings.image_detail | image_url: width: 900 | image_tag: widths: '400, 600, 900', sizes: '(min-width: 990px) 16vw, 1px', loading: 'lazy', class: 'hero-ed__img', alt: '' }}
+          {%- elsif n <= 3 -%}
+            {%- assign fallback = 'hero-editorial-' | append: n | append: 'b.jpg' -%}
+            <img class="hero-ed__img" src="{{ fallback | asset_url }}" alt="" loading="lazy" width="900" height="900">
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} caption chip + shop-the-look card, one per slide {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <div class="hero-ed__tags{% if forloop.first %} is-active{% endif %}" data-slide="{{ forloop.index0 }}">
+        {%- if b.caption != blank -%}
+          <a class="hero-ed__caption" href="{{ b.link | default: routes.all_products_collection_url }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>
+            <span class="hero-ed__caption-dot"></span>{{ b.caption | escape }}
+          </a>
+        {%- endif -%}
+        {%- if b.product != blank -%}
+          {%- assign p = b.product -%}
+          <a class="hero-ed__look" href="{{ p.url }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>
+            <span class="hero-ed__look-media">
+              {%- if p.featured_media -%}
+                {{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              {%- endif -%}
+            </span>
+            <span class="hero-ed__look-info">
+              <span class="hero-ed__look-label">{{ s.look_label | escape }}</span>
+              <span class="hero-ed__look-title">{{ p.title | escape }}</span>
+              <span class="hero-ed__look-price">{{ p.price | money }}
+                {%- if p.compare_at_price > p.price %} <s>{{ p.compare_at_price | money }}</s>{% endif -%}
+              </span>
+            </span>
+            <span class="hero-ed__look-arrow" aria-hidden="true">{% render 'icon', name: 'chevron-right' %}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} ---------- copy ---------- {%- endcomment -%}
+  <div class="hero-ed__copy">
+    {%- if s.eyebrow != blank -%}
+      <p class="hero-ed__eyebrow" data-in style="--d: 0"><span></span>{{ s.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    <h1 class="hero-ed__title">
+      <span class="hero-ed__t1" data-split>{{ s.heading_1 | escape }}</span>
+      {%- if s.heading_2 != blank -%}
+        <em class="hero-ed__t2" data-split>{{ s.heading_2 | escape }}</em>
+      {%- endif -%}
+    </h1>
+
+    {%- if s.subheading != blank -%}
+      <p class="hero-ed__sub" data-in style="--d: 2">{{ s.subheading | escape }}</p>
+    {%- endif -%}
+
+    <div class="hero-ed__ctas" data-in style="--d: 3">
+      {%- if s.btn1_label != blank -%}
+        <a href="{{ s.btn1_link | default: routes.all_products_collection_url }}" class="hero-ed__btn btn--magnetic">
+          {{ s.btn1_label | escape }}
+          <span class="hero-ed__btn-arrow" aria-hidden="true">{% render 'icon', name: 'chevron-right' %}</span>
+        </a>
+      {%- endif -%}
+      {%- if s.btn2_label != blank -%}
+        <a href="{{ s.btn2_link | default: routes.collections_url }}" class="hero-ed__link">{{ s.btn2_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if s.proof_text != blank -%}
+      <p class="hero-ed__proof" data-in style="--d: 4">
+        <span class="hero-ed__stars" aria-hidden="true">★★★★★</span>
+        <span>{{ s.proof_text | escape }}</span>
+      </p>
+    {%- endif -%}
+
+    {%- if s.points != blank -%}
+      <ul class="hero-ed__points" role="list" data-in style="--d: 5">
+        {%- for p in points -%}{%- assign pt = p | strip -%}{%- if pt != blank -%}<li>{{ pt | escape }}</li>{%- endif -%}{%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if slide_count > 1 -%}
+      <div class="hero-ed__nav" data-in style="--d: 6">
+        <span class="hero-ed__count"><b data-hero-current>01</b> / {{ slide_count | prepend: '0' | slice: -2, 2 }}</span>
+        <div class="hero-ed__dots" role="tablist" aria-label="Choose slide">
+          {%- for block in section.blocks -%}
+            <button type="button" class="hero-ed__dot{% if forloop.first %} is-active{% endif %}" data-goto="{{ forloop.index0 }}" role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="Slide {{ forloop.index }}{% if block.settings.caption != blank %}: {{ block.settings.caption | escape }}{% endif %}">
+              <span></span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script src="{{ 'hero-editorial.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Editorial hero",
+  "class": "section-hero-ed",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The 2026 Edit · Fashion jewellery" },
+    { "type": "text", "id": "heading_1", "label": "Heading line 1", "default": "Your look's missing" },
+    { "type": "text", "id": "heading_2", "label": "Heading line 2 (italic)", "default": "some sparkle." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Trend-led fashion jewellery, made to be worn every day and gifted on every occasion. Lightweight, skin friendly, beautifully boxed." },
+    {
+      "type": "select", "id": "heading_font", "label": "Heading font", "default": "cormorant",
+      "options": [
+        { "value": "cormorant", "label": "Cormorant Garamond" },
+        { "value": "playfair", "label": "Playfair Display" },
+        { "value": "bodoni", "label": "Bodoni Moda" }
+      ]
+    },
+    { "type": "text", "id": "btn1_label", "label": "Primary button", "default": "Shop new arrivals" },
+    { "type": "url", "id": "btn1_link", "label": "Primary button link" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary link", "default": "Explore collections" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary link URL" },
+    { "type": "text", "id": "proof_text", "label": "Social proof", "default": "Loved by 50,000+ customers" },
+    { "type": "text", "id": "points", "label": "Trust points", "info": "Separate with |", "default": "Trend-led designs|Skin-friendly finish|7-day easy returns" },
+    { "type": "text", "id": "look_label", "label": "Shop-the-look label", "default": "Shop the look" },
+    { "type": "header", "content": "Slideshow" },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate slides", "default": true },
+    { "type": "range", "id": "speed", "label": "Time per slide", "min": 4, "max": 12, "step": 1, "unit": "s", "default": 6 },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#140608" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#F7EEE8" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#D8B07A" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Main photo", "info": "Portrait, at least 1200 × 1600px. Empty uses the bundled photo for slides 1–3." },
+        { "type": "image_picker", "id": "image_detail", "label": "Detail photo", "info": "Small overlapping photo (desktop only)." },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Signature hoops" },
+        { "type": "url", "id": "link", "label": "Caption link" },
+        { "type": "product", "id": "product", "label": "Shop-the-look product" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial hero",
+      "blocks": [
+        { "type": "slide", "settings": { "caption": "Signature hoops" } },
+        { "type": "slide", "settings": { "caption": "The stack edit" } },
+        { "type": "slide", "settings": { "caption": "Everyday style" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

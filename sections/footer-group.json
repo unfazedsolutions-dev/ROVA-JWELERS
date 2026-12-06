@@ -2,26 +2,32 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
-    "usp": {
-      "type": "usp-strip",
-      "blocks": {
-        "u1": { "type": "item", "settings": { "icon": "diamond", "title": "Over 4500+ designs" } },
-        "u2": { "type": "item", "settings": { "icon": "truck", "title": "Same day dispatch" } },
-        "u3": { "type": "item", "settings": { "icon": "shield", "title": "High quality material" } },
-        "u4": { "type": "item", "settings": { "icon": "exchange", "title": "7 days exchange and return" } }
-      },
-      "block_order": ["u1", "u2", "u3", "u4"],
-      "settings": {}
-    },
     "footer": {
-      "type": "footer",
+      "type": "footer-lux",
       "blocks": {
-        "c1": { "type": "menu", "settings": { "heading": "Menu", "menu": "main-menu" } },
-        "c2": { "type": "menu", "settings": { "heading": "Quick links", "menu": "footer" } }
+        "c1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "c2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        }
       },
-      "block_order": ["c1", "c2"],
+      "block_order": [
+        "c1",
+        "c2"
+      ],
       "settings": {}
     }
   },
-  "order": ["usp", "footer"]
+  "order": [
+    "footer"
+  ]
 }

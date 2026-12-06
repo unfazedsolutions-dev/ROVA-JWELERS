@@ -175,11 +175,14 @@ html.no-motion [data-reveal], html.no-motion [data-stagger] > *, html.no-motion 
 .preloader.is-done { clip-path: inset(0 0 100% 0); }
 .preloader__inner { display: grid; justify-items: center; gap: 22px; }
 .preloader__ring { width: 74px; height: 74px; position: relative; perspective: 400px; }
-.preloader__ring span { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--c-secondary); animation: ring3d 2.2s cubic-bezier(.5,0,.5,1) infinite; }
-.preloader__ring span:nth-child(2) { border-color: var(--c-primary); animation-delay: -.7s; }
+.preloader__ring span { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #B8874A; animation: ring3d 2.2s cubic-bezier(.5,0,.5,1) infinite; }
+.preloader__ring span:nth-child(2) { border-color: #5A0A12; animation-delay: -.7s; }
 .preloader__ring span:nth-child(3) { border-color: var(--c-text); opacity: .4; animation-delay: -1.4s; }
 @keyframes ring3d { 0% { transform: rotateX(70deg) rotateY(0deg); } 100% { transform: rotateX(70deg) rotateY(360deg) rotateZ(360deg); } }
-.preloader__word { font-family: var(--f-display); font-size: clamp(2rem, 6vw, 3.6rem); color: var(--c-primary); display: flex; letter-spacing: .02em; text-transform: lowercase; }
+.preloader__word { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: clamp(2rem, 5vw, 3.2rem); color: #5A0A12; display: flex; gap: .3em; padding-left: .3em; text-transform: uppercase; }
+.preloader__sub { display: inline-flex; align-items: center; gap: 10px; margin-top: -10px; font-size: .62rem; font-weight: 600; letter-spacing: .62em; padding-left: .62em; text-transform: uppercase; color: #B8874A; opacity: 0; animation: fadeIn .8s ease .6s forwards; }
+.preloader__sub i { width: 24px; height: 1px; background: currentColor; }
+@keyframes fadeIn { to { opacity: 1; } }
 .preloader__word span { display: inline-block; opacity: 0; transform: translateY(60%) rotateX(-90deg); animation: letterIn .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 60ms + 150ms); }
 @keyframes letterIn { to { opacity: 1; transform: none; } }
 .preloader__bar { width: 160px; height: 2px; background: rgba(var(--c-text-rgb), .1); overflow: hidden; border-radius: 2px; }

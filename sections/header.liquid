@@ -13,12 +13,25 @@
   assign menu = linklists[nav_menu]
   assign words = settings.search_placeholder_words | split: ','
 -%}
-<header class="header" data-header data-sticky="{{ section.settings.sticky }}">
+{{ 'header-lux.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<header class="header lx" data-header data-sticky="{{ section.settings.sticky }}">
   <div class="header__bar page-width">
     <div class="header__left">
-      <button type="button" class="icon-btn header__burger" data-drawer-open="MenuDrawer" aria-label="Open menu" aria-controls="MenuDrawer">
-        {% render 'icon', name: 'menu' %}
+      <button type="button" class="lx-icon header__burger" data-drawer-open="MenuDrawer" aria-label="Open menu" aria-controls="MenuDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h11M3.5 17h17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
+      <button type="button" class="lx-icon lx-only-sm" data-search-open aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      {%- if section.settings.show_search_bar -%}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="lx-search" data-search-open-on-focus>
+          <input type="hidden" name="type" value="product">
+          <svg class="lx-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="search" name="q" class="lx-search__input" aria-label="Search" autocomplete="off"
+            placeholder="Search" data-rotating-placeholder="{{ words | join: '|' | escape }}">
+        </form>
+      {%- endif -%}
 
       {%- if section.settings.aud1_label != blank -%}
         <div class="aud-switch" data-dropdown>
@@ -55,20 +68,35 @@
       {%- if settings.logo -%}
         {{ settings.logo | image_url: width: 600 | image_tag: class: 'header__logo-img', alt: shop.name, loading: 'eager', widths: '200, 300, 400, 600' }}
       {%- else -%}
-        <span class="header__logo-text">{{ shop.name | escape }}</span>
+        {%- liquid
+          assign name_parts = shop.name | split: ' '
+          assign logo_main = section.settings.logo_main | default: name_parts.first
+          assign logo_sub = section.settings.logo_sub
+          if logo_sub == blank and name_parts.size > 1
+            assign logo_sub = shop.name | remove_first: name_parts.first | strip
+          endif
+        -%}
+        <span class="lx-logo">
+          <span class="lx-logo__name">{{ logo_main | escape }}</span>
+          {%- if logo_sub != blank -%}<span class="lx-logo__sub"><i aria-hidden="true"></i>{{ logo_sub | escape }}<i aria-hidden="true"></i></span>{%- endif -%}
+        </span>
       {%- endif -%}
     </a>
 
     <div class="header__icons">
-      <button type="button" class="icon-btn" data-search-open aria-label="Search">{% render 'icon', name: 'search' %}</button>
-      <a href="{{ section.settings.wishlist_page.url | default: '/pages/wishlist' }}" class="icon-btn icon-btn--count" aria-label="Wishlist">
-        {% render 'icon', name: 'heart' %}<span class="count" data-wishlist-count hidden>0</span>
-      </a>
       {%- if shop.customer_accounts_enabled -%}
-        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-btn hide-sm" aria-label="Account">{% render 'icon', name: 'user' %}</a>
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="lx-icon hide-sm" aria-label="Account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20.5c.8-3.9 3.8-6.2 7.5-6.2s6.7 2.3 7.5 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
       {%- endif -%}
-      <a href="{{ routes.cart_url }}" class="icon-btn icon-btn--count" data-cart-open aria-label="Bag">
-        {% render 'icon', name: 'bag' %}<span class="count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      <a href="{{ section.settings.wishlist_page.url | default: '/pages/wishlist' }}" class="lx-icon icon-btn--count" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.4-8.7-9C2.3 7.8 4.3 4.7 7.5 4.7c1.9 0 3.3 1 4.5 2.6 1.2-1.6 2.6-2.6 4.5-2.6 3.2 0 5.2 3.1 4.2 6.3-1.5 4.6-8.7 9-8.7 9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="count" data-wishlist-count hidden>0</span>
+      </a>
+      <a href="{{ routes.cart_url }}" class="lx-bag icon-btn--count" data-cart-open aria-label="Bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.3a1.8 1.8 0 0 1-1.8-1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="lx-bag__label">Bag</span>
+        <span class="count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
       </a>
     </div>
   </div>
@@ -137,16 +165,6 @@
     </nav>
   {%- endif -%}
 
-  {%- if section.settings.show_search_bar -%}
-    <div class="header__search page-width" data-header-search>
-      <form action="{{ routes.search_url }}" method="get" role="search" class="searchbar" data-search-open-on-focus>
-        <input type="hidden" name="type" value="product">
-        <span class="searchbar__icon">{% render 'icon', name: 'search' %}</span>
-        <input type="search" name="q" class="searchbar__input" aria-label="Search" autocomplete="off"
-          placeholder="Search" data-rotating-placeholder="{{ words | join: '|' | escape }}">
-      </form>
-    </div>
-  {%- endif -%}
 </header>
 
 {%- comment -%} Mobile / side drawer menu {%- endcomment -%}
@@ -211,16 +229,20 @@
   "class": "section-header",
   "settings": [
     { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "header", "content": "Text logo" },
+    { "type": "paragraph", "content": "Used when no logo image is set in Theme settings." },
+    { "type": "text", "id": "logo_main", "label": "Main word", "info": "Defaults to the first word of your store name." },
+    { "type": "text", "id": "logo_sub", "label": "Small line", "info": "Defaults to the rest of your store name." },
     { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" },
     { "type": "checkbox", "id": "show_nav", "label": "Show desktop menu bar with mega menus", "default": true },
-    { "type": "checkbox", "id": "show_search_bar", "label": "Show search bar under header", "default": true },
-    { "type": "checkbox", "id": "show_eta", "label": "Show 'Check Delivery ETA' pill", "default": true },
+    { "type": "checkbox", "id": "show_search_bar", "label": "Show search box in header (desktop)", "default": true },
+    { "type": "checkbox", "id": "show_eta", "label": "Show 'Check Delivery ETA' pill", "default": false },
     { "type": "page", "id": "wishlist_page", "label": "Wishlist page", "info": "Create a page using the 'page.wishlist' template." },
     { "type": "header", "content": "Audience switcher" },
     { "type": "paragraph", "content": "The WOMEN / MEN style dropdown beside the menu icon. Each audience can have its own landing page and menu." },
-    { "type": "text", "id": "aud1_label", "label": "Audience 1 label", "default": "WOMEN" },
+    { "type": "text", "id": "aud1_label", "label": "Audience 1 label", "info": "Leave empty to hide the switcher." },
     { "type": "url", "id": "aud1_url", "label": "Audience 1 link" },
-    { "type": "text", "id": "aud2_label", "label": "Audience 2 label", "default": "MEN" },
+    { "type": "text", "id": "aud2_label", "label": "Audience 2 label" },
     { "type": "url", "id": "aud2_url", "label": "Audience 2 link", "info": "e.g. a page or collection for men" },
     { "type": "link_list", "id": "aud2_menu", "label": "Audience 2 menu" }
   ],

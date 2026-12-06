@@ -14,6 +14,8 @@
   else
     assign families = families | append: '&family=' | append: f_disp | append: ':wght@500;600;700'
   endif
+  # Fraunces: serif used by the header wordmark, banners and brand statement
+  assign families = families | append: '&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400'
 -%}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ families }}&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ families }}&display=swap"></noscript>

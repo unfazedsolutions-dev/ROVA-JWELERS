@@ -1,0 +1,153 @@
+{%- comment -%}
+  Banner carousel hero: wide rounded banners with the neighbouring slides peeking in at the edges,
+  diamond dots, autoplay, swipe/drag. Each banner is a photo with its own text block.
+  Slides 1–5 fall back to the bundled photos (assets/hero-banner-N.jpg) until you pick your own.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  case s.script_font
+    when 'pinyon'
+      assign script_family = 'Pinyon Script'
+      assign script_query = 'Pinyon+Script'
+    when 'allura'
+      assign script_family = 'Allura'
+      assign script_query = 'Allura'
+    else
+      assign script_family = 'Great Vibes'
+      assign script_query = 'Great+Vibes'
+  endcase
+-%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family={{ script_query }}&display=swap">
+{{ 'hero-banners.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="hb"
+  data-hb
+  data-autoplay="{{ s.autoplay }}"
+  data-speed="{{ s.speed }}"
+  style="--hb-serif: 'Fraunces', Georgia, serif; --hb-script: '{{ script_family }}', cursive; --hb-dot: {{ s.dot_color }}; --hb-ratio-d: {{ s.ratio_desktop }}; --hb-ratio-m: {{ s.ratio_mobile }};"
+  aria-roledescription="carousel"
+  aria-label="Featured collections"
+>
+  <div class="hb__viewport" data-hb-viewport>
+    <div class="hb__track" data-hb-track>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign n = forloop.index
+          assign link = b.link | default: routes.all_products_collection_url
+          assign heading_text = b.heading | append: ' ' | append: b.script | strip
+          if forloop.first
+            assign load = 'eager'
+          else
+            assign load = 'lazy'
+          endif
+        -%}
+        <div class="hb__slide{% if forloop.first %} is-active{% endif %}" data-hb-slide data-index="{{ forloop.index0 }}"
+          role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ section.blocks.size }}"
+          style="--fx: {{ b.focus_x }}%; --fx-m: {{ b.focus_x_mobile }}%; --tc: {{ b.text_color }}; --bc: {{ b.button_bg }}; --btc: {{ b.button_text }}; --ov: {{ b.overlay | divided_by: 100.0 }}; --mbg: {{ b.mobile_bg }};"
+          {{ block.shopify_attributes }}>
+          <a class="hb__link" href="{{ link }}" tabindex="-1" aria-hidden="true"></a>
+          <picture class="hb__media">
+            {%- if b.image_mobile != blank -%}
+              <source media="(max-width: 749px)" srcset="{{ b.image_mobile | image_url: width: 900 }} 900w, {{ b.image_mobile | image_url: width: 1200 }} 1200w" sizes="94vw">
+            {%- endif -%}
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 2000 | image_tag: widths: '750, 1100, 1500, 2000', sizes: '(min-width: 750px) 84vw, 94vw', loading: load, class: 'hb__img', alt: heading_text }}
+            {%- elsif n <= 5 -%}
+              {%- assign fallback = 'hero-banner-' | append: n | append: '.jpg' -%}
+              <img class="hb__img" src="{{ fallback | asset_url }}" alt="{{ heading_text | escape }}" width="2000" height="1333"
+                {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'hb__img placeholder-svg' }}
+            {%- endif -%}
+          </picture>
+          <span class="hb__scrim hb__scrim--{{ b.text_position }}" aria-hidden="true"></span>
+
+          <div class="hb__content hb__content--{{ b.text_position }}">
+            {%- if b.eyebrow != blank -%}<p class="hb__eyebrow">{{ b.eyebrow | escape }}</p>{%- endif -%}
+            <h2 class="hb__heading">
+              {%- if b.heading != blank -%}<span class="hb__serif">{{ b.heading | escape }}</span>{%- endif -%}
+              {%- if b.script != blank -%}<span class="hb__script">{{ b.script | escape }}</span>{%- endif -%}
+            </h2>
+            {%- if b.subheading != blank -%}<p class="hb__sub">{{ b.subheading | escape }}</p>{%- endif -%}
+            {%- if b.button_label != blank -%}
+              <a class="hb__btn" href="{{ link }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>{{ b.button_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <button type="button" class="hb__arrow hb__arrow--prev" data-hb-prev aria-label="Previous banner">{% render 'icon', name: 'chevron-left' %}</button>
+      <button type="button" class="hb__arrow hb__arrow--next" data-hb-next aria-label="Next banner">{% render 'icon', name: 'chevron-right' %}</button>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="hb__dots" role="tablist" aria-label="Choose banner">
+      {%- for block in section.blocks -%}
+        <button type="button" class="hb__dot{% if forloop.first %} is-active{% endif %}" data-hb-dot="{{ forloop.index0 }}" role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Banner {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+<script src="{{ 'hero-banners.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Banner carousel hero",
+  "class": "section-hb",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate banners", "default": true },
+    { "type": "range", "id": "speed", "label": "Time per banner", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
+    {
+      "type": "select", "id": "ratio_desktop", "label": "Banner shape (desktop)", "default": "2.5",
+      "options": [ { "value": "2", "label": "2 : 1" }, { "value": "2.5", "label": "2.5 : 1" }, { "value": "3", "label": "3 : 1" } ]
+    },
+    {
+      "type": "select", "id": "ratio_mobile", "label": "Banner shape (mobile)", "default": "0.82",
+      "options": [ { "value": "0.92", "label": "Almost square" }, { "value": "0.82", "label": "Tall" }, { "value": "0.72", "label": "Extra tall" } ]
+    },
+    {
+      "type": "select", "id": "script_font", "label": "Handwritten font", "default": "great_vibes",
+      "options": [ { "value": "great_vibes", "label": "Great Vibes" }, { "value": "pinyon", "label": "Pinyon Script" }, { "value": "allura", "label": "Allura" } ]
+    },
+    { "type": "color", "id": "dot_color", "label": "Active dot", "default": "#6B0A14" }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Wide, at least 2000 × 800px. Leave space for the text." },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)", "info": "Landscape 3 : 2, at least 1200 × 800px." },
+        { "type": "range", "id": "focus_x", "label": "Image focus, left to right (desktop)", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+        { "type": "range", "id": "focus_x_mobile", "label": "Image focus, left to right (mobile)", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "eyebrow", "label": "Small top line", "default": "ROVA JWELZZ PRESENTS" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "The art of" },
+        { "type": "text", "id": "script", "label": "Handwritten line", "default": "everyday style" },
+        { "type": "text", "id": "subheading", "label": "Italic line", "default": "Explore new designs from ₹499" },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "SHOP NOW" },
+        {
+          "type": "select", "id": "text_position", "label": "Text position", "default": "right",
+          "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }, { "value": "right", "label": "Right" } ]
+        },
+        { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" },
+        { "type": "color", "id": "button_bg", "label": "Button background", "default": "#F3E3DF" },
+        { "type": "color", "id": "button_text", "label": "Button text", "default": "#5A0A12" },
+        { "type": "range", "id": "overlay", "label": "Shade behind text", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0 },
+        { "type": "color", "id": "mobile_bg", "label": "Text panel colour (mobile)", "info": "On phones the text sits on this colour under the photo.", "default": "#2A1416" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Banner carousel hero", "blocks": [ { "type": "banner" }, { "type": "banner" }, { "type": "banner" } ] }
+  ]
+}
+{% endschema %}

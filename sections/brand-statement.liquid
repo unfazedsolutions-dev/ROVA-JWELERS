@@ -1,0 +1,122 @@
+{%- comment -%}
+  Brand statement: a large serif sentence with small jewellery photos set inside it.
+  Words light up from grey to the accent colour as you scroll; count-up stats below.
+  In the statement, write [1] [2] [3] [4] (with spaces around them) where each photo should appear.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign tokens = s.statement | strip | split: ' '
+-%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Great+Vibes&display=swap">
+{{ 'brand-statement.css' | asset_url | stylesheet_tag }}
+
+<section class="bs" data-bs style="--bs-accent: {{ s.accent }}; --bs-dim: {{ s.dim }}; --bs-gold: {{ s.gold }};">
+  <div class="bs__inner page-width">
+    {%- if s.eyebrow != blank -%}
+      <p class="bs__eyebrow"><span class="bs__orn" aria-hidden="true"></span>{{ s.eyebrow | escape }}<span class="bs__orn" aria-hidden="true"></span></p>
+    {%- endif -%}
+
+    <p class="bs__statement" data-bs-statement>
+      {%- for t in tokens -%}
+        {%- assign tok = t | strip -%}
+        {%- if tok == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign first_char = tok | slice: 0 -%}
+        {%- assign last_char = tok | slice: -1 -%}
+        {%- if first_char == '[' and last_char == ']' -%}
+          {%- liquid
+            assign num = tok | remove: '[' | remove: ']' | plus: 0
+            case num
+              when 1
+                assign img = s.image_1
+              when 2
+                assign img = s.image_2
+              when 3
+                assign img = s.image_3
+              when 4
+                assign img = s.image_4
+              else
+                assign img = nil
+            endcase
+          -%}
+          {%- if num >= 1 and num <= 4 -%}
+            <span class="bs__pill" data-bs-word style="--r: {% cycle '-4deg', '3deg', '-2deg', '4deg' %}">
+              {%- if img != blank -%}
+                {{ img | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', class: 'bs__pill-img' }}
+              {%- else -%}
+                {%- assign pill_asset = 'statement-pill-' | append: num | append: '.jpg' -%}
+                <img class="bs__pill-img" src="{{ pill_asset | asset_url }}" alt="" loading="lazy" width="480" height="220">
+              {%- endif -%}
+            </span>
+          {% endif -%}
+        {%- else -%}
+          <span class="bs__w" data-bs-word>{{ tok | escape }}</span>
+        {% endif -%}
+      {%- endfor -%}
+    </p>
+
+    {%- if s.signature != blank -%}
+      <p class="bs__sign" data-bs-sign>{{ s.signature | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="bs__stats" role="list">
+        {%- for block in section.blocks -%}
+          <li class="bs__stat" {{ block.shopify_attributes }} style="--i: {{ forloop.index0 }}">
+            <span class="bs__num">
+              <span data-bs-count="{{ block.settings.number }}">{{ block.settings.number }}</span>{{ block.settings.suffix | escape }}
+            </span>
+            <span class="bs__label">{{ block.settings.label | escape }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if s.button_label != blank -%}
+      <a class="bs__link" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}<span aria-hidden="true">→</span></a>
+    {%- endif -%}
+  </div>
+</section>
+
+<script src="{{ 'brand-statement.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Brand statement",
+  "class": "section-bs",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The ROVA promise" },
+    {
+      "type": "textarea", "id": "statement", "label": "Statement",
+      "info": "Put [1] [2] [3] [4] where the photos go, with a space before and after each.",
+      "default": "Jewellery [1] that feels like you — made to be worn [2] every day and gifted [3] for every moment."
+    },
+    { "type": "image_picker", "id": "image_1", "label": "Photo [1]" },
+    { "type": "image_picker", "id": "image_2", "label": "Photo [2]" },
+    { "type": "image_picker", "id": "image_3", "label": "Photo [3]" },
+    { "type": "image_picker", "id": "image_4", "label": "Photo [4]" },
+    { "type": "text", "id": "signature", "label": "Handwritten sign-off", "default": "with love, Team ROVA" },
+    { "type": "text", "id": "button_label", "label": "Link text", "default": "Discover our story" },
+    { "type": "url", "id": "button_link", "label": "Link" },
+    { "type": "color", "id": "accent", "label": "Text colour (lit)", "default": "#5A0A12" },
+    { "type": "color", "id": "dim", "label": "Text colour (before scroll)", "default": "#D9C9C9" },
+    { "type": "color", "id": "gold", "label": "Gold accent", "default": "#B8874A" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat (optional number)",
+      "settings": [
+        { "type": "number", "id": "number", "label": "Number", "default": 4500 },
+        { "type": "text", "id": "suffix", "label": "After the number", "default": "+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Designs" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand statement"
+    }
+  ]
+}
+{% endschema %}

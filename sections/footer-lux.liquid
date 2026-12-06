@@ -1,0 +1,127 @@
+{%- comment -%}
+  ROVA footer — minimal.
+  Motion: a gold thread draws itself with a diamond gliding along it, links roll letter-by-letter on hover,
+  the wordmark rises out of a mask and fills with gold under the cursor.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign name_parts = shop.name | split: ' '
+  assign word = s.wordmark | default: name_parts.first
+  assign word_letters = word | upcase | split: ''
+  assign link_limit = s.link_limit
+-%}
+{{ 'footer-lux.css' | asset_url | stylesheet_tag }}
+
+<footer class="fx" data-fx style="--fx-bg: {{ s.bg }}; --fx-gold: {{ s.gold }}; --fx-accent: {{ s.accent }};">
+  <div class="fx__inner page-width">
+
+    <div class="fx__join" data-fx-reveal>
+      <h2 class="fx__title">
+        {{ s.join_heading | escape }}
+        {%- if s.join_script != blank -%} <em>{{ s.join_script | escape }}</em>{%- endif -%}
+      </h2>
+      {%- form 'customer', id: 'FooterNewsletter', class: 'fx__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="fx__field">
+          <span class="visually-hidden">Email</span>
+          <input type="email" name="contact[email]" placeholder="{{ s.join_placeholder | escape }}" autocomplete="email" required>
+          <button type="submit" class="fx__submit" aria-label="Subscribe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </label>
+        {%- if form.posted_successfully? -%}
+          <p class="fx__msg">You're in — welcome to the circle.</p>
+        {%- elsif form.errors -%}
+          <p class="fx__msg fx__msg--err">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+
+    <div class="fx__thread" data-fx-reveal aria-hidden="true">
+      <svg viewBox="0 0 1200 24" preserveAspectRatio="none">
+        <path class="fx__thread-line" pathLength="1" d="M0 12 C 150 2, 250 22, 400 12 S 650 2, 800 12 S 1050 22, 1200 12" />
+      </svg>
+      <span class="fx__thread-gem"></span>
+    </div>
+
+    <div class="fx__links">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'menu' -%}
+          {%- assign menu = linklists[block.settings.menu] -%}
+          <nav class="fx__col" data-fx-reveal style="--d: {{ forloop.index }}" aria-label="{{ block.settings.heading | default: menu.title | escape }}" {{ block.shopify_attributes }}>
+            <p class="fx__heading">{{ block.settings.heading | default: menu.title | escape }}</p>
+            <ul role="list">
+              {%- for link in menu.links limit: link_limit -%}
+                <li><a href="{{ link.url }}"><span class="fx__roll" data-fx-roll>{{ link.title | escape }}</span></a></li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <div class="fx__col fx__col--contact" data-fx-reveal style="--d: 3">
+        <p class="fx__heading">{{ s.contact_heading | escape }}</p>
+        <ul role="list">
+          {%- if s.contact_phone != blank -%}
+            {%- assign wa = s.contact_phone | remove: ' ' | remove: '+' | remove: '-' -%}
+            <li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener"><span class="fx__roll" data-fx-roll>WhatsApp us</span></a></li>
+          {%- endif -%}
+          {%- if s.contact_email != blank -%}<li><a href="mailto:{{ s.contact_email }}"><span class="fx__roll" data-fx-roll>{{ s.contact_email | escape }}</span></a></li>{%- endif -%}
+        </ul>
+        <div class="fx__social">{% render 'social-icons' %}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fx__mark" data-fx-mark aria-hidden="true">
+    <div class="fx__mark-word">
+      {%- for l in word_letters -%}<span style="--i: {{ forloop.index0 }}"><b>{{ l }}</b></span>{%- endfor -%}
+    </div>
+  </div>
+
+  <div class="fx__bottom page-width">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+    <button type="button" class="fx__top-btn" data-fx-totop>
+      <span class="fx__roll" data-fx-roll>Back to top</span>
+      <i aria-hidden="true"></i>
+    </button>
+  </div>
+</footer>
+
+<script src="{{ 'footer-lux.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "ROVA footer",
+  "class": "section-fx",
+  "settings": [
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "join_heading", "label": "Heading", "default": "Be the first to" },
+    { "type": "text", "id": "join_script", "label": "Italic word", "default": "sparkle" },
+    { "type": "text", "id": "join_placeholder", "label": "Email placeholder", "default": "Your email for new drops" },
+    { "type": "header", "content": "Links" },
+    { "type": "range", "id": "link_limit", "label": "Links per column", "min": 3, "max": 8, "step": 1, "default": 5 },
+    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Say hello" },
+    { "type": "text", "id": "contact_phone", "label": "WhatsApp number", "default": "+91 00000 00000" },
+    { "type": "text", "id": "contact_email", "label": "Email", "default": "hello@example.com" },
+    { "type": "header", "content": "Wordmark" },
+    { "type": "text", "id": "wordmark", "label": "Large wordmark", "info": "Defaults to the first word of your store name." },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#14070A" },
+    { "type": "color", "id": "gold", "label": "Gold", "default": "#D4A865" },
+    { "type": "color", "id": "accent", "label": "Text", "default": "#F5EAE3" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "ROVA footer" } ]
+}
+{% endschema %}

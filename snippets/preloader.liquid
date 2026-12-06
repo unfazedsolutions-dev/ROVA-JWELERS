@@ -1,4 +1,9 @@
-{%- assign loader_text = settings.preloader_text | default: shop.name -%}
+{%- liquid
+  assign loader_full = settings.preloader_text | default: shop.name
+  assign loader_parts = loader_full | split: ' '
+  assign loader_text = loader_parts.first
+  assign loader_sub = loader_full | remove_first: loader_text | strip
+-%}
 <div class="preloader" id="Preloader" aria-hidden="true">
   <div class="preloader__inner">
     <div class="preloader__ring">
@@ -10,6 +15,7 @@
         <span style="--i: {{ forloop.index0 }}">{% if c == ' ' %}&nbsp;{% else %}{{ c | escape }}{% endif %}</span>
       {%- endfor -%}
     </div>
+    {%- if loader_sub != blank -%}<div class="preloader__sub"><i></i>{{ loader_sub | escape }}<i></i></div>{%- endif -%}
     <div class="preloader__bar"><i></i></div>
   </div>
 </div>
