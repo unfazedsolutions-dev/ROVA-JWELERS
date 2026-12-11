@@ -9,17 +9,19 @@
             "eyebrow": "ROVA JWELZZ PRESENTS",
             "button_label": "SHOP NOW",
             "link": "/collections/new-arrivals",
-            "focus_x": 25,
-            "focus_x_mobile": 35,
+            "focus_x": 50,
+            "focus_x_mobile": 50,
             "heading": "The art of",
             "script": "everyday style",
-            "subheading": "Minimal pieces, made to layer — from ₹499",
+            "subheading": "Minimal pieces, made to layer — from ₹199",
             "text_position": "right",
-            "text_color": "#5A0A12",
-            "button_bg": "#5A0A12",
-            "button_text": "#FFF5F2",
+            "text_color": "#FFFFFF",
+            "button_bg": "#F3E3DF",
+            "button_text": "#5A0A12",
             "overlay": 0,
-            "mobile_bg": "#F3E8F1"
+            "mobile_bg": "#5A0A12",
+            "image": "shopify://shop_images/rova-banner-b1.jpg",
+            "image_mobile": "shopify://shop_images/rova-banner-b1-m.jpg"
           }
         },
         "banner2": {
@@ -28,17 +30,19 @@
             "eyebrow": "ROVA JWELZZ PRESENTS",
             "button_label": "SHOP NOW",
             "link": "/collections/necklaces",
-            "focus_x": 65,
-            "focus_x_mobile": 62,
+            "focus_x": 50,
+            "focus_x_mobile": 50,
             "heading": "Crafted to be",
             "script": "cherished",
             "subheading": "Discover the new necklace edit",
             "text_position": "left",
             "text_color": "#FFFFFF",
             "button_bg": "#F3E3DF",
-            "button_text": "#5A0A12",
-            "overlay": 35,
-            "mobile_bg": "#1C2724"
+            "button_text": "#1C2724",
+            "overlay": 0,
+            "mobile_bg": "#1C2724",
+            "image": "shopify://shop_images/rova-banner-b2.jpg",
+            "image_mobile": "shopify://shop_images/rova-banner-b2-m.jpg"
           }
         },
         "banner3": {
@@ -46,18 +50,20 @@
           "settings": {
             "eyebrow": "ROVA JWELZZ PRESENTS",
             "button_label": "SHOP NOW",
-            "link": "/collections/earrings",
-            "focus_x": 35,
-            "focus_x_mobile": 24,
+            "link": "/collections/bracelets",
+            "focus_x": 50,
+            "focus_x_mobile": 50,
             "heading": "Celebrate in",
             "script": "festive style",
-            "subheading": "Jhumkas & temple designs for the season",
+            "subheading": "Charm bracelets, bangles & cuffs at ₹229",
             "text_position": "right",
             "text_color": "#FFFFFF",
             "button_bg": "#F3E3DF",
-            "button_text": "#5A0A12",
-            "overlay": 45,
-            "mobile_bg": "#2A150B"
+            "button_text": "#4A1A12",
+            "overlay": 0,
+            "mobile_bg": "#4A1A12",
+            "image": "shopify://shop_images/rova-banner-b3.jpg",
+            "image_mobile": "shopify://shop_images/rova-banner-b3-m.jpg"
           }
         },
         "banner4": {
@@ -66,17 +72,19 @@
             "eyebrow": "ROVA JWELZZ PRESENTS",
             "button_label": "SHOP NOW",
             "link": "/collections/best-sellers",
-            "focus_x": 62,
+            "focus_x": 50,
             "focus_x_mobile": 50,
             "heading": "Sparkle for",
             "script": "every occasion",
-            "subheading": "Party-ready sets under ₹1999",
+            "subheading": "Statement pieces from ₹199",
             "text_position": "left",
             "text_color": "#FFFFFF",
             "button_bg": "#F3E3DF",
-            "button_text": "#3B0D3F",
-            "overlay": 30,
-            "mobile_bg": "#22102B"
+            "button_text": "#1B2440",
+            "overlay": 0,
+            "mobile_bg": "#1B2440",
+            "image": "shopify://shop_images/rova-banner-b4.jpg",
+            "image_mobile": "shopify://shop_images/rova-banner-b4-m.jpg"
           }
         },
         "banner5": {
@@ -84,18 +92,20 @@
           "settings": {
             "eyebrow": "ROVA JWELZZ PRESENTS",
             "button_label": "SHOP NOW",
-            "link": "/collections/gift-boxes",
-            "focus_x": 30,
-            "focus_x_mobile": 45,
+            "link": "/products/black-butterfly-tassel-necklace-earring-set",
+            "focus_x": 50,
+            "focus_x_mobile": 50,
             "heading": "Gifts she'll",
             "script": "treasure forever",
-            "subheading": "Beautifully boxed, ready to gift",
+            "subheading": "Necklace & earring set, ready to gift — ₹399",
             "text_position": "right",
             "text_color": "#FFFFFF",
             "button_bg": "#F3E3DF",
             "button_text": "#5A0A12",
-            "overlay": 50,
-            "mobile_bg": "#35231A"
+            "overlay": 0,
+            "mobile_bg": "#5A0A12",
+            "image": "shopify://shop_images/rova-banner-b5.jpg",
+            "image_mobile": "shopify://shop_images/rova-banner-b5-m.jpg"
           }
         }
       },
@@ -110,7 +120,13 @@
     },
     "pill": {
       "type": "brand-statement",
-      "settings": {}
+      "settings": {
+        "dim": "#A08788",
+        "image_1": "shopify://shop_images/rova-01-2.jpg",
+        "image_2": "shopify://shop_images/rova-12-2.jpg",
+        "image_3": "shopify://shop_images/rova-02-1.jpg",
+        "button_link": "/pages/about-us"
+      }
     },
     "categories": {
       "type": "collection-list",
@@ -118,31 +134,41 @@
         "c1": {
           "type": "collection",
           "settings": {
-            "title": "Earrings"
+            "collection": "necklaces",
+            "title": "Chains",
+            "image": "shopify://shop_images/rova-01-1.jpg"
           }
         },
         "c2": {
           "type": "collection",
           "settings": {
-            "title": "Necklaces"
+            "collection": "bracelets",
+            "title": "Bracelets",
+            "image": "shopify://shop_images/rova-10-1.jpg"
           }
         },
         "c3": {
           "type": "collection",
           "settings": {
-            "title": "Rings"
+            "collection": "bangles-cuffs",
+            "title": "Bangles & cuffs",
+            "image": "shopify://shop_images/rova-19-1.jpg"
           }
         },
         "c4": {
           "type": "collection",
           "settings": {
-            "title": "Bracelets"
+            "collection": "earrings",
+            "title": "Earring sets",
+            "image": "shopify://shop_images/rova-02-1.jpg"
           }
         },
-        "c6": {
+        "c5": {
           "type": "collection",
           "settings": {
-            "title": "Gift boxes"
+            "collection": "silver-edit",
+            "title": "Silver edit",
+            "image": "shopify://shop_images/rova-17-1.jpg"
           }
         }
       },
@@ -151,7 +177,7 @@
         "c2",
         "c3",
         "c4",
-        "c6"
+        "c5"
       ],
       "settings": {
         "heading": "Shop by category",
@@ -165,29 +191,37 @@
         "t1": {
           "type": "tile",
           "settings": {
-            "title": "Build your own bracelet stack",
-            "price_text": "Shop now"
+            "title": "Pendant chains",
+            "price_text": "from ₹199",
+            "link": "/collections/necklaces",
+            "image": "shopify://shop_images/rova-06-2.jpg"
           }
         },
         "t2": {
           "type": "tile",
           "settings": {
-            "title": "Build your own box",
-            "price_text": "at ₹1199"
+            "title": "Charm bracelets",
+            "price_text": "from ₹229",
+            "link": "/collections/bracelets",
+            "image": "shopify://shop_images/rova-11-2.jpg"
           }
         },
         "t3": {
           "type": "tile",
           "settings": {
-            "title": "Buy 3 @",
-            "price_text": "₹499"
+            "title": "Bangles & cuffs",
+            "price_text": "from ₹229",
+            "link": "/collections/bangles-cuffs",
+            "image": "shopify://shop_images/rova-18-2.jpg"
           }
         },
         "t4": {
           "type": "tile",
           "settings": {
-            "title": "Build your own charm box",
-            "price_text": "at just ₹799"
+            "title": "Earring set",
+            "price_text": "₹399",
+            "link": "/collections/earrings",
+            "image": "shopify://shop_images/rova-02-3.jpg"
           }
         }
       },
@@ -205,8 +239,10 @@
       "type": "collection-showcase",
       "settings": {
         "heading": "Light jewellery collection",
-        "limit": 4
-      }
+        "limit": 4,
+        "collection": "light-jewellery"
+      },
+      "disabled": true
     },
     "best_sellers": {
       "type": "collection-showcase",
@@ -214,7 +250,8 @@
         "heading": "Best sellers",
         "layout": "carousel",
         "limit": 10,
-        "asterisk": true
+        "asterisk": false,
+        "collection": "best-sellers"
       }
     },
     "campaign": {
@@ -223,8 +260,12 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "title": "The festive edit",
-            "button": "Shop the edit"
+            "title": "The gift edit",
+            "button": "Shop the set",
+            "link": "/products/black-butterfly-tassel-necklace-earring-set",
+            "image": "shopify://shop_images/rova-02-4.jpg",
+            "image_mobile": "shopify://shop_images/rova-02-2.jpg",
+            "alt": "Black butterfly necklace and earring set in a gift box"
           }
         }
       },
@@ -242,7 +283,8 @@
         "heading": "New arrivals",
         "limit": 8,
         "scheme": "soft",
-        "asterisk": true
+        "asterisk": false,
+        "collection": "new-arrivals"
       }
     },
     "feeling_lost": {
@@ -251,37 +293,43 @@
         "a": {
           "type": "tab",
           "settings": {
-            "label": "Best sellers"
+            "label": "Best sellers",
+            "collection": "best-sellers"
           }
         },
         "b": {
           "type": "tab",
           "settings": {
-            "label": "Evil eye"
+            "label": "Butterfly",
+            "collection": "butterfly"
           }
         },
         "c": {
           "type": "tab",
           "settings": {
-            "label": "Butterfly"
+            "label": "Floral",
+            "collection": "floral"
           }
         },
         "d": {
           "type": "tab",
           "settings": {
-            "label": "Couple"
+            "label": "Hearts",
+            "collection": "hearts"
           }
         },
         "e": {
           "type": "tab",
           "settings": {
-            "label": "Infinity"
+            "label": "Silver",
+            "collection": "silver-edit"
           }
         },
         "f": {
           "type": "tab",
           "settings": {
-            "label": "Floral"
+            "label": "Evil eye",
+            "collection": "evil-eye"
           }
         }
       },
@@ -293,11 +341,22 @@
         "e",
         "f"
       ],
-      "settings": {}
+      "settings": {
+        "image": "shopify://shop_images/rova-04-2.jpg",
+        "word_1": "Find your",
+        "word_2": "style",
+        "tagline": "SHOP BY MOOD"
+      },
+      "disabled": true
     },
     "spotlight": {
       "type": "product-spotlight",
-      "settings": {}
+      "settings": {
+        "heading": "Our signature butterfly chain",
+        "label": "Crystal Butterfly Pendant Chain",
+        "image": "shopify://shop_images/rova-01-3.jpg",
+        "product": "crystal-butterfly-pendant-chain"
+      }
     },
     "price_drop": {
       "type": "price-buckets",
@@ -305,54 +364,64 @@
         "p1": {
           "type": "bucket",
           "settings": {
-            "amount": 899
+            "label": "Chains",
+            "amount": 199,
+            "link": "/collections/necklaces"
           }
         },
         "p2": {
           "type": "bucket",
           "settings": {
-            "amount": 799
+            "label": "Bracelets",
+            "amount": 229,
+            "link": "/collections/bracelets"
           }
         },
         "p3": {
           "type": "bucket",
           "settings": {
-            "amount": 699
-          }
-        },
-        "p4": {
-          "type": "bucket",
-          "settings": {
-            "amount": 499
+            "label": "Earring set",
+            "amount": 399,
+            "link": "/collections/earrings"
           }
         }
       },
       "block_order": [
         "p1",
         "p2",
-        "p3",
-        "p4"
+        "p3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Shop by price"
+      },
+      "disabled": true
     },
     "shop_by_collection": {
       "type": "collection-list",
       "blocks": {
         "k1": {
           "type": "collection",
-          "settings": {}
+          "settings": {
+            "collection": "butterfly"
+          }
         },
         "k2": {
           "type": "collection",
-          "settings": {}
+          "settings": {
+            "collection": "floral"
+          }
         },
         "k3": {
           "type": "collection",
-          "settings": {}
+          "settings": {
+            "collection": "silver-edit"
+          }
         },
         "k4": {
           "type": "collection",
-          "settings": {}
+          "settings": {
+            "collection": "light-jewellery"
+          }
         }
       },
       "block_order": [
@@ -366,19 +435,30 @@
         "style": "cards",
         "columns": 4,
         "asterisk": true
-      }
+      },
+      "disabled": true
     },
     "trending": {
       "type": "collection-showcase",
       "settings": {
         "heading": "Trending now",
         "layout": "carousel",
-        "limit": 10
-      }
+        "limit": 10,
+        "collection": "trending"
+      },
+      "disabled": true
     },
     "story": {
       "type": "image-with-text",
-      "settings": {}
+      "settings": {
+        "image": "shopify://shop_images/rova-07-3.jpg",
+        "image_2": "shopify://shop_images/rova-11-3.jpg",
+        "eyebrow": "Our story",
+        "heading": "Made to be worn, every single day",
+        "text": "<p>ROVA JWELZZ brings you trend-led fashion jewellery — dainty pendant chains, charm bracelets and statement cuffs — designed to be worn every day and priced so you can collect them all.</p>",
+        "button": "Shop new arrivals",
+        "link": "/collections/new-arrivals"
+      }
     },
     "reviews": {
       "type": "testimonials",
@@ -425,7 +505,8 @@
         "r4",
         "r5"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "instagram": {
       "type": "instagram-grid",
@@ -458,11 +539,15 @@
         "i4",
         "i5"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "seo": {
       "type": "seo-text",
-      "settings": {}
+      "settings": {
+        "heading": "Shop fashion jewellery online at ROVA JWELZZ",
+        "text": "<p>Discover pendant chains from ₹199, charm bracelets, bangles and cuffs from ₹229, and gift-ready earring sets at ROVA JWELZZ. Butterfly, floral, heart and silver designs to wear every day or gift to someone special.</p>"
+      }
     },
     "press": {
       "type": "logo-list",
@@ -484,7 +569,8 @@
         "l1",
         "l2"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "faq": {
       "type": "faq",
@@ -523,11 +609,13 @@
         "q3",
         "q4"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "newsletter": {
       "type": "newsletter",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     }
   },
   "order": [

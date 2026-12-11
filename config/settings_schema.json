@@ -133,7 +133,7 @@
       { "type": "number", "id": "cart_reward_threshold", "label": "Reward threshold (in store currency)", "default": 699 },
       { "type": "text", "id": "cart_reward_message", "label": "Progress message", "default": "Add [amount] more to unlock your reward", "info": "[amount] is replaced with the remaining amount." },
       { "type": "text", "id": "cart_reward_success", "label": "Unlocked message", "default": "Reward unlocked! Free gift added at checkout." },
-      { "type": "checkbox", "id": "cart_reward_pill", "label": "Show floating reward pill on every page", "default": true },
+      { "type": "checkbox", "id": "cart_reward_pill", "label": "Show floating reward pill on every page", "default": false },
       { "type": "checkbox", "id": "cart_recommendations", "label": "Show recommendations in cart", "default": true },
       { "type": "checkbox", "id": "cart_note", "label": "Enable order note", "default": false },
       { "type": "paragraph", "content": "The reward bar is a message only. Create the matching automatic discount or free gift in Shopify Admin → Discounts." }

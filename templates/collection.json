@@ -1,7 +1,85 @@
 {
   "sections": {
-    "main": { "type": "main-collection", "settings": {} },
-    "recent": { "type": "recently-viewed", "settings": {} }
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "all_image": "shopify://shop_images/rova-11-1.jpg"
+      },
+      "blocks": {
+        "s1": {
+          "type": "subcollection",
+          "settings": {
+            "collection": "necklaces",
+            "title": "Chains",
+            "image": "shopify://shop_images/rova-01-1.jpg"
+          }
+        },
+        "s2": {
+          "type": "subcollection",
+          "settings": {
+            "collection": "bracelets",
+            "title": "Bracelets",
+            "image": "shopify://shop_images/rova-10-1.jpg"
+          }
+        },
+        "s3": {
+          "type": "subcollection",
+          "settings": {
+            "collection": "bangles-cuffs",
+            "title": "Bangles & cuffs",
+            "image": "shopify://shop_images/rova-19-1.jpg"
+          }
+        },
+        "s4": {
+          "type": "subcollection",
+          "settings": {
+            "collection": "earrings",
+            "title": "Earring sets",
+            "image": "shopify://shop_images/rova-02-1.jpg"
+          }
+        },
+        "s5": {
+          "type": "subcollection",
+          "settings": {
+            "collection": "silver-edit",
+            "title": "Silver edit",
+            "image": "shopify://shop_images/rova-17-1.jpg"
+          }
+        },
+        "s6": {
+          "type": "subcollection",
+          "settings": {
+            "collection": "new-arrivals",
+            "title": "New arrivals",
+            "image": "shopify://shop_images/rova-20-1.jpg"
+          }
+        },
+        "s7": {
+          "type": "subcollection",
+          "settings": {
+            "collection": "best-sellers",
+            "title": "Best sellers",
+            "image": "shopify://shop_images/rova-13-1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {}
+    }
   },
-  "order": ["main", "recent"]
+  "order": [
+    "main",
+    "recent"
+  ]
 }

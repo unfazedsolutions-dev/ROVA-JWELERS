@@ -3,17 +3,16 @@
     "faq": {
       "type": "faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "How should I care for my jewellery?" } },
-        "q2": { "type": "question", "settings": { "question": "Is it suitable for everyday wear?", "answer": "<p>Edit this answer to describe your materials and plating.</p>" } },
-        "q3": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Edit this answer with your delivery timelines.</p>" } },
-        "q4": { "type": "question", "settings": { "question": "Do you offer cash on delivery?", "answer": "<p>Edit this answer with your payment options.</p>" } },
-        "q5": { "type": "question", "settings": { "question": "What is your exchange policy?", "answer": "<p>Edit this answer and link to your refund policy.</p>" } },
-        "q6": { "type": "question", "settings": { "question": "Do you ship gifts with a note?", "answer": "<p>Edit this answer to describe gift options.</p>" } }
+        "q1": { "type": "question", "settings": { "question": "How should I care for my jewellery?", "answer": "<p>Keep your jewellery away from water, perfume, lotions and sweat. Put it on after getting ready and take it off before bathing, swimming or sleeping. Store each piece separately in a dry pouch or box and wipe it gently with a soft cloth after wearing.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "Is it suitable for everyday wear?", "answer": "<p>Yes. Our pieces are lightweight and designed for everyday wear. Follow the care tips above to keep them shining for longer.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>We deliver across India. Once your order ships, we'll email you a tracking link. Delivery time depends on your location. See our <a href=\"/pages/shipping\">Shipping</a> page for details.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "Do you offer cash on delivery?", "answer": "<p>All the payment options for your order, including cash on delivery where it's offered, are shown at checkout.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "What is your exchange policy?", "answer": "<p>You can request an exchange within 7 days of delivery. See <a href=\"/pages/returns-exchanges\">Returns &amp; exchanges</a> for how it works.</p>" } },
+        "q6": { "type": "question", "settings": { "question": "Is the packaging gift-ready?", "answer": "<p>Yes. Every order is packed so it's ready to give.</p>" } }
       },
       "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
       "settings": { "heading": "Frequently asked questions" }
-    },
-    "main": { "type": "main-page", "settings": {} }
+    }
   },
-  "order": ["faq", "main"]
+  "order": ["faq"]
 }

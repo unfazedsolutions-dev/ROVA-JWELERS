@@ -48,7 +48,9 @@
         "show_search_bar": true,
         "show_eta": false,
         "aud1_label": "",
-        "aud2_label": ""
+        "aud2_label": "",
+        "logo_main": "ROVA",
+        "logo_sub": "JWELZZ"
       }
     }
   },

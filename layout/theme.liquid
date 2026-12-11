@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_primary }}">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.enable_preloader and settings.intro_frequency != 'always' -%}
+      {%- comment -%} Intro plays once per visit: decided here, before anything is drawn, so it never flashes on later pages. A visit ends after 30 minutes without opening a page. {%- endcomment -%}
+      <script>
+        (function () {
+          try {
+            var key = 'rovaVisitAt', now = Date.now(), last = Number(localStorage.getItem(key)) || 0;
+            var fromSite = document.referrer && new URL(document.referrer).host === location.host;
+            if (fromSite || now - last < 30 * 60 * 1000) document.documentElement.classList.add('intro-skip');
+            localStorage.setItem(key, String(now));
+          } catch (e) {}
+        })();
+      </script>
+      <style>.intro-skip #Preloader { display: none !important; }</style>
+    {%- endif -%}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -20,7 +34,7 @@
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
     {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+      <meta name="description" content="{{ page_description | escape }}">{% else %}<meta name="description" content="ROVA JWELZZ - fashion jewellery online in India. Pendant chains from ₹199, charm bracelets, bangles and cuffs from ₹229 and earring sets at ₹399. Gift-ready, made to wear every day.">
     {% endif %}
 
     {% render 'meta-tags' %}

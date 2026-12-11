@@ -1,13 +1,19 @@
 {
   "sections": {
-    "form": { "type": "contact-form", "settings": {} },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "text": "<p>Questions about an order, sizing or gifting? Write to us and we'll get back to you as soon as we can.</p>"
+      }
+    },
     "faq": {
       "type": "faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "How can I track my order?", "answer": "<p>Once your order ships you'll receive a tracking link by email and SMS.</p>" } },
-        "q2": { "type": "question", "settings": { "question": "How do I request an exchange?", "answer": "<p>Write to us with your order number and we'll guide you.</p>" } }
+        "q1": { "type": "question", "settings": { "question": "How can I track my order?", "answer": "<p>Once your order ships, we'll email you a tracking link.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "How do I request an exchange?", "answer": "<p>Write to us within 7 days of delivery with your order number and we'll guide you. See <a href=\"/pages/returns-exchanges\">Returns &amp; exchanges</a>.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "Where do you deliver?", "answer": "<p>We deliver across India. See our <a href=\"/pages/shipping\">Shipping</a> page for details.</p>" } }
       },
-      "block_order": ["q1", "q2"],
+      "block_order": ["q1", "q2", "q3"],
       "settings": { "heading": "Quick answers" }
     }
   },

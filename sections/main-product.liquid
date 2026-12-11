@@ -121,14 +121,23 @@
               <div class="accordion__content">
                 <table class="specs">
                   {%- if product.type != blank -%}<tr><th>Category</th><td>{{ product.type | escape }}</td></tr>{%- endif -%}
-                  {%- if current_variant.sku != blank -%}<tr><th>SKU</th><td data-sku>{{ current_variant.sku | escape }}</td></tr>{%- endif -%}
+                  {%- liquid
+                    assign finish = ''
+                    if product.tags contains 'rose-gold'
+                      assign finish = 'Rose gold-tone'
+                    elsif product.tags contains 'silver'
+                      assign finish = 'Silver-tone'
+                    elsif product.tags contains 'gold'
+                      assign finish = 'Gold-tone'
+                    endif
+                  -%}
+                  {%- if finish != blank -%}<tr><th>Finish</th><td>{{ finish }}</td></tr>{%- endif -%}
                   {%- if product.metafields.custom.material != blank -%}<tr><th>Material</th><td>{{ product.metafields.custom.material.value | escape }}</td></tr>{%- endif -%}
                   {%- if product.metafields.custom.plating != blank -%}<tr><th>Plating</th><td>{{ product.metafields.custom.plating.value | escape }}</td></tr>{%- endif -%}
                   {%- if product.metafields.custom.dimensions != blank -%}<tr><th>Dimensions</th><td>{{ product.metafields.custom.dimensions.value | escape }}</td></tr>{%- endif -%}
                   {%- if product.metafields.custom.weight_text != blank -%}<tr><th>Weight</th><td>{{ product.metafields.custom.weight_text.value | escape }}</td></tr>{%- endif -%}
                   {%- if product.metafields.custom.care != blank -%}<tr><th>Care</th><td>{{ product.metafields.custom.care.value | escape }}</td></tr>{%- endif -%}
                   {%- if product.metafields.custom.warranty != blank -%}<tr><th>Warranty</th><td>{{ product.metafields.custom.warranty.value | escape }}</td></tr>{%- endif -%}
-                  {%- if product.vendor != blank -%}<tr><th>Brand</th><td>{{ product.vendor | escape }}</td></tr>{%- endif -%}
                 </table>
               </div>
             </details>
@@ -199,7 +208,7 @@
       ]
     },
     {
-      "type": "buy_buttons", "name": "Variant picker & buy buttons", "limit": 1,
+      "type": "buy_buttons", "name": "Variant picker & buttons", "limit": 1,
       "settings": [
         {
           "type": "select", "id": "picker_style", "label": "Variant picker", "default": "buttons",

@@ -7,6 +7,10 @@
   assign s = section.settings
   assign name_parts = shop.name | split: ' '
   assign word = s.wordmark | default: name_parts.first
+  assign word_sub = shop.name | remove_first: name_parts.first | strip
+  if s.wordmark_sub != blank
+    assign word_sub = s.wordmark_sub
+  endif
   assign word_letters = word | upcase | split: ''
   assign link_limit = s.link_limit
 -%}
@@ -59,17 +63,37 @@
         {%- endif -%}
       {%- endfor -%}
 
+      <div class="fx__col fx__col--trust" data-fx-reveal style="--d: 3">
+        <p class="fx__heading">Shop with confidence</p>
+        <ul role="list" class="fx__trust">
+          <li>{% render 'icon', name: 'shield' %}<span>Secure checkout</span></li>
+          <li>{% render 'icon', name: 'exchange' %}<span>7-day easy exchange</span></li>
+          <li>{% render 'icon', name: 'truck' %}<span>Delivered across India</span></li>
+        </ul>
+        {%- if shop.enabled_payment_types.size > 0 -%}
+          <ul class="fx__pay" role="list" aria-label="Payment methods">
+            {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'fx__pay-icon' }}</li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- liquid
+        assign phone = s.contact_phone | default: settings.whatsapp_number
+        assign socials = settings.social_instagram | append: settings.social_facebook | append: settings.social_youtube | append: settings.social_x | append: settings.social_pinterest | append: settings.social_linkedin
+      -%}
+      {%- if phone != blank or s.contact_email != blank or socials != blank -%}
       <div class="fx__col fx__col--contact" data-fx-reveal style="--d: 3">
         <p class="fx__heading">{{ s.contact_heading | escape }}</p>
         <ul role="list">
-          {%- if s.contact_phone != blank -%}
-            {%- assign wa = s.contact_phone | remove: ' ' | remove: '+' | remove: '-' -%}
+          {%- if phone != blank -%}
+            {%- assign wa = phone | remove: ' ' | remove: '+' | remove: '-' -%}
             <li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener"><span class="fx__roll" data-fx-roll>WhatsApp us</span></a></li>
           {%- endif -%}
           {%- if s.contact_email != blank -%}<li><a href="mailto:{{ s.contact_email }}"><span class="fx__roll" data-fx-roll>{{ s.contact_email | escape }}</span></a></li>{%- endif -%}
         </ul>
-        <div class="fx__social">{% render 'social-icons' %}</div>
+        {%- if socials != blank -%}<div class="fx__social">{% render 'social-icons' %}</div>{%- endif -%}
       </div>
+      {%- endif -%}
     </div>
   </div>
 
@@ -77,10 +101,11 @@
     <div class="fx__mark-word">
       {%- for l in word_letters -%}<span style="--i: {{ forloop.index0 }}"><b>{{ l }}</b></span>{%- endfor -%}
     </div>
+    {%- if word_sub != blank -%}<p class="fx__mark-sub">{{ word_sub | escape }}</p>{%- endif -%}
   </div>
 
   <div class="fx__bottom page-width">
-    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ s.brand_name | default: shop.name | escape }}</p>
     <button type="button" class="fx__top-btn" data-fx-totop>
       <span class="fx__roll" data-fx-roll>Back to top</span>
       <i aria-hidden="true"></i>
@@ -102,10 +127,12 @@
     { "type": "header", "content": "Links" },
     { "type": "range", "id": "link_limit", "label": "Links per column", "min": 3, "max": 8, "step": 1, "default": 5 },
     { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Say hello" },
-    { "type": "text", "id": "contact_phone", "label": "WhatsApp number", "default": "+91 00000 00000" },
-    { "type": "text", "id": "contact_email", "label": "Email", "default": "hello@example.com" },
+    { "type": "text", "id": "contact_phone", "label": "WhatsApp number" },
+    { "type": "text", "id": "contact_email", "label": "Email" },
     { "type": "header", "content": "Wordmark" },
     { "type": "text", "id": "wordmark", "label": "Large wordmark", "info": "Defaults to the first word of your store name." },
+    { "type": "text", "id": "wordmark_sub", "label": "Small line under wordmark", "info": "Defaults to the rest of your store name." },
+    { "type": "text", "id": "brand_name", "label": "Copyright name", "info": "Defaults to your store name." },
     { "type": "header", "content": "Colours" },
     { "type": "color", "id": "bg", "label": "Background", "default": "#14070A" },
     { "type": "color", "id": "gold", "label": "Gold", "default": "#D4A865" },

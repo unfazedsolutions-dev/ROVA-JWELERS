@@ -3,28 +3,143 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": { "type": "vendor" },
-        "title": { "type": "title" },
-        "rating": { "type": "rating" },
-        "price": { "type": "price", "settings": { "tax_note": "Inclusive of all taxes" } },
-        "offers": { "type": "offers", "settings": {} },
-        "buy": { "type": "buy_buttons", "settings": { "picker_style": "buttons", "show_quantity": true, "show_dynamic_checkout": true, "show_stock": true, "low_stock": 5 } },
-        "pin": { "type": "pincode" },
-        "trust": { "type": "trust", "settings": {} },
-        "desc": { "type": "collapsible", "settings": { "heading": "Description", "source": "description", "open": true } },
-        "specs": { "type": "specs", "settings": { "heading": "Specifications" } },
-        "care": { "type": "collapsible", "settings": { "heading": "Care instructions", "source": "metafield", "metafield_key": "custom.care_instructions" } },
-        "shipping": { "type": "collapsible", "settings": { "heading": "Shipping", "source": "shipping" } },
-        "returns": { "type": "collapsible", "settings": { "heading": "Returns & exchange", "source": "refund" } },
-        "share": { "type": "share" }
+        "vendor": {
+          "type": "vendor"
+        },
+        "title": {
+          "type": "title"
+        },
+        "rating": {
+          "type": "rating"
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "tax_note": "Inclusive of all taxes"
+          }
+        },
+        "offers": {
+          "type": "offers",
+          "settings": {},
+          "disabled": true
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "picker_style": "buttons",
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "show_stock": true,
+            "low_stock": 5
+          }
+        },
+        "pin": {
+          "type": "pincode"
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "t1": "Secure checkout",
+            "t2": "7-day easy exchange",
+            "t3": "Delivered across India",
+            "t4": "Gift-ready packing"
+          }
+        },
+        "desc": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Description",
+            "source": "description",
+            "open": true
+          }
+        },
+        "specs": {
+          "type": "specs",
+          "settings": {
+            "heading": "Specifications"
+          }
+        },
+        "care": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Care instructions",
+            "source": "metafield",
+            "metafield_key": "custom.care_instructions"
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping",
+            "source": "page",
+            "page": "shipping"
+          }
+        },
+        "returns": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Returns & exchange",
+            "source": "page",
+            "page": "returns-exchanges"
+          }
+        },
+        "share": {
+          "type": "share"
+        }
       },
-      "block_order": ["vendor", "title", "rating", "price", "offers", "buy", "pin", "trust", "desc", "specs", "care", "shipping", "returns", "share"],
-      "settings": { "sticky_atc": true }
+      "block_order": [
+        "vendor",
+        "title",
+        "rating",
+        "price",
+        "offers",
+        "buy",
+        "pin",
+        "trust",
+        "desc",
+        "specs",
+        "care",
+        "shipping",
+        "returns",
+        "share"
+      ],
+      "settings": {
+        "sticky_atc": true
+      }
     },
-    "fbt": { "type": "product-recommendations", "settings": { "intent": "complementary", "heading": "Frequently bought together", "limit": 3 } },
-    "reviews": { "type": "apps", "settings": { "heading": "Customer reviews" } },
-    "related": { "type": "product-recommendations", "settings": { "intent": "related", "heading": "You may also like", "limit": 8 } },
-    "recent": { "type": "recently-viewed", "settings": {} }
+    "fbt": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "complementary",
+        "heading": "Frequently bought together",
+        "limit": 3
+      }
+    },
+    "reviews": {
+      "type": "apps",
+      "settings": {
+        "heading": "Customer reviews"
+      },
+      "disabled": true
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "related",
+        "heading": "You may also like",
+        "limit": 8
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {}
+    }
   },
-  "order": ["main", "fbt", "reviews", "related", "recent"]
+  "order": [
+    "main",
+    "fbt",
+    "reviews",
+    "related",
+    "recent"
+  ]
 }

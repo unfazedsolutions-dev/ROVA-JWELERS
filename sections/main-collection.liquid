@@ -31,7 +31,7 @@
       <div class="page-width">
         <div class="cat-strip__track">
           <a href="{{ all_url }}" class="cat-strip__item{% if collection.handle == 'all' %} is-active{% endif %}">
-            <span class="cat-strip__img cat-strip__img--all" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            {%- if s.all_image -%}<span class="cat-strip__img">{{ s.all_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</span>{%- else -%}<span class="cat-strip__img cat-strip__img--all" aria-hidden="true"><i></i><i></i><i></i><i></i></span>{%- endif -%}
             <span class="cat-strip__label">All</span>
           </a>
           {%- if section.blocks.size > 0 -%}
@@ -152,7 +152,7 @@
     { "type": "header", "content": "Category strip" },
     { "type": "checkbox", "id": "show_category_strip", "label": "Show round category strip above products", "default": true },
     { "type": "link_list", "id": "category_menu", "label": "Categories menu", "default": "main-menu", "info": "Used when no sub-collection blocks are added. Collection images are used as the round thumbnails." },
-    { "type": "url", "id": "all_url", "label": "'All' link", "info": "Defaults to all products." },
+    { "type": "url", "id": "all_url", "label": "'All' link", "info": "Defaults to all products." }, { "type": "image_picker", "id": "all_image", "label": "'All' thumbnail" },
     { "type": "image_picker", "id": "fallback_image", "label": "Banner image when the collection has none" },
     { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },

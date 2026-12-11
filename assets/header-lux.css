@@ -120,3 +120,12 @@
 @media (min-width: 990px) {
   .lx.is-scrolled .nav__link { padding-top: 11px; padding-bottom: 13px; }
 }
+
+/* Small phones (<=374px): keep burger, search, logo and the three icons inside the screen */
+@media (max-width: 374px) {
+  .lx .header__bar { gap: 0; padding-inline: 10px; }
+  .lx .header__left { gap: 0; }
+  .lx .header__left .lx-icon, .lx .header__icons .lx-icon { width: 34px; min-width: 0; padding-inline: 0; }
+  .lx .lx-bag { width: 34px; min-width: 0; padding-inline: 0; }
+  .lx .header__logo { transform: scale(.9); }
+}

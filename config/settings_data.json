@@ -1,5 +1,20 @@
 {
-  "current": "Default",
+  "current": {
+    "favicon": "shopify://shop_images/rova-favicon.png",
+    "preloader_text": "ROVA JWELZZ",
+    "enable_preloader": true,
+    "color_bg": "#FDF5F6",
+    "color_surface": "#FFFFFF",
+    "color_text": "#22070C",
+    "color_muted": "#7A5560",
+    "color_primary": "#9B111E",
+    "color_primary_text": "#FFFFFF",
+    "color_secondary": "#D4506A",
+    "color_dark": "#1F0408",
+    "color_soft": "#FAE3E7",
+    "color_border": "#F0D9DE",
+    "color_sale": "#FBE0E5"
+  },
   "presets": {
     "Default": {}
   }

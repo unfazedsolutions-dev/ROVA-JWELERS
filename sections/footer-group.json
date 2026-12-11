@@ -24,7 +24,12 @@
         "c1",
         "c2"
       ],
-      "settings": {}
+      "settings": {
+        "wordmark": "ROVA",
+        "wordmark_sub": "JWELZZ",
+        "brand_name": "ROVA JWELZZ",
+        "link_limit": 8
+      }
     }
   },
   "order": [

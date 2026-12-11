@@ -5,6 +5,12 @@
       <h1 class="h1" data-split>{{ section.settings.heading | escape }}</h1>
       <div class="rte">{{ section.settings.text }}</div>
       {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+      {%- if settings.whatsapp_number != blank or section.settings.email != blank -%}
+        <ul class="contact__ways" role="list">
+          {%- if settings.whatsapp_number != blank -%}<li><a class="btn btn--primary" href="https://wa.me/{{ settings.whatsapp_number | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} Chat on WhatsApp</a></li>{%- endif -%}
+          {%- if section.settings.email != blank -%}<li><a class="link-underline" href="mailto:{{ section.settings.email }}">{% render 'icon', name: 'mail' %} {{ section.settings.email | escape }}</a></li>{%- endif -%}
+        </ul>
+      {%- endif -%}
       {% render 'social-icons' %}
     </div>
     <div class="contact__form">
@@ -32,7 +38,7 @@
   "name": "Contact form",
   "class": "section-contact",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Get in touch" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get in touch" }, { "type": "text", "id": "email", "label": "Email to show", "info": "WhatsApp comes from Theme settings > Social media." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Questions about an order, sizing or gifting? Write to us and our team will reply within one working day.</p>" }
   ],
   "presets": [ { "name": "Contact form" } ]

@@ -214,15 +214,9 @@
     var every = {{ settings.intro_frequency | default: 'session' | json }} === 'always';
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches && root.getAttribute('data-reduced-motion') === 'off';
 
-    // Play on a fresh open or a refresh; skip when the visitor is just clicking between pages of this site.
-    var internal = false;
-    try {
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 1 ? 'reload' : 'navigate');
-      var ref = document.referrer ? new URL(document.referrer) : null;
-      internal = (type === 'navigate' || type === 'back_forward') && ref && ref.host === location.host;
-    } catch (e) {}
-    if (still || (internal && !every)) { el.remove(); return; }
+    // Once per visit: the check in layout/theme.liquid <head> marks <html class="intro-skip"> on every later page,
+    // refreshes and new tabs included.
+    if (still || (root.classList.contains('intro-skip') && !every)) { el.remove(); return; }
 
     root.classList.add('is-loading');
     var finished = false, started = false;
