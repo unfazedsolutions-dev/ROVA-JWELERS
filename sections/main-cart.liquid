@@ -6,7 +6,7 @@
       <p class="h3">Your bag is empty</p>
       <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Continue shopping</a>
       {%- if shop.customer_accounts_enabled and customer == nil -%}
-        <p class="muted">Have an account? <a class="link-underline" href="{{ routes.account_login_url }}">Log in</a> to check out faster.</p>
+        <p class="muted">Have an account? <a class="link-underline" href="{{ pages['sign-in'].url | default: routes.account_login_url }}">Log in</a> to check out faster.</p>
       {%- endif -%}
     </div>
   {%- else -%}

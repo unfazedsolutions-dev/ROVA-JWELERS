@@ -18,7 +18,12 @@
         <textarea name="note" rows="3" data-cart-note aria-label="Order note">{{ cart.note }}</textarea>
       </details>
     {%- endif -%}
-    <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--block">Checkout securely</button>
+    {%- assign signin_page = pages['sign-in'] -%}
+    {%- if customer == blank and signin_page.url != blank -%}
+      <a class="btn btn--primary btn--lg btn--block" href="{{ signin_page.url }}?checkout=1">Checkout securely</a>
+    {%- else -%}
+      <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--block">Checkout securely</button>
+    {%- endif -%}
   </form>
   {%- if additional_checkout_buttons -%}
     <div class="cart-summary__dynamic">{{ content_for_additional_checkout_buttons }}</div>
