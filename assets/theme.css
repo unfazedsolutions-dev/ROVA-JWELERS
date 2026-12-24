@@ -1240,3 +1240,6 @@ h1, h2, h3, h4, .h1, .h2, .h3 { font-weight: 500; letter-spacing: -.015em; line-
 .price__compare { font-weight: 600; }
 .price__badge { font-family: var(--f-body); letter-spacing: .06em; }
 @media (min-width: 750px) { .card .price { font-size: 1.5rem; } .price--large { font-size: 2.3rem; } }
+
+/* Sign-in card headings stay in sentence case */
+.auth-brand h1, .auth-brand h2, .auth-card__title { text-transform: none; }
