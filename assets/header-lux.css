@@ -129,3 +129,8 @@
   .lx .lx-bag { width: 34px; min-width: 0; padding-inline: 0; }
   .lx .header__logo { transform: scale(.9); }
 }
+
+/* Menu labels stay on one line; on narrower screens the row wraps instead */
+.lx .nav { flex-wrap: wrap; justify-content: center; }
+.lx .nav__link { white-space: nowrap; }
+@media (max-width: 1299px) { .lx .nav__link { padding-inline: 10px; letter-spacing: .08em; } .lx .nav__link::after { left: 50%; } }
