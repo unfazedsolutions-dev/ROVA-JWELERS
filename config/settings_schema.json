@@ -143,7 +143,7 @@
     "name": "Delivery estimate",
     "settings": [
       { "type": "checkbox", "id": "delivery_enable", "label": "Show delivery checker", "default": true },
-      { "type": "textarea", "id": "delivery_serviceable_prefixes", "label": "Serviceable PIN code prefixes", "info": "Comma separated, e.g. 11,12,40,56. Leave blank to accept every valid 6-digit PIN.", "default": "" },
+      { "type": "textarea", "id": "delivery_serviceable_prefixes", "label": "Serviceable PIN code prefixes", "info": "Comma separated, e.g. 11,12,40,56. Leave blank to accept every valid 6-digit PIN." },
       { "type": "range", "id": "delivery_min_days", "label": "Fastest delivery (days)", "min": 1, "max": 15, "step": 1, "default": 3 },
       { "type": "range", "id": "delivery_max_days", "label": "Slowest delivery (days)", "min": 1, "max": 20, "step": 1, "default": 6 },
       { "type": "textarea", "id": "delivery_metro_prefixes", "label": "Express PIN prefixes (faster)", "default": "11,40,56,60,70,50" },
