@@ -89,7 +89,7 @@
       { "type": "checkbox", "id": "enable_preloader", "label": "Show 3D intro", "default": true, "info": "A 5-second branded intro with a turning gold gem. Never shown inside the theme editor." },
       {
         "type": "select", "id": "intro_frequency", "label": "Play the intro", "default": "session",
-        "options": [ { "value": "session", "label": "When the site is opened or refreshed" }, { "value": "always", "label": "On every page, including clicks between pages" } ]
+        "options": [ { "value": "session", "label": "Home page: when opened or refreshed (not when clicking back to it)" }, { "value": "always", "label": "Home page: every time it loads, including clicks back to it" } ]
       },
       { "type": "text", "id": "preloader_text", "label": "Intro name", "info": "Leave blank to use the store name. The first word is the large wordmark." },
       { "type": "text", "id": "intro_tagline", "label": "Intro tagline", "default": "Fashion jewellery for every moment" },

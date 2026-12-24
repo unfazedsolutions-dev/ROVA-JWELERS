@@ -1,0 +1,38 @@
+{% render 'breadcrumbs' %}
+<article class="page-width page-width--narrow main-page">
+  <h1 class="h1 main-page__title" data-split>{{ page.title | default: 'Track your order' | escape }}</h1>
+  <div class="rte" data-reveal>
+    {%- if page.content != blank -%}{{ page.content }}{%- else -%}<p>{{ section.settings.intro | escape }}</p>{%- endif -%}
+  </div>
+  <form class="pin-form" data-track-form data-track-url="{{ section.settings.tracking_url | escape }}" style="margin-top:1.5rem">
+    <input type="text" name="awb" placeholder="{{ section.settings.placeholder | escape }}" aria-label="Tracking (AWB) number" required>
+    <button type="submit" class="btn btn--outline btn--sm">Track</button>
+  </form>
+  {%- if customer -%}
+    <p style="margin-top:1.5rem"><a href="{{ routes.account_url }}">View your orders</a> to see tracking links for each shipment.</p>
+  {%- endif -%}
+</article>
+
+<script>
+  document.querySelectorAll('[data-track-form]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var awb = form.awb.value.trim();
+      if (!awb) return;
+      var base = form.getAttribute('data-track-url') || 'https://shiprocket.co/tracking/';
+      window.open(base + encodeURIComponent(awb), '_blank', 'noopener');
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Track order",
+  "class": "section-main-page",
+  "settings": [
+    { "type": "text", "id": "intro", "label": "Intro", "default": "Enter the tracking (AWB) number from your shipping email to see where your order is." },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "Tracking / AWB number" },
+    { "type": "text", "id": "tracking_url", "label": "Tracking URL prefix", "default": "https://shiprocket.co/tracking/", "info": "The AWB number is appended to this." }
+  ]
+}
+{% endschema %}

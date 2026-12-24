@@ -1,40 +1,62 @@
 <section class="account-auth page-width">
-  <div class="auth-card" data-reveal>
-    <div id="LoginPanel">
-      <h1 class="h2">Log in</h1>
-      {%- form 'customer_login', novalidate: 'novalidate', class: 'form' -%}
-        {%- if form.errors -%}<div class="form-msg form-msg--err">{{ form.errors | default_errors }}</div>{%- endif -%}
-        <label class="field"><span>Email</span><input type="email" name="customer[email]" autocomplete="email" autocapitalize="off" required></label>
-        <label class="field"><span>Password</span><input type="password" name="customer[password]" autocomplete="current-password" required></label>
-        <a href="#recover" class="link-underline" data-toggle-recover>Forgot your password?</a>
-        <button type="submit" class="btn btn--primary btn--lg btn--block">Sign in</button>
-      {%- endform -%}
-      <p class="auth-card__alt">New here? <a class="link-underline" href="{{ routes.account_register_url }}">Create an account</a></p>
-    </div>
+  <div class="auth-split" data-reveal>
+    <aside class="auth-brand" aria-label="Why join ROVA">
+      <span class="auth-brand__glow" aria-hidden="true"></span>
+      <p class="auth-brand__eyebrow">{{ shop.name }}</p>
+      <h2 class="auth-brand__title">Welcome <em>back</em></h2>
+      <p class="auth-brand__lead">Sign in to see your orders, save your favourites and check out faster.</p>
+      <ul class="auth-brand__list">
+        <li>{% render 'icon', name: 'truck' %}<span>Track every order in one place</span></li>
+        <li>{% render 'icon', name: 'heart' %}<span>Keep your wishlist across devices</span></li>
+        <li>{% render 'icon', name: 'exchange' %}<span>Easy 7-day exchange on every piece</span></li>
+      </ul>
+    </aside>
 
-    <div id="RecoverPanel" hidden>
-      <h2 class="h2">Reset your password</h2>
-      <p class="muted">We'll send you an email to reset your password.</p>
-      {%- form 'recover_customer_password', class: 'form' -%}
-        {%- if form.posted_successfully? -%}
-          <p class="form-msg form-msg--ok">We've sent you an email with a link to update your password.</p>
-        {%- endif -%}
-        {%- if form.errors -%}<div class="form-msg form-msg--err">{{ form.errors | default_errors }}</div>{%- endif -%}
-        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
-        <button type="submit" class="btn btn--primary btn--block">Submit</button>
-        <a href="#login" class="link-underline" data-toggle-recover>Cancel</a>
-      {%- endform -%}
-    </div>
+    <div class="auth-card auth-card--split">
+      <div id="LoginPanel">
+        <p class="eyebrow">Your account</p>
+        <h1 class="auth-card__title">Log in</h1>
+        <p class="auth-card__sub muted">Enter your email and password to continue.</p>
+        {%- form 'customer_login', novalidate: 'novalidate', class: 'form' -%}
+          {%- if form.errors -%}<div class="form-msg form-msg--err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <label class="field"><span>Email</span><input type="email" name="customer[email]" autocomplete="email" autocapitalize="off" placeholder="you@example.com" required></label>
+          <label class="field">
+            <span class="field__row"><span>Password</span><a href="#recover" class="auth-forgot" data-toggle-recover>Forgot password?</a></span>
+            <span class="auth-pass">
+              <input type="password" name="customer[password]" autocomplete="current-password" placeholder="Your password" required>
+              <button type="button" class="auth-pass__toggle" data-pass-toggle aria-label="Show password" aria-pressed="false">Show</button>
+            </span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Sign in</button>
+        {%- endform -%}
+        <p class="auth-card__alt">New to {{ shop.name }}? <a class="link-underline" href="{{ routes.account_register_url }}">Create an account</a></p>
+      </div>
 
-    {%- if shop.checkout.guest_login -%}
-      <hr>
-      <h2 class="h3">Continue as a guest</h2>
-      {%- form 'guest_login' -%}
-        <button type="submit" class="btn btn--outline btn--block">Continue</button>
-      {%- endform -%}
-    {%- endif -%}
+      <div id="RecoverPanel" hidden>
+        <p class="eyebrow">Account help</p>
+        <h2 class="auth-card__title">Reset your password</h2>
+        <p class="auth-card__sub muted">We'll email you a link to set a new password.</p>
+        {%- form 'recover_customer_password', class: 'form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-msg form-msg--ok" role="status">We've sent you an email with a link to update your password.</p>
+          {%- endif -%}
+          {%- if form.errors -%}<div class="form-msg form-msg--err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Send reset link</button>
+          <a href="#login" class="auth-card__alt link-underline" data-toggle-recover>Back to log in</a>
+        {%- endform -%}
+      </div>
+
+      {%- if shop.checkout.guest_login -%}
+        <div class="auth-divider"><span>or</span></div>
+        {%- form 'guest_login' -%}
+          <button type="submit" class="btn btn--outline btn--block">Continue as a guest</button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
   </div>
 </section>
+
 <script>
   (function () {
     var l = document.getElementById('LoginPanel'), r = document.getElementById('RecoverPanel');
@@ -42,6 +64,16 @@
     if (location.hash === '#recover' || r.querySelector('.form-msg')) show(true);
     document.querySelectorAll('[data-toggle-recover]').forEach(function (a) {
       a.addEventListener('click', function (e) { e.preventDefault(); show(r.hidden); });
+    });
+    document.querySelectorAll('[data-pass-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var input = b.parentNode.querySelector('input');
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        b.textContent = show ? 'Hide' : 'Show';
+        b.setAttribute('aria-pressed', String(show));
+        b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
     });
   })();
 </script>

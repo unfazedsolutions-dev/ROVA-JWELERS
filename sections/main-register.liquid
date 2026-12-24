@@ -1,20 +1,55 @@
 <section class="account-auth page-width">
-  <div class="auth-card" data-reveal>
-    <h1 class="h2">Create account</h1>
-    {%- form 'create_customer', novalidate: 'novalidate', class: 'form' -%}
-      {%- if form.errors -%}<div class="form-msg form-msg--err">{{ form.errors | default_errors }}</div>{%- endif -%}
-      <div class="field-row">
-        <label class="field"><span>First name</span><input type="text" name="customer[first_name]" autocomplete="given-name"></label>
-        <label class="field"><span>Last name</span><input type="text" name="customer[last_name]" autocomplete="family-name"></label>
-      </div>
-      <label class="field"><span>Email</span><input type="email" name="customer[email]" autocomplete="email" autocapitalize="off" required></label>
-      <label class="field"><span>Password</span><input type="password" name="customer[password]" autocomplete="new-password" required></label>
-      <label class="check"><input type="checkbox" name="customer[accepts_marketing]" checked><span class="check__box">{% render 'icon', name: 'check' %}</span><span>Email me offers and new drops</span></label>
-      <button type="submit" class="btn btn--primary btn--lg btn--block">Create account</button>
-    {%- endform -%}
-    <p class="auth-card__alt">Already have an account? <a class="link-underline" href="{{ routes.account_login_url }}">Log in</a></p>
+  <div class="auth-split" data-reveal>
+    <aside class="auth-brand" aria-label="Why join ROVA">
+      <span class="auth-brand__glow" aria-hidden="true"></span>
+      <p class="auth-brand__eyebrow">{{ shop.name }}</p>
+      <h2 class="auth-brand__title">Join <em>the family</em></h2>
+      <p class="auth-brand__lead">Create your account in a minute and make every order smoother.</p>
+      <ul class="auth-brand__list">
+        <li>{% render 'icon', name: 'gift' %}<span>First look at new drops and offers</span></li>
+        <li>{% render 'icon', name: 'truck' %}<span>Track every order in one place</span></li>
+        <li>{% render 'icon', name: 'heart' %}<span>Save your favourites to your wishlist</span></li>
+      </ul>
+    </aside>
+
+    <div class="auth-card auth-card--split">
+      <p class="eyebrow">Get started</p>
+      <h1 class="auth-card__title">Create account</h1>
+      <p class="auth-card__sub muted">It only takes a moment.</p>
+      {%- form 'create_customer', novalidate: 'novalidate', class: 'form' -%}
+        {%- if form.errors -%}<div class="form-msg form-msg--err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field-row auth-names">
+          <label class="field"><span>First name</span><input type="text" name="customer[first_name]" autocomplete="given-name" placeholder="First name"></label>
+          <label class="field"><span>Last name</span><input type="text" name="customer[last_name]" autocomplete="family-name" placeholder="Last name"></label>
+        </div>
+        <label class="field"><span>Email</span><input type="email" name="customer[email]" autocomplete="email" autocapitalize="off" placeholder="you@example.com" required></label>
+        <label class="field">
+          <span>Password</span>
+          <span class="auth-pass">
+            <input type="password" name="customer[password]" autocomplete="new-password" placeholder="Create a password" required>
+            <button type="button" class="auth-pass__toggle" data-pass-toggle aria-label="Show password" aria-pressed="false">Show</button>
+          </span>
+        </label>
+        <label class="check"><input type="checkbox" name="customer[accepts_marketing]" checked><span class="check__box">{% render 'icon', name: 'check' %}</span><span>Email me offers and new drops</span></label>
+        <button type="submit" class="btn btn--primary btn--lg btn--block">Create account</button>
+      {%- endform -%}
+      <p class="auth-card__alt">Already have an account? <a class="link-underline" href="{{ routes.account_login_url }}">Log in</a></p>
+    </div>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll('[data-pass-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var input = b.parentNode.querySelector('input');
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      b.textContent = show ? 'Hide' : 'Show';
+      b.setAttribute('aria-pressed', String(show));
+      b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  });
+</script>
 
 {% schema %}
 { "name": "Register", "class": "section-register", "settings": [] }

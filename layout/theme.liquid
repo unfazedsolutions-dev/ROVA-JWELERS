@@ -6,15 +6,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_primary }}">
     <link rel="canonical" href="{{ canonical_url }}">
-    {%- if settings.enable_preloader and settings.intro_frequency != 'always' -%}
-      {%- comment -%} Intro plays once per visit: decided here, before anything is drawn, so it never flashes on later pages. A visit ends after 30 minutes without opening a page. {%- endcomment -%}
+    {%- if settings.enable_preloader and template.name == 'index' and settings.intro_frequency != 'always' -%}
+      {%- comment -%} Intro plays on the home page only: on open, on refresh and on a new tab. It is skipped only when a visitor clicks through to the home page from another page of this site. {%- endcomment -%}
       <script>
         (function () {
           try {
-            var key = 'rovaVisitAt', now = Date.now(), last = Number(localStorage.getItem(key)) || 0;
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var reloaded = nav && nav.type === 'reload';
             var fromSite = document.referrer && new URL(document.referrer).host === location.host;
-            if (fromSite || now - last < 30 * 60 * 1000) document.documentElement.classList.add('intro-skip');
-            localStorage.setItem(key, String(now));
+            if (fromSite && !reloaded) document.documentElement.classList.add('intro-skip');
           } catch (e) {}
         })();
       </script>
@@ -103,7 +103,7 @@
   <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}">
     <a class="skip-link visually-hidden" href="#MainContent">Skip to content</a>
 
-    {%- if settings.enable_preloader and request.design_mode == false -%}
+    {%- if settings.enable_preloader and template.name == 'index' and request.design_mode == false -%}
       {% render 'preloader' %}
     {%- endif -%}
 
