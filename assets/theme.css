@@ -1225,3 +1225,18 @@ h1, h2, h3, h4, .h1, .h2, .h3 { font-weight: 500; letter-spacing: -.015em; line-
 @media (min-width: 860px) { .auth-split { grid-template-columns: 1fr 1.05fr; } }
 @media (max-width: 859px) { .auth-brand { padding-block: 28px; } .auth-brand__list, .auth-brand__lead { display: none; } .auth-brand__title { font-size: 1.8rem; } }
 @media (min-width: 560px) { .auth-names { grid-template-columns: 1fr 1fr; } }
+
+/* Premium type: Jost for text, Cormorant Garamond for every price */
+:root:root { --f-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif; --f-price: 'Cormorant Garamond', 'Fraunces', Georgia, serif; }
+:is(.price, .price__current, .price__compare, .cart-item__price, .cart-item__price s, .cart-summary__row, .sticky-atc__price, .mini-card__price, .hero-ed__look-price, .promo-tile__ph-price, .bucket__amount) {
+  font-family: var(--f-price); font-variant-numeric: lining-nums; letter-spacing: .01em;
+}
+.price__current, .card .price__current, .sticky-atc__price, .mini-card__price { font-weight: 700; }
+.price { font-size: 1.05rem; align-items: baseline; }
+.card .price { font-size: 1.3rem; }
+.price--large { font-size: 2rem; }
+.cart-item__price { font-size: 1.15rem; }
+.sticky-atc__price { font-size: 1.15rem; }
+.price__compare { font-weight: 600; }
+.price__badge { font-family: var(--f-body); letter-spacing: .06em; }
+@media (min-width: 750px) { .card .price { font-size: 1.5rem; } .price--large { font-size: 2.3rem; } }
