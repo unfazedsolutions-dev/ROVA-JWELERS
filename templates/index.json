@@ -118,6 +118,15 @@
       ],
       "settings": {}
     },
+    "gender": {
+      "type": "gender-split",
+      "blocks": {
+        "women": { "type": "panel", "settings": { "title": "Women", "button": "Shop Women", "link": "/collections/women", "image": "shopify://shop_images/rova-08-3.jpg" } },
+        "men": { "type": "panel", "settings": { "title": "Men", "button": "Shop Men", "link": "/collections/men", "image": "shopify://shop_images/rova-22-3.jpg" } }
+      },
+      "block_order": ["women", "men"],
+      "settings": { "heading": "Shop for" }
+    },
     "pill": {
       "type": "brand-statement",
       "settings": {
@@ -620,6 +629,7 @@
   },
   "order": [
     "hero",
+    "gender",
     "pill",
     "categories",
     "promo_tiles",
