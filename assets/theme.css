@@ -1315,7 +1315,8 @@ h1, h2, h3, h4, .h1, .h2, .h3 { font-weight: 500; letter-spacing: -.015em; line-
 .info-hero__title { margin: 0; color: #fff; text-transform: none; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.06; text-wrap: balance; }
 .info-hero__title::after { content: ''; display: block; width: 64px; height: 1px; margin: 18px auto 0; background: #d9b277; }
 .info-hero__lead { margin: 0; max-width: 46ch; color: rgba(246,237,225,.86); }
-.info-facts { list-style: none; margin-block: 0; padding: 0; display: grid; gap: 12px; }
+.info-facts { list-style: none; padding: 0; display: grid; gap: 12px; }
+.info-page > .info-facts { margin: 0 auto; }
 .info-facts li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card); }
 .info-facts .icon { flex: none; width: 42px; height: 42px; padding: 11px; border-radius: 50%; background: var(--c-soft); color: var(--c-primary); }
 .info-facts span { display: grid; font-size: .84rem; line-height: 1.4; color: var(--c-muted); }
