@@ -123,7 +123,7 @@ html.no-motion .fx__thread-line { stroke-dashoffset: 0; }
   html[data-reduced-motion="off"] .fx__thread-gem { display: none; }
 }
 
-/* small line under the wordmark (e.g. JWELZZ) */
+/* small line under the wordmark (e.g. JEWELZ) */
 .fx__mark-sub {
   margin: 14px 0 0; text-align: center; text-transform: uppercase;
   font-size: clamp(.8rem, 1.6vw, 1.15rem); letter-spacing: .6em; padding-left: .6em;

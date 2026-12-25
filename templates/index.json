@@ -6,7 +6,7 @@
         "banner1": {
           "type": "banner",
           "settings": {
-            "eyebrow": "ROVA JWELZZ PRESENTS",
+            "eyebrow": "ROVA JEWELZ PRESENTS",
             "button_label": "SHOP NOW",
             "link": "/collections/new-arrivals",
             "focus_x": 50,
@@ -27,7 +27,7 @@
         "banner2": {
           "type": "banner",
           "settings": {
-            "eyebrow": "ROVA JWELZZ PRESENTS",
+            "eyebrow": "ROVA JEWELZ PRESENTS",
             "button_label": "SHOP NOW",
             "link": "/collections/necklaces",
             "focus_x": 50,
@@ -48,7 +48,7 @@
         "banner3": {
           "type": "banner",
           "settings": {
-            "eyebrow": "ROVA JWELZZ PRESENTS",
+            "eyebrow": "ROVA JEWELZ PRESENTS",
             "button_label": "SHOP NOW",
             "link": "/collections/bracelets",
             "focus_x": 50,
@@ -69,7 +69,7 @@
         "banner4": {
           "type": "banner",
           "settings": {
-            "eyebrow": "ROVA JWELZZ PRESENTS",
+            "eyebrow": "ROVA JEWELZ PRESENTS",
             "button_label": "SHOP NOW",
             "link": "/collections/best-sellers",
             "focus_x": 50,
@@ -90,7 +90,7 @@
         "banner5": {
           "type": "banner",
           "settings": {
-            "eyebrow": "ROVA JWELZZ PRESENTS",
+            "eyebrow": "ROVA JEWELZ PRESENTS",
             "button_label": "SHOP NOW",
             "link": "/products/black-butterfly-tassel-necklace-earring-set",
             "focus_x": 50,
@@ -464,7 +464,7 @@
         "image_2": "shopify://shop_images/rova-11-3.jpg",
         "eyebrow": "Our story",
         "heading": "Made to be worn, every single day",
-        "text": "<p>ROVA JWELZZ brings you trend-led fashion jewellery — dainty pendant chains, charm bracelets and statement cuffs — designed to be worn every day and priced so you can collect them all.</p>",
+        "text": "<p>ROVA JEWELZ brings you trend-led fashion jewellery — dainty pendant chains, charm bracelets and statement cuffs — designed to be worn every day and priced so you can collect them all.</p>",
         "button": "Shop new arrivals",
         "link": "/collections/new-arrivals"
       }
@@ -554,8 +554,8 @@
     "seo": {
       "type": "seo-text",
       "settings": {
-        "heading": "Shop fashion jewellery online at ROVA JWELZZ",
-        "text": "<p>Discover pendant chains from ₹199, charm bracelets, bangles and cuffs from ₹229, and gift-ready earring sets at ROVA JWELZZ. Butterfly, floral, heart and silver designs to wear every day or gift to someone special.</p>"
+        "heading": "Shop fashion jewellery online at ROVA JEWELZ",
+        "text": "<p>Discover pendant chains from ₹199, charm bracelets, bangles and cuffs from ₹229, and gift-ready earring sets at ROVA JEWELZ. Butterfly, floral, heart and silver designs to wear every day or gift to someone special.</p>"
       }
     },
     "press": {
