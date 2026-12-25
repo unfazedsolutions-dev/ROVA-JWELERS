@@ -22,9 +22,10 @@
         {%- else -%}
           <h1 class="auth-card__title">Log in</h1>
           <p class="auth-card__sub muted">Enter your email. We'll send you a code to sign in.</p>
-          <form class="form" method="get" action="/customer_authentication/login">
+          <form class="form" method="get" action="/customer_authentication/login" data-signin-form>
             <input type="hidden" name="return_to" value="/account" data-return-to>
             <label class="field"><span>Email</span><input type="email" name="login_hint" autocomplete="email" autocapitalize="off" placeholder="you@example.com" required></label>
+            <label class="field"><span>Mobile number</span><input type="tel" data-phone inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter your 10-digit mobile number" required></label>
             <button type="submit" class="btn btn--primary btn--lg btn--block">Sign in</button>
           </form>
           <p class="auth-card__alt">New to {{ shop.name }}? Enter your email and your account is created for you.</p>
@@ -38,6 +39,19 @@
   (function () {
     var f = document.querySelector('[data-return-to]');
     if (f && new URLSearchParams(location.search).has('checkout')) f.value = '/checkout';
+
+    /* Shopify's sign-in can't collect a phone, so save it on the cart; it shows on the order. */
+    var form = document.querySelector('[data-signin-form]');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var go = function () { form.submit(); };
+      fetch('{{ routes.cart_update_url }}.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ attributes: { 'Mobile number': '+91 ' + form.querySelector('[data-phone]').value } })
+      }).then(go, go);
+    });
   })();
 </script>
 
