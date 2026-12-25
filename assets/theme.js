@@ -895,11 +895,45 @@
     if (!/^[1-9]\d{5}$/.test(pin)) { out.textContent = 'Please enter a valid 6-digit PIN code.'; out.classList.add('is-err'); return; }
     const r = deliveryFor(pin);
     if (!r) { out.textContent = `Sorry, we don't deliver to ${pin} yet.`; out.classList.add('is-err'); return; }
-    out.innerHTML = `Estimated delivery <b>${r.from} – ${r.to}</b>${r.metro ? ' · Express' : ''}`;
+    out.innerHTML = `Delivery in ${T.delivery.minDays || 3}–${T.delivery.maxDays || 5} days: <b>${r.from} – ${r.to}</b>`;
     out.classList.add('is-ok');
     try { localStorage.setItem('pincode', pin); } catch (err) {}
     if (form.hasAttribute('data-pin-global')) { const l = $('[data-eta-label]'); if (l) l.textContent = `Deliver to ${pin}`; }
   });
+  /* ---------------------------------------------------------------------
+     Checkout: the mobile number is asked once, on the sign-in page, and
+     saved on the cart so it shows on the order.
+  --------------------------------------------------------------------- */
+  async function goToCheckout(signedIn) {
+    const ask = '/pages/sign-in?checkout=1';
+    if (!signedIn) { window.location.href = ask; return; }
+    try {
+      const cart = await (await fetch('/cart.js')).json();
+      if (!(cart.attributes || {})['Mobile number']) {
+        const saved = localStorage.getItem('rova-mobile');
+        if (!saved) { window.location.href = ask; return; }
+        await fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes: { 'Mobile number': saved } }) });
+      }
+    } catch (e) {}
+    window.location.href = '/checkout';
+  }
+  document.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-checkout]')) { e.preventDefault(); goToCheckout(true); return; }
+    const buy = e.target.closest('[data-buy-now]');
+    if (!buy) return;
+    const form = buy.closest('form');
+    buy.disabled = true;
+    try {
+      const res = await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: Number(form.elements.id.value), quantity: Number(form.elements.quantity ? form.elements.quantity.value : 1) || 1 }) });
+      if (!res.ok) throw new Error((await res.json()).description || 'Could not add this piece to your bag.');
+      await goToCheckout(!!buy.dataset.signedIn);
+    } catch (err) {
+      const msg = $('[data-form-error]', form);
+      if (msg) { msg.textContent = err.message; msg.hidden = false; }
+    }
+    buy.disabled = false;
+  });
+
   function restorePin() {
     let pin; try { pin = localStorage.getItem('pincode'); } catch (e) {}
     if (!pin) return;

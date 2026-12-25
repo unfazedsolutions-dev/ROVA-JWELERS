@@ -8,21 +8,21 @@
         "m1": {
           "type": "message",
           "settings": {
-            "text": "FREE JEWELLERY WORTH ₹799 ON ORDERS ABOVE ₹699",
+            "text": "FREE DELIVERY ON ORDERS OF ₹999 AND ABOVE",
             "link": ""
           }
         },
         "m2": {
           "type": "message",
           "settings": {
-            "text": "FREE GIFT POUCH ON ORDERS ABOVE ₹1299",
+            "text": "DELIVERED IN 3–5 DAYS ACROSS INDIA",
             "link": ""
           }
         },
         "m3": {
           "type": "message",
           "settings": {
-            "text": "FREE SUNGLASSES ON ORDERS ABOVE ₹2000",
+            "text": "7-DAY EXCHANGE, NO REFUNDS",
             "link": ""
           }
         }

@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-review", "settings": {} },
+    "reviews": { "type": "customer-reviews", "settings": { "heading": "What customers say", "show_empty": false } }
+  },
+  "order": ["main", "reviews"]
+}

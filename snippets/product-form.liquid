@@ -68,7 +68,7 @@
       {% render 'wishlist-button', product: product, class: 'pform__wish' %}
     </div>
     {%- if show_dynamic_checkout -%}
-      <div class="pform__dynamic">{{ form | payment_button }}</div>
+      <button type="button" class="btn btn--lg btn--block pform__buy" data-buy-now data-signed-in="{% if customer %}1{% endif %}" {% unless current_variant.available %}disabled{% endunless %}>Buy it now</button>
     {%- endif -%}
     <p class="form-msg form-msg--err" data-form-error hidden></p>
   {%- endform -%}

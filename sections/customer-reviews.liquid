@@ -1,0 +1,65 @@
+{%- comment -%}
+  Approved reviews from real customers: Content > Metaobjects > Customer review (status Active).
+  On a product page it lists that product's reviews; elsewhere it lists all of them.
+{%- endcomment -%}
+{%- liquid
+  assign total = 0
+  assign sum = 0
+  for r in metaobjects.customer_review.values
+    if product and r.product.value.id != product.id
+      continue
+    endif
+    assign total = total | plus: 1
+    assign sum = sum | plus: r.rating.value
+  endfor
+  assign review_url = pages['write-a-review'].url
+  if product and review_url != blank
+    assign review_url = review_url | append: '?product=' | append: product.handle
+  endif
+-%}
+{%- if total > 0 or section.settings.show_empty and review_url != blank -%}
+<section class="section creviews" id="Reviews">
+  <div class="page-width">
+    <div class="creviews__head">
+      <div>
+        <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- if total > 0 -%}
+          {%- assign avg = sum | times: 1.0 | divided_by: total | round: 1 -%}
+          <p class="creviews__avg"><b>{{ avg }}</b><span class="rating__stars" style="--pct: {{ avg | times: 20 }}%"></span><span class="muted">{{ total }} {{ total | pluralize: 'review', 'reviews' }}</span></p>
+        {%- else -%}
+          <p class="muted">Bought this piece? Be the first to share how it looks and wears.</p>
+        {%- endif -%}
+      </div>
+      {%- if review_url != blank -%}<a class="btn btn--outline" href="{{ review_url }}">Write a review</a>{%- endif -%}
+    </div>
+    {%- if total > 0 -%}
+      <div class="creviews__grid">
+        {%- for r in metaobjects.customer_review.values -%}
+          {%- if product and r.product.value.id != product.id -%}{%- continue -%}{%- endif -%}
+          {%- assign stars = r.rating.value -%}
+          <figure class="creview">
+            <span class="stars" role="img" aria-label="{{ stars }} out of 5 stars">{%- for s in (1..5) -%}<span{% if s > stars %} class="is-off"{% endif %}>{% render 'icon', name: 'star' %}</span>{%- endfor -%}</span>
+            <blockquote>{{ r.review.value | escape | newline_to_br }}</blockquote>
+            <figcaption><b>{{ r.name.value | escape }}</b>
+              {%- unless product -%}{%- assign rp = r.product.value -%}{%- if rp -%}<a href="{{ rp.url }}">{{ rp.title | escape }}</a>{%- endif -%}{%- endunless -%}
+            </figcaption>
+          </figure>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "class": "section-customer-reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer reviews" },
+    { "type": "checkbox", "id": "show_empty", "label": "Invite the first review when there are none", "default": true },
+    { "type": "paragraph", "content": "Shows only reviews you add in Content > Metaobjects > Customer review." }
+  ],
+  "presets": [ { "name": "Customer reviews" } ]
+}
+{% endschema %}

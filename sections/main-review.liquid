@@ -1,0 +1,87 @@
+{%- comment -%}
+  Write-a-review page. The form is Shopify's contact form, so each review arrives in the store's inbox.
+  Nothing is published automatically: approved reviews are added under Content > Metaobjects > Customer review.
+{%- endcomment -%}
+<section class="section review-page">
+  <div class="page-width">
+    <div class="auth-split review-split">
+      <aside class="auth-brand auth-brand--photo" style="--signin-photo: url('{{ 'signin-pendant.jpg' | asset_url }}')">
+        <span class="auth-brand__glow" aria-hidden="true"></span>
+        <p class="auth-brand__eyebrow">{{ shop.name | escape }}</p>
+        <h1 class="auth-brand__title">Tell us how it <em>feels</em></h1>
+        <p class="auth-brand__lead">Your honest words help the next person choose, and help us make better pieces.</p>
+        <ul class="auth-brand__list" role="list">
+          <li>{% render 'icon', name: 'star' %}<span>Good or bad, we read every review</span></li>
+          <li>{% render 'icon', name: 'shield' %}<span>Your email is never shown</span></li>
+          <li>{% render 'icon', name: 'diamond' %}<span>Only from real customers</span></li>
+        </ul>
+      </aside>
+
+      <div class="auth-card auth-card--split" id="review">
+        <div>
+          {%- form 'contact', id: 'ReviewForm', class: 'form review-form' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="review-done" tabindex="-1" autofocus>
+                <span class="review-done__icon">{% render 'icon', name: 'check' %}</span>
+                <h2 class="auth-card__title">Thank you</h2>
+                <p class="muted">We've received your review. We check it's from a real order, then publish it.</p>
+                <a class="btn btn--primary btn--lg btn--block" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+              </div>
+            {%- else -%}
+              <p class="eyebrow">Your review</p>
+              <h2 class="auth-card__title">Rate your jewellery</h2>
+              {%- if form.errors -%}<div class="form-msg form-msg--err">{{ form.errors | default_errors }}</div>{%- endif -%}
+              <input type="hidden" name="contact[type]" value="Product review">
+
+              <fieldset class="rate" data-rate>
+                <legend>Your rating</legend>
+                <div class="rate__stars">
+                  {%- assign words = 'Poor,Fair,Good,Very good,Excellent' | split: ',' -%}
+                  {%- for w in words -%}
+                    <label title="{{ w }}"><input type="radio" name="contact[rating]" value="{{ forloop.index }} out of 5" data-word="{{ w }}" required><span class="visually-hidden">{{ forloop.index }} out of 5, {{ w }}</span>{% render 'icon', name: 'star' %}</label>
+                  {%- endfor -%}
+                </div>
+                <output class="rate__word" data-rate-word>Tap a star</output>
+              </fieldset>
+
+              <label class="field"><span>Which piece did you buy?</span>
+                <select name="contact[product]" required data-review-product>
+                  <option value="">Choose your piece</option>
+                  {%- paginate collections['all'].products by 250 -%}
+                    {%- for p in collections['all'].products -%}<option value="{{ p.title | escape }}" data-handle="{{ p.handle }}">{{ p.title | escape }}</option>{%- endfor -%}
+                  {%- endpaginate -%}
+                </select>
+              </label>
+              <label class="field"><span class="review-form__label">Your review <small data-review-count>0 / 600</small></span>
+                <textarea name="contact[body]" rows="5" minlength="10" maxlength="600" placeholder="How does it look, feel and wear?" required data-review-text>{{ form.body }}</textarea>
+              </label>
+              <div class="field-row review-form__two">
+                <label class="field"><span>Name to show</span><input type="text" name="contact[name]" autocomplete="given-name" maxlength="40" required value="{{ form.name | default: customer.first_name | escape }}"></label>
+                <label class="field"><span>Order number</span><input type="text" name="contact[order]" placeholder="#1001" maxlength="20" required></label>
+              </div>
+              <label class="field"><span>Email used for the order</span><input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></label>
+              <button type="submit" class="btn btn--primary btn--lg btn--block">Submit review</button>
+              <p class="auth-card__note">{% render 'icon', name: 'shield' %}<span>We check each review against an order before publishing.</span></p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var form = document.getElementById('ReviewForm');
+    if (!form) return;
+    var word = form.querySelector('[data-rate-word]'), text = form.querySelector('[data-review-text]'), count = form.querySelector('[data-review-count]'), sel = form.querySelector('[data-review-product]');
+    form.addEventListener('change', function (e) { if (e.target.dataset.word) word.textContent = e.target.dataset.word; });
+    if (text) text.addEventListener('input', function () { count.textContent = text.value.length + ' / 600'; });
+    var h = new URLSearchParams(location.search).get('product');
+    if (h && sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.dataset.handle === h) o.selected = true; });
+  })();
+</script>
+
+{% schema %}
+{ "name": "Write a review", "class": "section-review", "settings": [] }
+{% endschema %}

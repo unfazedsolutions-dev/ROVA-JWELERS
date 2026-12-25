@@ -10,7 +10,8 @@
     <p class="cart-summary__row cart-summary__save">You save <b>{{ cart.total_discount | money }}</b></p>
   {%- endif -%}
   <p class="cart-summary__row cart-summary__total"><span>Subtotal</span><b>{{ cart.total_price | money_with_currency }}</b></p>
-  <p class="cart-summary__note">Taxes included. Discount codes and shipping calculated at checkout.</p>
+  <p class="cart-summary__note">Taxes included. Delivery is ₹49, or free on orders of ₹999 and above. Arrives in 3–5 days.</p>
+  <p class="cart-summary__note">No refunds. You can ask for an exchange within 7 days of delivery.</p>
   <form action="{{ routes.cart_url }}" method="post" class="cart-summary__form">
     {%- if settings.cart_note -%}
       <details class="cart-note">
@@ -22,7 +23,7 @@
     {%- if customer == blank and signin_page.url != blank -%}
       <a class="btn btn--primary btn--lg btn--block" href="{{ signin_page.url }}?checkout=1">Checkout securely</a>
     {%- else -%}
-      <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--block">Checkout securely</button>
+      <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--block" data-checkout>Checkout securely</button>
     {%- endif -%}
   </form>
   {%- if additional_checkout_buttons -%}

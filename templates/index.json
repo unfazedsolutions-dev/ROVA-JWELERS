@@ -470,52 +470,11 @@
       }
     },
     "reviews": {
-      "type": "testimonials",
-      "blocks": {
-        "r1": {
-          "type": "review",
-          "settings": {
-            "name": "Aanya"
-          }
-        },
-        "r2": {
-          "type": "review",
-          "settings": {
-            "name": "Rishabh",
-            "text": "Nice weight, sits well and doesn't feel cheap at all."
-          }
-        },
-        "r3": {
-          "type": "review",
-          "settings": {
-            "name": "Meera",
-            "text": "Packaging was gorgeous — gifted it and she loved it."
-          }
-        },
-        "r4": {
-          "type": "review",
-          "settings": {
-            "name": "Kabir",
-            "text": "Good length, good finish. I wear it daily."
-          }
-        },
-        "r5": {
-          "type": "review",
-          "settings": {
-            "name": "Ishita",
-            "text": "Lovely shine and the earrings are so light to wear all day."
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5"
-      ],
-      "settings": {},
-      "disabled": true
+      "type": "customer-reviews",
+      "settings": {
+        "heading": "What customers say",
+        "show_empty": false
+      }
     },
     "instagram": {
       "type": "instagram-grid",
@@ -601,14 +560,14 @@
           "type": "question",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": "<p>Edit this answer with your delivery timelines.</p>"
+            "answer": "<p>Orders arrive in 3–5 days.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
             "question": "What is your exchange policy?",
-            "answer": "<p>Edit this answer and link to your refund policy.</p>"
+            "answer": "<p>We don't offer refunds. You can request an exchange within 7 days of delivery.</p>"
           }
         }
       },

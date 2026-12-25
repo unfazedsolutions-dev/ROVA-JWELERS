@@ -130,13 +130,13 @@
         "options": [ { "value": "drawer", "label": "Drawer" }, { "value": "page", "label": "Page" } ]
       },
       { "type": "checkbox", "id": "cart_reward_enable", "label": "Show reward progress", "default": true },
-      { "type": "number", "id": "cart_reward_threshold", "label": "Reward threshold (in store currency)", "default": 699 },
-      { "type": "text", "id": "cart_reward_message", "label": "Progress message", "default": "Add [amount] more to unlock your reward", "info": "[amount] is replaced with the remaining amount." },
-      { "type": "text", "id": "cart_reward_success", "label": "Unlocked message", "default": "Reward unlocked! Free gift added at checkout." },
+      { "type": "number", "id": "cart_reward_threshold", "label": "Free delivery threshold (in store currency)", "default": 999 },
+      { "type": "text", "id": "cart_reward_message", "label": "Progress message", "default": "Add [amount] more for free delivery", "info": "[amount] is replaced with the remaining amount." },
+      { "type": "text", "id": "cart_reward_success", "label": "Unlocked message", "default": "You've got free delivery on this order." },
       { "type": "checkbox", "id": "cart_reward_pill", "label": "Show floating reward pill on every page", "default": false },
       { "type": "checkbox", "id": "cart_recommendations", "label": "Show recommendations in cart", "default": true },
       { "type": "checkbox", "id": "cart_note", "label": "Enable order note", "default": false },
-      { "type": "paragraph", "content": "The reward bar is a message only. Create the matching automatic discount or free gift in Shopify Admin → Discounts." }
+      { "type": "paragraph", "content": "The bar is a message only. Keep it equal to the free shipping rate in Settings → Shipping and delivery." }
     ]
   },
   {
@@ -145,8 +145,8 @@
       { "type": "checkbox", "id": "delivery_enable", "label": "Show delivery checker", "default": true },
       { "type": "textarea", "id": "delivery_serviceable_prefixes", "label": "Serviceable PIN code prefixes", "info": "Comma separated, e.g. 11,12,40,56. Leave blank to accept every valid 6-digit PIN." },
       { "type": "range", "id": "delivery_min_days", "label": "Fastest delivery (days)", "min": 1, "max": 15, "step": 1, "default": 3 },
-      { "type": "range", "id": "delivery_max_days", "label": "Slowest delivery (days)", "min": 1, "max": 20, "step": 1, "default": 6 },
-      { "type": "textarea", "id": "delivery_metro_prefixes", "label": "Express PIN prefixes (faster)", "default": "11,40,56,60,70,50" },
+      { "type": "range", "id": "delivery_max_days", "label": "Slowest delivery (days)", "min": 1, "max": 20, "step": 1, "default": 5 },
+      { "type": "textarea", "id": "delivery_metro_prefixes", "label": "Express PIN prefixes (faster)", "info": "Leave blank to show the same delivery time everywhere." },
       { "type": "range", "id": "delivery_metro_days", "label": "Express delivery (days)", "min": 1, "max": 10, "step": 1, "default": 2 }
     ]
   },

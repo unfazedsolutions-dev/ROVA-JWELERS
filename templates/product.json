@@ -40,8 +40,8 @@
           "type": "trust",
           "settings": {
             "t1": "Secure checkout",
-            "t2": "7-day easy exchange",
-            "t3": "Delivered across India",
+            "t2": "7-day exchange, no refunds",
+            "t3": "Delivered in 3⁠–⁠5 days",
             "t4": "Gift-ready packing"
           }
         },
@@ -78,7 +78,7 @@
         "returns": {
           "type": "collapsible",
           "settings": {
-            "heading": "Returns & exchange",
+            "heading": "Exchange policy (no refunds)",
             "source": "page",
             "page": "returns-exchanges"
           }
@@ -116,11 +116,10 @@
       }
     },
     "reviews": {
-      "type": "apps",
+      "type": "customer-reviews",
       "settings": {
         "heading": "Customer reviews"
-      },
-      "disabled": true
+      }
     },
     "related": {
       "type": "product-recommendations",

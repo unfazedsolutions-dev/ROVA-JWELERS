@@ -67,8 +67,9 @@
         <p class="fx__heading">Shop with confidence</p>
         <ul role="list" class="fx__trust">
           <li>{% render 'icon', name: 'shield' %}<span>Secure checkout</span></li>
-          <li>{% render 'icon', name: 'exchange' %}<span>7-day easy exchange</span></li>
-          <li>{% render 'icon', name: 'truck' %}<span>Delivered across India</span></li>
+          <li>{% render 'icon', name: 'exchange' %}<span>7-day exchange, no refunds</span></li>
+          <li>{% render 'icon', name: 'truck' %}<span>Delivered in 3–5 days across India</span></li>
+          <li>{% render 'icon', name: 'gift' %}<span>Free delivery on orders of ₹999 and above</span></li>
         </ul>
         {%- if shop.enabled_payment_types.size > 0 -%}
           <ul class="fx__pay" role="list" aria-label="Payment methods">
