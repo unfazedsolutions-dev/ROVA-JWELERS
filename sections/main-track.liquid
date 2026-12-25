@@ -1,16 +1,22 @@
 {% render 'breadcrumbs' %}
-<article class="page-width page-width--narrow main-page">
-  <h1 class="h1 main-page__title" data-split>{{ page.title | default: 'Track your order' | escape }}</h1>
-  <div class="rte" data-reveal>
+{%- assign track_title = page.title | default: 'Track your order' -%}
+<article class="page-width info-page">
+  {% render 'page-hero', title: track_title, eyebrow: 'Your order', lead: 'See where your parcel is right now.' %}
+  <div class="info-card">
+  <div class="rte">
     {%- if page.content != blank -%}{{ page.content }}{%- else -%}<p>{{ section.settings.intro | escape }}</p>{%- endif -%}
   </div>
   <form class="pin-form" data-track-form data-track-url="{{ section.settings.tracking_url | escape }}" style="margin-top:1.5rem">
     <input type="text" name="awb" placeholder="{{ section.settings.placeholder | escape }}" aria-label="Tracking (AWB) number" required>
-    <button type="submit" class="btn btn--outline btn--sm">Track</button>
+    <button type="submit" class="btn btn--primary">Track</button>
   </form>
   {%- if customer -%}
-    <p style="margin-top:1.5rem"><a href="{{ routes.account_url }}">View your orders</a> to see tracking links for each shipment.</p>
+    <p class="info-card__note"><a href="{{ routes.account_url }}">View your orders</a> to see tracking links for each shipment.</p>
+  {%- else -%}
+    <p class="info-card__note">Can't find the number? Look for the tracking link in your shipping email, or <a href="{{ pages['sign-in'].url | default: routes.account_login_url }}">log in</a> to see your orders.</p>
   {%- endif -%}
+  </div>
+  {% render 'page-help' %}
 </article>
 
 <script>

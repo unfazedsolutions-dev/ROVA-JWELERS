@@ -1,0 +1,17 @@
+{%- comment -%}
+  Branded header for information pages (Shipping, Returns, FAQ, About, Track order, policies).
+  Params: title (required), eyebrow, lead, facts (true shows the three store promises)
+{%- endcomment -%}
+<header class="info-hero">
+  <span class="info-hero__glow" aria-hidden="true"></span>
+  <p class="info-hero__eyebrow">{{ eyebrow | default: shop.name | escape }}</p>
+  <h1 class="info-hero__title">{{ title | escape }}</h1>
+  {%- if lead != blank -%}<p class="info-hero__lead">{{ lead | escape }}</p>{%- endif -%}
+</header>
+{%- if facts -%}
+  <ul class="info-facts" role="list">
+    <li>{% render 'icon', name: 'truck' %}<span><b>3–5 days</b>Delivery across India</span></li>
+    <li>{% render 'icon', name: 'gift' %}<span><b>Free from ₹999</b>₹49 on smaller orders</span></li>
+    <li>{% render 'icon', name: 'exchange' %}<span><b>7-day exchange</b>No refunds</span></li>
+  </ul>
+{%- endif -%}

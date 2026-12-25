@@ -166,7 +166,7 @@
     "name": "Search",
     "settings": [
       { "type": "checkbox", "id": "predictive_search", "label": "Enable predictive search", "default": true },
-      { "type": "text", "id": "search_placeholder_words", "label": "Rotating placeholder words", "default": "Rings, Necklace, Earrings, Bracelets, Anklets, Jhumkas", "info": "Comma separated. Shown as 'Search for …'." }
+      { "type": "text", "id": "search_placeholder_words", "label": "Rotating placeholder words", "default": "Necklaces, Earrings, Bracelets, Bangles, Butterfly, Hearts", "info": "Comma separated. Shown as 'Search for …'." }
     ]
   }
 ]

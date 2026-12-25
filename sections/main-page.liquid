@@ -1,7 +1,27 @@
+{%- liquid
+  assign show_help = true
+  assign show_facts = true
+  case page.handle
+    when 'shipping'
+      assign eyebrow = 'Delivery'
+      assign lead = 'Where we deliver, how long it takes and what it costs.'
+    when 'returns-exchanges'
+      assign eyebrow = 'After your order'
+      assign lead = 'Not quite right? You can ask for an exchange within 7 days.'
+    when 'about-us'
+      assign eyebrow = 'Our story'
+      assign lead = 'Fashion jewellery made for everyday sparkle.'
+      assign show_help = false
+      assign show_facts = false
+  endcase
+-%}
 {% render 'breadcrumbs' %}
-<article class="page-width page-width--narrow main-page">
-  <h1 class="h1 main-page__title" data-split>{{ page.title | escape }}</h1>
-  <div class="rte" data-reveal>{{ page.content }}</div>
+<article class="page-width info-page">
+  {% render 'page-hero', title: page.title, eyebrow: eyebrow, lead: lead, facts: show_facts %}
+  {%- if page.content != blank -%}
+    <div class="info-card rte{% if page.handle == 'about-us' %} info-card--story{% endif %}">{{ page.content }}</div>
+  {%- endif -%}
+  {%- if show_help -%}{% render 'page-help' %}{%- endif -%}
 </article>
 
 {% schema %}

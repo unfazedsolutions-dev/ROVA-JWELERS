@@ -29,7 +29,7 @@
     {%- endif -%}
 
     <title>
-      {{ page_title }}
+      {% if template.name == 'index' and page_title == shop.name %}{{ shop.name }} &ndash; Fashion Jewellery Online in India{% else %}{{ page_title }}{% endif %}
       {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}

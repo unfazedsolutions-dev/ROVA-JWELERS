@@ -19,6 +19,7 @@
 -%}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family={{ script_query }}&display=swap">
 {{ 'hero-banners.css' | asset_url | stylesheet_tag }}
+{%- if template.name == 'index' -%}<h1 class="visually-hidden">{{ shop.name }}: fashion jewellery online in India</h1>{%- endif -%}
 
 <section
   class="hb"

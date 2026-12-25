@@ -1,10 +1,17 @@
-<section class="section faq">
-  <div class="page-width page-width--narrow">
+{%- assign faq_page = false -%}
+{%- if template.name == 'page' and template.suffix == 'faq' -%}{%- assign faq_page = true -%}{%- endif -%}
+{%- if faq_page -%}{% render 'breadcrumbs' %}{%- endif -%}
+<section class="{% if faq_page %}info-page info-page--faq{% else %}section{% endif %} faq">
+  <div class="page-width{% unless faq_page %} page-width--narrow{% endunless %}">
+    {%- if faq_page -%}
+      {% render 'page-hero', title: section.settings.heading, eyebrow: 'Help', lead: 'Care, delivery, exchanges and gifting, answered.', facts: true %}
+    {%- else -%}
     <div class="section-head section-head--flush">
       <span class="section-head__star" data-spin>{% render 'icon', name: 'asterisk' %}</span>
       <h2 class="h1" data-split>{{ section.settings.heading | escape }}</h2>
     </div>
-    <div class="accordion">
+    {%- endif -%}
+    <div class="accordion{% if faq_page %} info-card{% endif %}">
       {%- for block in section.blocks -%}
         <details class="accordion__item" {{ block.shopify_attributes }}>
           <summary>{{ block.settings.question | escape }}<span class="accordion__icon">{% render 'icon', name: 'plus' %}</span></summary>
@@ -12,6 +19,7 @@
         </details>
       {%- endfor -%}
     </div>
+    {%- if faq_page -%}{% render 'page-help' %}{%- endif -%}
   </div>
   {%- if section.blocks.size > 0 -%}
     <script type="application/ld+json">

@@ -17,12 +17,13 @@
   endcase
 -%}
 {% render 'breadcrumbs' %}
-<article class="page-width page-width--narrow main-page">
-  <h1 class="h1 main-page__title">{{ pol.title | default: page.title | escape }}</h1>
+{%- assign policy_title = pol.title | default: page.title -%}
+<article class="page-width info-page">
+  {% render 'page-hero', title: policy_title %}
   {%- if pol.body != blank -%}
-    <div class="rte">{{ pol.body }}</div>
+    <div class="info-card rte">{{ pol.body }}</div>
   {%- elsif page.content != blank -%}
-    <div class="rte">{{ page.content }}</div>
+    <div class="info-card rte">{{ page.content }}</div>
   {%- else -%}
     <div class="empty-state">
       <p>This policy hasn't been written yet. Add it in Shopify Admin → Settings → Policies.</p>
