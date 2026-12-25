@@ -1243,3 +1243,18 @@ h1, h2, h3, h4, .h1, .h2, .h3 { font-weight: 500; letter-spacing: -.015em; line-
 
 /* Sign-in card headings stay in sentence case */
 .auth-brand h1, .auth-brand h2, .auth-card__title { text-transform: none; }
+
+/* Sign-in page: +91 mobile field and photo header on phones */
+.auth-phone { display: flex; align-items: center; gap: 0; position: relative; }
+.auth-phone b { position: absolute; left: 14px; font-weight: 600; color: var(--c-muted); padding-right: 10px; border-right: 1px solid var(--c-border); pointer-events: none; }
+.auth-phone input { width: 100%; padding-left: 68px !important; }
+.auth-card__note { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 16px 0 0; font-size: .82rem; color: var(--c-muted); }
+.auth-card__note .icon { width: 16px; height: 16px; flex: none; }
+.auth-card__note + .auth-card__alt { margin-top: 12px; }
+@media (max-width: 859px) {
+  .auth-brand--photo { min-height: 270px; align-content: end; gap: 6px; padding: 20px 24px; background: linear-gradient(180deg, rgba(31,4,8,0) 45%, rgba(31,4,8,.92) 80%), var(--signin-photo) center top / 100% auto no-repeat, #1f0408; }
+  .auth-brand--photo .auth-brand__glow { display: none; }
+  .auth-brand--photo .auth-brand__title { font-size: 2rem; }
+  .auth-brand--photo ~ .auth-card--split input { font-size: 16px; min-height: 52px; }
+  .auth-brand--photo ~ .auth-card--split .btn--block { min-height: 54px; }
+}

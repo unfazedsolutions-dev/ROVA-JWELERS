@@ -1,6 +1,6 @@
 <section class="account-auth page-width">
-  <div class="auth-split" data-reveal>
-    <aside class="auth-brand" aria-label="Why join ROVA">
+  <div class="auth-split">
+    <aside class="auth-brand auth-brand--photo" aria-label="Why join ROVA" style="--signin-photo: url('{{ 'signin-pendant.jpg' | asset_url }}')">
       <span class="auth-brand__glow" aria-hidden="true"></span>
       <p class="auth-brand__eyebrow">{{ shop.name }}</p>
       <h2 class="auth-brand__title">Welcome <em>back</em></h2>
@@ -23,11 +23,13 @@
           <h1 class="auth-card__title">Log in</h1>
           <p class="auth-card__sub muted">Enter your email. We'll send you a code to sign in.</p>
           <form class="form" method="get" action="/customer_authentication/login" data-signin-form>
+            <input type="hidden" name="login_hint_mode" value="submit">
             <input type="hidden" name="return_to" value="/account" data-return-to>
             <label class="field"><span>Email</span><input type="email" name="login_hint" autocomplete="email" autocapitalize="off" placeholder="you@example.com" required></label>
-            <label class="field"><span>Mobile number</span><input type="tel" data-phone inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter your 10-digit mobile number" required></label>
-            <button type="submit" class="btn btn--primary btn--lg btn--block">Sign in</button>
+            <label class="field"><span>Mobile number</span><span class="auth-phone"><b aria-hidden="true">+91</b><input type="tel" data-phone inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter your 10-digit mobile number" required></span></label>
+            <button type="submit" class="btn btn--primary btn--lg btn--block">Continue</button>
           </form>
+          <p class="auth-card__note">{% render 'icon', name: 'shield' %}<span>No password needed. Your details stay private.</span></p>
           <p class="auth-card__alt">New to {{ shop.name }}? Enter your email and your account is created for you.</p>
         {%- endif -%}
       </div>
